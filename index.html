@@ -26,6 +26,7 @@ a{color:var(--cyan)}
 .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .status{font-size:13px;color:var(--mute)}
 .status.err{color:var(--bad)}
+#status{cursor:pointer}
 .pick,.sens{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #343844;color:#9aa1ad;white-space:nowrap}
 .chip.on{border-color:var(--green);color:#fff;background:rgba(61,220,132,.14);box-shadow:0 0 10px rgba(61,220,132,.35)}
@@ -314,7 +315,7 @@ details.set summary b{font-weight:700}
     <div class="wrap empty">
       <h2>Dodaj pierwszego zawodnika</h2>
       <p class="mute">Bateria to 8 testów: wyciskanie, podciąganie, przysiad, martwy ciąg i OHP z pomiarem prędkości oraz skok w górę, skok w dal i trap bar jump. Testy nie są wymagane, żeby trenować.</p>
-      <div class="row"><button id="emptyAdd" class="btn red" type="button">+ Dodaj zawodnika</button><button id="emptyImport" class="btn ghost" type="button">Importuj dane z innego urządzenia</button><button id="emptyDemo" class="btn ghost" type="button">Wczytaj przykładowego zawodnika</button></div>
+      <div class="row"><button id="emptyAdd" class="btn red" type="button">+ Dodaj zawodnika</button><button id="emptyImport" class="btn ghost" type="button">Połącz z drugim urządzeniem / importuj</button><button id="emptyDemo" class="btn ghost" type="button">Wczytaj przykładowego zawodnika</button></div>
     </div>
   </section>
 
@@ -695,6 +696,34 @@ details.set summary b{font-weight:700}
       </div>
 
       <div id="pp-data" hidden>
+        <div id="syncBox" class="panel" style="margin-bottom:22px">
+          <h3>Synchronizacja telefon ↔ laptop</h3>
+          <div id="syncClaude" hidden><p class="note" style="margin-top:0">W wersji w Claude dane są w chmurze Claude. Synchronizacja telefonu i laptopa działa w aplikacji <a href="https://dawidzst-commits.github.io" target="_blank" rel="noopener">dawidzst-commits.github.io</a>. Dane stąd przeniesiesz eksportem poniżej.</p></div>
+          <div id="syncLocal">
+            <p id="syncStatus" class="note" style="margin-top:0"></p>
+            <div id="syncSetup">
+              <ol class="note">
+                <li>Załóż prywatne repozytorium na dane: <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> → Repository name: <b>hbc-dane</b> → <b>Private</b> → Create repository.</li>
+                <li>Utwórz klucz dostępu: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> → Token name: <b>HBC</b> → Expiration: najdłuższy możliwy → Repository access: <b>Only select repositories</b> → <b>hbc-dane</b> → Permissions → <b>Contents: Read and write</b> → Generate token → skopiuj klucz.</li>
+                <li>Wklej klucz poniżej i naciśnij „Połącz i synchronizuj”.</li>
+                <li>Na drugim urządzeniu: tutaj „Kopiuj kod dla drugiego urządzenia”, a tam „Mam kod z drugiego urządzenia”.</li>
+              </ol>
+              <div class="egrid">
+                <label>Konto GitHub<input id="syOwner" value="dawidzst-commits" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+                <label>Repozytorium z danymi<input id="syRepo" value="hbc-dane" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+                <label class="wide">Klucz dostępu (token)<input id="syToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              </div>
+              <div class="row"><button id="syConnect" class="btn red" type="button">Połącz i synchronizuj</button></div>
+              <details><summary>Mam kod z drugiego urządzenia</summary><textarea id="syCodeIn" placeholder="HBC1:…" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button id="syCodeUse" class="btn ghost small" type="button">Połącz kodem</button></div></details>
+            </div>
+            <div id="syncActive" hidden>
+              <div class="row" style="margin-top:0"><button id="syNow" class="btn red small" type="button">Synchronizuj teraz</button><button id="syCode" class="btn ghost small" type="button">Kopiuj kod dla drugiego urządzenia</button><button id="syOff" class="btn ghost small" type="button">Odłącz to urządzenie</button></div>
+              <textarea id="syCodeOut" readonly hidden></textarea>
+              <p class="note">Kod zawiera klucz do Twoich danych. Wklejaj go tylko na swoich urządzeniach i nikomu go nie wysyłaj.</p>
+            </div>
+            <p id="syMsg" class="note"></p>
+          </div>
+        </div>
         <p id="modeInfo" class="note" style="margin-top:0"></p>
         <h3 class="sec">Eksport</h3>
         <div class="row" style="margin-top:0"><button id="xAll" class="btn" type="button">Przygotuj eksport wszystkich danych</button><button id="xCsv" class="btn ghost" type="button">Powtórzenia tego zawodnika (CSV)</button></div>
@@ -1079,23 +1108,24 @@ function notice(t){clearTimeout(noticeTimer);const n=$('#notice');n.textContent=
 function flash(t){notice(t);noticeTimer=setTimeout(()=>{if($('#notice').textContent===t)notice('')},6000)}
 
 /* ---------- storage: cloud (Claude db) or local (this browser) ---------- */
-function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LKEY)||'null');if(v&&v.athletes)return Object.assign({sets:{},plans:{},logs:{},settings:{}},v)}catch(e){}return {athletes:{},sets:{},plans:{},logs:{},settings:{}}}
-function lsSave(){try{localStorage.setItem(LKEY,JSON.stringify(L));return true}catch(e){notice('Ta przeglądarka nie pozwala zapisać danych. Wyeksportuj je w Panelu trenera → Dane.');return false}}
+function lsLoad(){const base=()=>({athletes:{},sets:{},plans:{},logs:{},settings:{},settingsAt:{},tomb:{athletes:{},sets:{},plans:{},logs:{}},dirty:{athletes:{}}});try{const v=JSON.parse(localStorage.getItem(LKEY)||'null');if(v&&v.athletes){const o=Object.assign(base(),v);o.tomb=Object.assign(base().tomb,v.tomb||{});o.dirty=Object.assign({athletes:{}},v.dirty||{});return o}}catch(e){}return base()}
+function lsSave(noSync){try{localStorage.setItem(LKEY,JSON.stringify(L));if(!noSync&&syncOn())scheduleSync(3000);return true}catch(e){notice('Ta przeglądarka nie pozwala zapisać danych. Wyeksportuj je w Panelu trenera → Dane.');return false}}
 function chain(key,fn){const c=(chains[key]||Promise.resolve()).then(fn);chains[key]=c.catch(()=>{});return c}
 function cloud(key,fn){setStatus('Zapisuję…');return chain(key,fn).then(()=>setStatus('Zapisano'),e=>{setStatus(e&&e.code==='quota_exceeded'?'Baza pełna — usuń stare dane':'Błąd zapisu',true);throw e})}
 const W={
-  athlete(b){if(live)return cloud('a/'+b.id,()=>db.collection('athletes').doc(b.id).set(strip(b)));L.athletes[b.id]=strip(b);lsSave();localRefresh();return Promise.resolve()},
+  athlete(b){if(live)return cloud('a/'+b.id,()=>db.collection('athletes').doc(b.id).set(strip(b)));L.athletes[b.id]=strip(b);markDirty(b.id);lsSave();localRefresh();return Promise.resolve()},
   async delAthlete(id){
     if(live){for(const k of ['sets','plans','logs']){const sn=await db.collection('athletes/'+id+'/'+k).get();for(const d of sn.docs)await db.collection('athletes/'+id+'/'+k).doc(d.id).delete()}await db.collection('athletes').doc(id).delete();return}
+    ensureL();L.tomb.athletes[id]=nowIso();L.dirty.deleted=true;delete L.dirty.athletes[id];
     delete L.athletes[id];delete L.sets[id];delete L.plans[id];delete L.logs[id];lsSave();localRefresh();
   },
-  set(aid,s){if(live)return cloud('s/'+s.id,()=>db.collection('athletes/'+aid+'/sets').doc(s.id).set(strip(s)));(L.sets[aid]=L.sets[aid]||{})[s.id]=strip(s);lsSave();localRefresh();return Promise.resolve()},
-  delSet(aid,id){if(live)return cloud('s/'+id,()=>db.collection('athletes/'+aid+'/sets').doc(id).delete());if(L.sets[aid])delete L.sets[aid][id];lsSave();localRefresh();return Promise.resolve()},
-  plan(aid,p){if(live)return cloud('p/'+p.id,()=>db.collection('athletes/'+aid+'/plans').doc(p.id).set(strip(p)));(L.plans[aid]=L.plans[aid]||{})[p.id]=strip(p);lsSave();localRefresh();return Promise.resolve()},
-  delPlan(aid,id){if(live)return cloud('p/'+id,()=>db.collection('athletes/'+aid+'/plans').doc(id).delete());if(L.plans[aid])delete L.plans[aid][id];lsSave();localRefresh();return Promise.resolve()},
-  log(aid,o){if(live)return cloud('l/'+o.id,()=>db.collection('athletes/'+aid+'/logs').doc(o.id).set(strip(o)));(L.logs[aid]=L.logs[aid]||{})[o.id]=strip(o);lsSave();localRefresh();return Promise.resolve()},
-  delLog(aid,id){if(live)return cloud('l/'+id,()=>db.collection('athletes/'+aid+'/logs').doc(id).delete());if(L.logs[aid])delete L.logs[aid][id];lsSave();localRefresh();return Promise.resolve()},
-  setting(name,obj){if(live)return cloud('cfg/'+name,()=>db.doc('settings/'+name).set(clone(obj)));L.settings[name]=clone(obj);lsSave();localRefresh();return Promise.resolve()}
+  set(aid,s){if(live)return cloud('s/'+s.id,()=>db.collection('athletes/'+aid+'/sets').doc(s.id).set(strip(s)));{const o=strip(s);o.updatedAt=nowIso();(L.sets[aid]=L.sets[aid]||{})[s.id]=o}markDirty(aid);lsSave();localRefresh();return Promise.resolve()},
+  delSet(aid,id){if(live)return cloud('s/'+id,()=>db.collection('athletes/'+aid+'/sets').doc(id).delete());if(L.sets[aid])delete L.sets[aid][id];tombRec('sets',aid,id);lsSave();localRefresh();return Promise.resolve()},
+  plan(aid,p){if(live)return cloud('p/'+p.id,()=>db.collection('athletes/'+aid+'/plans').doc(p.id).set(strip(p)));{const o=strip(p);o.updatedAt=nowIso();(L.plans[aid]=L.plans[aid]||{})[p.id]=o}markDirty(aid);lsSave();localRefresh();return Promise.resolve()},
+  delPlan(aid,id){if(live)return cloud('p/'+id,()=>db.collection('athletes/'+aid+'/plans').doc(id).delete());if(L.plans[aid])delete L.plans[aid][id];tombRec('plans',aid,id);lsSave();localRefresh();return Promise.resolve()},
+  log(aid,o){if(live)return cloud('l/'+o.id,()=>db.collection('athletes/'+aid+'/logs').doc(o.id).set(strip(o)));{const x=strip(o);x.updatedAt=nowIso();(L.logs[aid]=L.logs[aid]||{})[o.id]=x}markDirty(aid);lsSave();localRefresh();return Promise.resolve()},
+  delLog(aid,id){if(live)return cloud('l/'+id,()=>db.collection('athletes/'+aid+'/logs').doc(id).delete());if(L.logs[aid])delete L.logs[aid][id];tombRec('logs',aid,id);lsSave();localRefresh();return Promise.resolve()},
+  setting(name,obj){if(live)return cloud('cfg/'+name,()=>db.doc('settings/'+name).set(clone(obj)));L.settings[name]=clone(obj);ensureL();L.settingsAt[name]=nowIso();L.dirty.settings=true;lsSave();localRefresh();return Promise.resolve()}
 };
 async function existingIds(aid,kind){if(live){const sn=await db.collection('athletes/'+aid+'/'+kind).get();return new Set(sn.docs.map(d=>d.id))}return new Set(Object.keys((L[kind]||{})[aid]||{}))}
 async function listKind(aid,kind){if(live){const sn=await db.collection('athletes/'+aid+'/'+kind).get();return sn.docs.map(d=>Object.assign(clone(d.data()||{}),{id:d.id}))}return Object.keys((L[kind]||{})[aid]||{}).map(id=>Object.assign(clone(L[kind][aid][id]),{id}))}
@@ -1123,7 +1153,7 @@ function subCurrent(){
   unsubPlans=db.collection('athletes/'+aid+'/plans').orderBy('date','desc').limit(40).onSnapshot(sn=>{if(aid!==cur)return;plans=sn.docs.map(d=>Object.assign(clone(d.data()||{}),{id:d.id}));renderPlans()},()=>{});
   unsubLogs=db.collection('athletes/'+aid+'/logs').orderBy('date','desc').limit(400).onSnapshot(sn=>{if(aid!==cur)return;logs=sn.docs.map(d=>Object.assign(clone(d.data()||{}),{id:d.id}));renderAll()},()=>{});
 }
-function updateAth(fn){const a=A();if(!a)return;const b=clone(a);fn(b);b.updatedAt=new Date().toISOString();athletes=athletes.map(x=>x.id===b.id?b:x);W.athlete(b).catch(()=>{});renderAll()}
+function updateAth(fn){const a=A();if(!a)return;const b=clone(a);fn(b);const t=new Date().toISOString();['lv','jumps','rm','events'].forEach(k=>{const after=new Set((b[k]||[]).map(x=>x&&x.id));(a[k]||[]).forEach(x=>{if(x&&x.id&&!after.has(x.id))(b._del=b._del||{})[x.id]=t})});b.updatedAt=t;athletes=athletes.map(x=>x.id===b.id?b:x);W.athlete(b).catch(()=>{});renderAll()}
 
 /* ---------- profiles: manual + automatic from sensor sets ---------- */
 const bmOf=a=>num(a&&a.bm);
@@ -1710,7 +1740,7 @@ function renderSensorPanel(){
   $('#cLog').innerHTML=clog.length?'<thead><tr><th>Godz.</th><th>Krok</th><th>Szczegóły</th></tr></thead><tbody>'+[...clog].reverse().slice(0,30).map(r=>`<tr><td class="num">${esc(new Date(r.t).toLocaleTimeString('pl-PL'))}</td><td>${esc(r.step)}</td><td class="mono">${esc(r.info)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="mute">Jeszcze nie było próby połączenia.</td></tr></tbody>';
   $('#dResets').innerHTML=diag.resets.length?'Przerwy ciągłości: '+diag.resets.slice(-10).reverse().map(r=>`${esc(when(r.at))}: ${esc(r.reason)}`).join('; '):'';
 }
-function renderDataPanel(){$('#modeInfo').textContent=live?'Dane są w chmurze Claude i synchronizują się między Twoimi urządzeniami z tą aplikacją. Poza Claude (plik na Twojej stronie) aplikacja zapisuje dane lokalnie; przenoś je eksportem i importem.':'Tryb lokalny: dane zapisują się tylko w tej przeglądarce. Żeby przenieść je do wersji w Claude albo na inne urządzenie, użyj eksportu i importu.'}
+function renderDataPanel(){renderSyncBox();$('#modeInfo').textContent=live?'Eksport poniżej przeniesie dane z wersji w Claude do aplikacji na dawidzst-commits.github.io.':'Eksport i import przydają się do kopii zapasowej i do przeniesienia danych z wersji w Claude.'}
 const report=()=>JSON.stringify({format:'hbc-vbt-capture/1',created:new Date().toISOString(),env:{userAgent:navigator.userAgent,page:location.protocol+'//'+location.host,secureContext:window.isSecureContext,inFrame,inClaude:inClaude(),iOS:isIOS,webBluetooth:hasBT(),beacio:beacioState},connectionLog:clog,device:diag.name,service:P.SERVICE,props:diag.props,counts:diag.counts,complete:diag.dropped===0,dropped:diag.dropped,limits:{frames:4200,hexChars:850000},resets:diag.resets,frames:diag.frames},null,1);
 function copyText(text,msgEl,outEl){const done=ok=>{$(msgEl).textContent=ok?'Skopiowano.':'Zaznacz tekst i skopiuj ręcznie.'};const show=()=>{if(outEl){const o=$(outEl);o.hidden=false;o.value=text;o.focus();o.select()}};try{navigator.clipboard.writeText(text).then(()=>done(true),()=>{show();done(false)})}catch(e){show();done(false)}}
 async function buildExport(){
@@ -2141,7 +2171,7 @@ $('#xCopy').addEventListener('click',()=>copyText(lastExport,'#xMsg','#xOut'));
 $('#xSave').addEventListener('click',()=>saveFile(lastExportName,lastExport,'#xMsg'));
 $('#iFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{$('#iText').value=t;$('#iMsg').textContent='Plik wczytany. Naciśnij „Importuj”.'})});
 $('#iGo').addEventListener('click',()=>{const t=$('#iText').value.trim();if(!t){$('#iMsg').textContent='Wklej dane albo wybierz plik.';return}doImport(t,$('#iCfg').checked)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&tset&&tset.status==='running'&&!sim)pause('aplikacja przeszła w tło');if(!document.hidden)probe()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tset&&tset.status==='running'&&!sim)pause('aplikacja przeszła w tło');if(!document.hidden){probe();if(syncOn()&&(!SY.last||Date.now()-Date.parse(SY.last)>15000))syncNow()}});
 setInterval(()=>{renderChips();if(tset&&tset.status==='running')renderLive()},700);
 setInterval(()=>{if(!document.hidden)probe()},300000);
 
@@ -2220,6 +2250,178 @@ $('#cdForce').addEventListener('click',()=>{const d=pendingDev;hideConnHelp();if
 $('#cdCopy').addEventListener('click',()=>copyText(report(),'#cdMsg'));
 $('#sAll').addEventListener('click',()=>connect(true));
 $('#sHelp').addEventListener('click',()=>showConnHelp('check'));
+/* ---------- sync between devices through a PRIVATE GitHub repository ----------
+   Layout in the repo: hbc/athletes/<id>.json (athlete + sets + plans + logs + their deletions),
+   hbc/settings.json (thresholds, card scale), hbc/deleted.json (deleted athletes).
+   Merge: records by id, newer timestamp wins; deletions are kept as tombstones so they do not come back. */
+const SYNC_KEY='hbc.app.sync';
+let SY=(()=>{try{return JSON.parse(localStorage.getItem(SYNC_KEY)||'null')}catch(e){return null}})();
+let syncBusy=false,syncAgain=false,syncTimer=null,syncSt={st:'off',msg:'',at:null};
+const saveSY=()=>{try{if(SY)localStorage.setItem(SYNC_KEY,JSON.stringify(SY));else localStorage.removeItem(SYNC_KEY)}catch(e){}};
+const syncOn=()=>!live&&!!(SY&&SY.token&&SY.owner&&SY.repo);
+const recStamp=r=>r?String(r.updatedAt||r.editedAt||r.at||r.endedAt||r.startedAt||r.date||''):'';
+const nowIso=()=>new Date().toISOString();
+const deviceName=()=>/iPhone/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(navigator.userAgent)?'Android':/Mac/.test(navigator.platform)?'Mac':'komputer';
+function ensureL(){L.tomb=L.tomb||{};['athletes','sets','plans','logs'].forEach(k=>{L.tomb[k]=L.tomb[k]||{}});L.dirty=L.dirty||{};L.dirty.athletes=L.dirty.athletes||{};L.settingsAt=L.settingsAt||{}}
+function markDirty(aid){if(!L)return;ensureL();if(aid)L.dirty.athletes[aid]=1}
+function tombRec(kind,aid,id){ensureL();(L.tomb[kind][aid]=L.tomb[kind][aid]||{})[id]=nowIso();markDirty(aid)}
+function canonJSON(v){if(Array.isArray(v))return '['+v.map(canonJSON).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canonJSON(v[k])).join(',')+'}';return JSON.stringify(v)}
+const canonBundle=b=>{if(!b)return '';const c=Object.assign({},b);delete c.savedAt;delete c.by;return canonJSON(c)};
+function b64enc(str){const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+function b64dec(s){const bin=atob(String(s||'').replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+function gh(path,opt={}){
+  return fetch('https://api.github.com/repos/'+encodeURIComponent(SY.owner)+'/'+encodeURIComponent(SY.repo)+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+SY.token,'X-GitHub-Api-Version':'2022-11-28','Accept':'application/vnd.github+json'},opt.headers||{})}));
+}
+async function ghErr(r,what){
+  let m='';try{const j=await r.json();m=j.message||''}catch(e){}
+  if(r.status===401)return new Error('klucz dostępu jest nieprawidłowy albo wygasł');
+  if(r.status===403&&/rate limit/i.test(m))return new Error('GitHub chwilowo ogranicza liczbę zapytań, spróbuję później');
+  if(r.status===403||r.status===404)return new Error('brak dostępu do repozytorium '+SY.owner+'/'+SY.repo+(m?' ('+m+')':''));
+  return new Error((what||'GitHub')+': błąd '+r.status+(m?' ('+m+')':''));
+}
+async function remoteIndex(){
+  const r=await gh('/git/trees/'+encodeURIComponent(SY.branch||'main')+'?recursive=1');
+  if(r.status===409||r.status===404){const c=await gh('');if(!c.ok)throw await ghErr(c,'repozytorium');return {}}
+  if(!r.ok)throw await ghErr(r,'lista plików');
+  const j=await r.json(),out={};(j.tree||[]).forEach(t=>{if(t.type==='blob'&&t.path.startsWith('hbc/'))out[t.path]=t.sha});return out;
+}
+async function getFile(path){
+  const r=await gh('/contents/'+encPath(path),{headers:{Accept:'application/vnd.github.object'}});
+  if(r.status===404)return null;if(!r.ok)throw await ghErr(r,'odczyt '+path);
+  const j=await r.json();let txt;
+  if(j.encoding==='base64'&&j.content)txt=b64dec(j.content);
+  else{const rr=await gh('/contents/'+encPath(path),{headers:{Accept:'application/vnd.github.raw+json'}});if(!rr.ok)throw await ghErr(rr,'odczyt '+path);txt=await rr.text()}
+  return {sha:j.sha,data:JSON.parse(txt)};
+}
+async function putFile(path,obj,sha){
+  const body={message:'HBC: '+path.replace(/^hbc\//,'').replace(/\.json$/,'')+' ('+deviceName()+')',content:b64enc(JSON.stringify(obj))};if(sha)body.sha=sha;
+  const r=await gh('/contents/'+encPath(path),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)return {conflict:true};
+  if(!r.ok)throw await ghErr(r,'zapis '+path);
+  const j=await r.json();return {sha:j.content&&j.content.sha};
+}
+async function delFile(path,sha){const r=await gh('/contents/'+encPath(path),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'HBC: usunięto '+path.replace(/^hbc\//,''),sha})});if(!r.ok&&r.status!==404&&r.status!==409&&r.status!==422)throw await ghErr(r,'usuwanie '+path)}
+function bundleOf(aid){
+  ensureL();const a=L.athletes[aid];
+  return {format:'hbc-sync/1',athlete:a?Object.assign({id:aid},clone(a)):null,sets:clone(L.sets[aid]||{}),plans:clone(L.plans[aid]||{}),logs:clone(L.logs[aid]||{}),tomb:{sets:clone(L.tomb.sets[aid]||{}),plans:clone(L.tomb.plans[aid]||{}),logs:clone(L.tomb.logs[aid]||{})},savedAt:nowIso(),by:deviceName()};
+}
+const ITEM_KEYS=['lv','jumps','rm','events'];
+function mergeAthlete(x,y){
+  if(!x)return clone(y);if(!y)return clone(x);
+  const yNew=(y.updatedAt||'')>(x.updatedAt||''),newer=yNew?y:x,older=yNew?x:y,out=clone(newer);
+  const del=Object.assign({},x._del||{},y._del||{});
+  ITEM_KEYS.forEach(k=>{if(!older[k]&&!newer[k])return;const m={};(older[k]||[]).forEach(it=>{if(it&&it.id)m[it.id]=it});(newer[k]||[]).forEach(it=>{if(it&&it.id)m[it.id]=it});out[k]=Object.values(m).filter(it=>!del[it.id]).sort((p,q)=>p.id<q.id?-1:p.id>q.id?1:0).map(clone)});
+  if(Object.keys(del).length)out._del=del;
+  return out;
+}
+function mergeBundle(aid,b){
+  if(!b)return false;ensureL();let ch=false;
+  if(b.athlete){const ra=strip(b.athlete),la=L.athletes[aid]||null,m=mergeAthlete(la,ra);if(!la||canonJSON(m)!==canonJSON(la)){L.athletes[aid]=m;ch=true}}
+  for(const k of ['sets','plans','logs']){
+    const lt=(L.tomb[k][aid]=L.tomb[k][aid]||{}),rt=(b.tomb&&b.tomb[k])||{};
+    for(const id in rt){if(!lt[id]||rt[id]>lt[id]){lt[id]=rt[id];ch=true}}
+    const loc=(L[k][aid]=L[k][aid]||{}),rem=b[k]||{};
+    for(const id in rem){if(lt[id]&&lt[id]>=recStamp(rem[id]))continue;const l=loc[id];if(!l||recStamp(rem[id])>recStamp(l)){loc[id]=rem[id];ch=true}}
+    for(const id in lt){if(loc[id]&&lt[id]>=recStamp(loc[id])){delete loc[id];ch=true}}
+  }
+  return ch;
+}
+function dropAthleteLocal(id){delete L.athletes[id];delete L.sets[id];delete L.plans[id];delete L.logs[id];delete L.dirty.athletes[id]}
+function setSync(st,msg){
+  syncSt={st,msg:msg||'',at:st==='ok'?nowIso():syncSt.at};
+  if(!live){if(st==='busy')setStatus('Synchronizuję…');else if(st==='ok')setStatus('Zsynchronizowano '+hhmm(syncSt.at));else if(st==='err')setStatus('Błąd synchronizacji',true);else setStatus('Dane w tej przeglądarce')}
+  renderSyncBox();
+}
+function scheduleSync(ms){if(!syncOn())return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),ms==null?3000:ms)}
+async function syncNow(){
+  if(!syncOn())return;if(syncBusy){syncAgain=true;return}
+  syncBusy=true;clearTimeout(syncTimer);setSync('busy');ensureL();SY.shas=SY.shas||{};
+  try{
+    const idx=await remoteIndex();let changed=false;
+    // deleted athletes
+    const dp='hbc/deleted.json';let rdel=null;
+    if(idx[dp]&&idx[dp]!==SY.shas[dp]){const f=await getFile(dp);rdel=f&&f.data;if(f)SY.shas[dp]=f.sha}
+    let delChanged=false;
+    if(rdel&&rdel.athletes)for(const id in rdel.athletes){if(!L.tomb.athletes[id]||rdel.athletes[id]>L.tomb.athletes[id]){L.tomb.athletes[id]=rdel.athletes[id]}}
+    if(!rdel&&Object.keys(L.tomb.athletes).length&&!idx[dp])delChanged=true;
+    if(rdel&&Object.keys(L.tomb.athletes).some(id=>!rdel.athletes||rdel.athletes[id]!==L.tomb.athletes[id]))delChanged=true;
+    if(L.dirty.deleted)delChanged=true;
+    for(const id in L.tomb.athletes){const a=L.athletes[id];if(a&&L.tomb.athletes[id]>=(a.updatedAt||'')){dropAthleteLocal(id);changed=true}}
+    // settings
+    const sp='hbc/settings.json';let pushSettings=!!L.dirty.settings||(!idx[sp]&&Object.keys(L.settingsAt).length>0);
+    if(idx[sp]&&idx[sp]!==SY.shas[sp]){const f=await getFile(sp);if(f&&f.data){const rs=f.data;for(const n of ['presets','scale']){const ra=(rs.at||{})[n]||'',la=L.settingsAt[n]||'';if(rs[n]&&ra>la){L.settings[n]=rs[n];L.settingsAt[n]=ra;changed=true}else if(la>ra)pushSettings=true}SY.shas[sp]=f.sha}}
+    // athlete bundles from other devices
+    for(const p of Object.keys(idx)){
+      const m=p.match(/^hbc\/athletes\/(.+)\.json$/);if(!m)continue;const aid=m[1];
+      if(L.tomb.athletes[aid])continue;if(idx[p]===SY.shas[p])continue;
+      const f=await getFile(p);if(!f)continue;
+      if(f.data.athlete&&f.data.athlete.updatedAt&&L.tomb.athletes[aid])continue;
+      if(mergeBundle(aid,f.data))changed=true;
+      SY.shas[p]=f.sha;if(canonBundle(bundleOf(aid))!==canonBundle(f.data))L.dirty.athletes[aid]=1;
+    }
+    for(const aid in L.athletes){if(!idx['hbc/athletes/'+aid+'.json'])L.dirty.athletes[aid]=1}
+    if(changed){lsSave(true);importing=true;try{localRefresh()}finally{importing=false}}
+    // push local changes
+    for(const aid of Object.keys(L.dirty.athletes)){
+      if(!L.athletes[aid]){delete L.dirty.athletes[aid];continue}
+      const p='hbc/athletes/'+aid+'.json';let done=false;
+      for(let i=0;i<3&&!done;i++){
+        const res=await putFile(p,bundleOf(aid),SY.shas[p]||idx[p]);
+        if(!res.conflict){SY.shas[p]=res.sha;idx[p]=res.sha;delete L.dirty.athletes[aid];done=true;break}
+        const f=await getFile(p);
+        if(f){if(mergeBundle(aid,f.data)){lsSave(true);importing=true;try{localRefresh()}finally{importing=false}}SY.shas[p]=f.sha;idx[p]=f.sha}else{delete SY.shas[p];delete idx[p]}
+      }
+      if(!done)throw new Error('konflikt zapisu zawodnika, ponowię za chwilę');
+    }
+    if(pushSettings){
+      for(let i=0;i<3;i++){const res=await putFile(sp,{format:'hbc-sync/1',presets:L.settings.presets||null,scale:L.settings.scale||null,at:L.settingsAt},SY.shas[sp]||idx[sp]);if(!res.conflict){SY.shas[sp]=res.sha;L.dirty.settings=false;break}const f=await getFile(sp);if(f){SY.shas[sp]=f.sha;idx[sp]=f.sha}}
+    }
+    if(delChanged){
+      for(let i=0;i<3;i++){const res=await putFile(dp,{format:'hbc-sync/1',athletes:L.tomb.athletes},SY.shas[dp]||idx[dp]);if(!res.conflict){SY.shas[dp]=res.sha;L.dirty.deleted=false;break}const f=await getFile(dp);if(f){SY.shas[dp]=f.sha;idx[dp]=f.sha;if(f.data&&f.data.athletes)for(const id in f.data.athletes){if(!L.tomb.athletes[id]||f.data.athletes[id]>L.tomb.athletes[id])L.tomb.athletes[id]=f.data.athletes[id]}}}
+    }
+    for(const id in L.tomb.athletes){const p='hbc/athletes/'+id+'.json';if(idx[p]){await delFile(p,idx[p]);delete idx[p];delete SY.shas[p]}}
+    SY.last=nowIso();saveSY();lsSave(true);setSync('ok');
+  }catch(e){setSync('err',(e&&e.message)||String(e))}
+  finally{syncBusy=false;saveSY();if(syncAgain){syncAgain=false;scheduleSync(1500)}}
+}
+async function syncConnect(owner,repo,token){
+  const prev=SY;SY={owner:owner.trim(),repo:repo.trim(),token:token.trim(),shas:{},last:null};
+  try{
+    const r=await gh('');
+    if(!r.ok)throw await ghErr(r,'repozytorium');
+    const j=await r.json();
+    if(j.private!==true)throw new Error('repozytorium '+SY.owner+'/'+SY.repo+' jest publiczne, więc dane zawodników widziałby każdy. Zmień je na prywatne (Settings → Change visibility) albo załóż nowe jako Private.');
+    SY.branch=j.default_branch||'main';saveSY();ensureL();
+    Object.keys(L.athletes).forEach(id=>{L.dirty.athletes[id]=1});
+    if(Object.keys(L.settings||{}).length&&!Object.keys(L.settingsAt).length){Object.keys(L.settings).forEach(n=>{L.settingsAt[n]='1970-01-01T00:00:00.000Z'})}
+    lsSave(true);await syncNow();
+    if(syncSt.st==='err')throw new Error(syncSt.msg);
+  }catch(e){SY=prev&&prev.token?prev:null;saveSY();throw e}
+}
+const syncCode=()=>'HBC1:'+b64enc(JSON.stringify({o:SY.owner,r:SY.repo,t:SY.token}));
+function parseSyncCode(s){const m=String(s||'').trim().match(/^HBC1:([A-Za-z0-9+/=\s]+)$/);if(!m)return null;try{const j=JSON.parse(b64dec(m[1]));return j&&j.o&&j.r&&j.t?j:null}catch(e){return null}}
+function renderSyncBox(){
+  const box=$('#syncBox');if(!box)return;
+  $('#syncClaude').hidden=!live;$('#syncLocal').hidden=live;if(live)return;
+  const on=syncOn();$('#syncSetup').hidden=on;$('#syncActive').hidden=!on;
+  const st=$('#syncStatus');
+  if(!on){st.textContent='Wyłączona: dane są tylko na tym urządzeniu.';st.className='note'}
+  else if(syncSt.st==='err'){st.textContent='Błąd: '+syncSt.msg+'. Dane są bezpieczne na tym urządzeniu; spróbuję ponownie.';st.className='note warn'}
+  else if(syncSt.st==='busy'){st.textContent='Synchronizuję z '+SY.owner+'/'+SY.repo+'…';st.className='note'}
+  else st.textContent=`Włączona: ${SY.owner}/${SY.repo}`+(SY.last?` · ostatnio ${when(SY.last)}`:'')+'. Wyniki z tego urządzenia trafiają na pozostałe w kilka sekund.',st.className='note good';
+  if($('#modeBanner')&&!live&&on)$('#modeBanner').hidden=true;
+}
+
+$('#syConnect').addEventListener('click',async e=>{const b=e.currentTarget,o=$('#syOwner').value,r=$('#syRepo').value,t=$('#syToken').value;if(!o.trim()||!r.trim()||!t.trim()){$('#syMsg').textContent='Uzupełnij konto, repozytorium i klucz.';return}b.disabled=true;$('#syMsg').textContent='Łączę…';try{await syncConnect(o,r,t);$('#syToken').value='';$('#syMsg').textContent='Połączono. Synchronizacja działa automatycznie.';afterSyncJoin()}catch(err){$('#syMsg').textContent='Nie udało się: '+err.message}finally{b.disabled=false;renderSyncBox()}});
+$('#syCodeUse').addEventListener('click',async e=>{const c=parseSyncCode($('#syCodeIn').value);if(!c){$('#syMsg').textContent='To nie jest poprawny kod (zaczyna się od HBC1:).';return}const b=e.currentTarget;b.disabled=true;$('#syMsg').textContent='Łączę…';try{await syncConnect(c.o,c.r,c.t);$('#syCodeIn').value='';$('#syMsg').textContent='Połączono. Dane z drugiego urządzenia są już tutaj.';afterSyncJoin()}catch(err){$('#syMsg').textContent='Nie udało się: '+err.message}finally{b.disabled=false;renderSyncBox()}});
+$('#syNow').addEventListener('click',()=>syncNow());
+$('#syCode').addEventListener('click',()=>copyText(syncCode(),'#syMsg','#syCodeOut'));
+$('#syOff').addEventListener('click',e=>{if(!armed(e.target))return;SY=null;saveSY();setSync('off');$('#syMsg').textContent='Odłączono. Dane zostają na tym urządzeniu.'});
+$('#status').addEventListener('click',()=>{if(live||!A()||tset)return;tab='panel';showTab();showPanelTab('data')});
+window.addEventListener('online',()=>scheduleSync(500));
+setInterval(()=>{if(!document.hidden&&syncOn())syncNow()},45000);
+function afterSyncJoin(){if(importMode&&athletes.length){importMode=false;tab='today';if(!A())cur=athletes[0].id;onAthleteChange()}}
 /* ---------- boot ---------- */
 $('#tEx').innerHTML=EX.map(e=>`<option>${e.n}</option>`).join('')+'<option value="__other">Inne…</option>';
 $('#tEx').value='Przysiad';
@@ -2231,9 +2433,10 @@ function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null
 function startLocal(){
   live=false;L=lsLoad();booted=true;setStatus('Dane w tej przeglądarce');
   let hid=false;try{hid=localStorage.getItem('hbc.app.bannerOff')==='1'}catch(e){}
-  $('#modeBanner').hidden=hid;$('#modeTxt').textContent='Tryb lokalny: dane zapisują się w tej przeglądarce. Przenoszenie do wersji w Claude: Panel trenera → Dane.';
+  $('#modeBanner').hidden=hid||syncOn();$('#modeTxt').textContent='Dane zapisują się tylko na tym urządzeniu. Żeby wyniki były też na telefonie i laptopie, włącz synchronizację: Panel trenera → Dane.';
   athletes=Object.keys(L.athletes).map(id=>Object.assign(clone(L.athletes[id]),{id})).sort(byName);applyCfg(L.settings);
   restoreDraft();if(!cur&&athletes.length)cur=athletes[0].id;onAthleteChange();
+  if(syncOn()){setSync('busy');syncNow()}
 }
 function startCloud(){
   live=true;let first=true;setStatus('Łączę z bazą…');
