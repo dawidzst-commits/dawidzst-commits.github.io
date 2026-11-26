@@ -341,6 +341,14 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
 .cday{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .cday header{display:flex;gap:14px;align-items:center}
 .cdl{font:italic 800 54px "Barlow Condensed",sans-serif;color:var(--red);text-shadow:0 0 20px rgba(255,46,67,.65);line-height:.85;width:44px;text-align:center}
+.cday-s .cdl{font-size:44px;width:auto;white-space:nowrap}.cday-s .cdl i{font-size:28px;color:var(--mute);text-shadow:none;margin:0 2px}
+.cctl{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.cmode{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.cmode button{background:rgba(255,255,255,.03);border:0;color:var(--mute);padding:7px 16px;min-height:52px;font:italic 800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;text-align:left}
+.cmode button+button{border-left:1px solid var(--line2)}
+.cmode button small{display:block;font:600 12.5px Barlow,sans-serif;text-transform:none;color:var(--mute)}
+.cmode button[aria-checked=true]{background:linear-gradient(180deg,#ff4a5c,#d7262f);color:#fff;box-shadow:var(--glow)}
+.cmode button[aria-checked=true] small{color:#ffe1e4}
 .cday[data-day=B] .cdl{color:var(--cyan);text-shadow:0 0 20px rgba(53,224,255,.6)}
 .cday header b{display:block;font:italic 800 27px "Barlow Condensed",sans-serif;text-transform:uppercase;line-height:1}
 .cday header small{color:var(--mute);font-size:14px}
@@ -690,9 +698,9 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
       <div class="chead">
         <div>
           <h2 class="ctitle">Kondycja <span>air bike</span></h2>
-          <p class="note" style="margin:4px 0 0;max-width:46rem">Bateria 5 testów w 2 dniach. Z wyników aplikacja liczy moc krytyczną (CP) i rezerwę W′, a z nich moce do planu kondycyjnego.</p>
+          <p id="cIntro" class="note" style="margin:4px 0 0;max-width:46rem"></p>
         </div>
-        <label class="cbike">Rower<select id="cBike"></select></label>
+        <div class="cctl"><div id="cMode" class="cmode" role="radiogroup" aria-label="Wersja testów"><button type="button" role="radio" data-cmode="simple">Prosta<small>2 testy · tylko kalorie</small></button><button type="button" role="radio" data-cmode="full">Pełna<small>5 testów · waty</small></button></div><label class="cbike">Rower<select id="cBike"></select></label></div>
       </div>
       <div id="cWarn"></div>
       <div id="cTiles" class="ctiles"></div>
@@ -703,6 +711,16 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
 
       <h3 class="sec">Bateria testów</h3>
       <div class="cdays">
+        <article class="cday cday-s" data-day="S">
+          <header><span class="cdl">10<i>+</i>3</span><div><b>Test prosty: 10 + 3 min</b><small>ok. 65 min · jeden dzień · tylko kalorie</small></div></header>
+          <ol>
+            <li><b>10 min maks.</b>: jak najwięcej kalorii. Na koniec zapisz kalorie z konsoli i tętno, po minucie tętno jeszcze raz.</li>
+            <li><b>30 min przerwy</b>: luźno albo odpoczynek.</li>
+            <li><b>3 min maks.</b>: jak najwięcej kalorii. Zapisz kalorie.</li>
+          </ol>
+          <p class="note" style="margin:0">Z tych dwóch liczb aplikacja liczy CP i W′, a plan dostaje tempa w kaloriach na minutę i na interwał. Bez łapania watów w przerwach.</p>
+          <button class="btn red" type="button" data-crun="S">▶ Prowadź test</button>
+        </article>
         <article class="cday" data-day="A">
           <header><span class="cdl">A</span><div><b>Moc i beztlenowe</b><small>ok. 35 min z rozgrzewką</small></div></header>
           <ol>
@@ -1416,16 +1434,18 @@ var HBCCond=(function(){
     const cycles=Math.round(match*60/30),base=easyP(pr,HBC.simBase),R=easyP(pr,HBC.rest),target=HBC.sim[clamp(k,0,2)];
     const build=B=>{const s=[];for(let r=0;r<rounds;r++){for(let c=0;c<cycles;c++){s.push({sec:26,p:base},{sec:4,p:B})}if(r<rounds-1)s.push({sec:180,p:R})}return s};
     let B=null,lowW=false;
-    if(pr.cp&&pr.wp){const hi=pr.peak&&pr.unit==='W'?pr.peak*0.95:pr.cp*3;B=adjP(solve(build,pr.cp,pr.wp,pr.unit,target,pr.cp,hi),o);lowW=B<pr.cp*1.15}
+    const calM=pr.unit==='cal';
+    if(pr.cp&&pr.wp&&!calM){const hi=pr.peak?pr.peak*0.95:pr.cp*3;B=adjP(solve(build,pr.cp,pr.wp,pr.unit,target,pr.cp,hi),o);lowW=B<pr.cp*1.15}
     const segs=warm(pr,8);
-    for(let r=0;r<rounds;r++){for(let c=0;c<cycles;c++){segs.push({kind:'steady',sec:26,p:base,lab:`Runda ${r+1}/${rounds}`,t:base?rate(base,pr.unit):'RPE 6–7'},{kind:'work',sec:4,p:B,lab:`Runda ${r+1}/${rounds} · ZRYW`,t:B?rate(B,pr.unit):'RPE 9'})}if(r<rounds-1)segs.push({kind:'rest',sec:180,p:R,lab:'Przerwa między walkami'})}
+    for(let r=0;r<rounds;r++){for(let c=0;c<cycles;c++){segs.push({kind:'steady',sec:26,p:base,lab:`Runda ${r+1}/${rounds}`,t:base?rate(base,pr.unit):'RPE 6–7'},{kind:'work',sec:4,p:B,lab:`Runda ${r+1}/${rounds} · ZRYW`,t:B?rate(B,pr.unit):calM?'ALL-OUT':'RPE 9'})}if(r<rounds-1)segs.push({kind:'rest',sec:180,p:R,lab:'Przerwa między walkami'})}
     segs.push(...cool(pr));
-    return mk('sim',`Symulacja walk ${rounds} × ${match} min`,`Rundy jak walka na Twoim poziomie. W walce BJJ akcje wysokiej intensywności trwają ok. 4 s, a wysiłek do pauzy to ok. 6:1 (Andreato i wsp. 2013). Co 30 s: 26 s mocnego tempa i 4 s zrywu. Moc zrywu z modelu W′bal tak, by rezerwa W′ spadła do ok. ${Math.round(target*100)}% (HBC).${lowW?' Uwaga: przy tym W′ zryw wychodzi niski. Skróć rundy albo zmniejsz ich liczbę.':''}`,segs,
-      [`${rounds} × ${match} min: co 30 s → 26 s @ ${base?rateTxt(pr,base):'RPE 6–7'} + 4 s zryw @ ${B?rate(B,pr.unit):'RPE 9'} · 3 min luźno między walkami`],{target});
+    return mk('sim',`Symulacja walk ${rounds} × ${match} min`,`Rundy jak walka na Twoim poziomie. W walce BJJ akcje wysokiej intensywności trwają ok. 4 s, a wysiłek do pauzy to ok. 6:1 (Andreato i wsp. 2013). Co 30 s: 26 s mocnego tempa i 4 s zrywu. ${calM?'Przy kaloriach zryw robisz na maksa (4 s to za krótko, żeby pilnować kalorii), a tempo między zrywami trzymasz z kalorii.':`Moc zrywu z modelu W′bal tak, by rezerwa W′ spadła do ok. ${Math.round(target*100)}% (HBC).`}${lowW?' Uwaga: przy tym W′ zryw wychodzi niski. Skróć rundy albo zmniejsz ich liczbę.':''}`,segs,
+      [`${rounds} × ${match} min: co 30 s → 26 s @ ${base?rateTxt(pr,base):'RPE 6–7'} + 4 s zryw ${B?'@ '+rate(B,pr.unit):calM?'all-out':'@ RPE 9'} · 3 min luźno między walkami`],{target});
   }
   function testDay(day,o){
-    o=o||{};const S=[],add=(kind,sec,lab,x)=>S.push(Object.assign({kind,sec,lab,p:null},x||{}));
-    const end=(pre,lab)=>[{k:pre+'.w',lab:`Średnia moc ${lab} (W)`},{k:pre+'.cal',lab:`Kalorie ${lab}`},{k:pre+'.hr',lab:'Tętno na koniec'},{k:pre+'.hr60',lab:'Tętno po 1 min'}];
+    o=o||{};if(day==='S'){o=Object.assign({},o,{simple:true,sameDay:true});day='B'}
+    const S=[],add=(kind,sec,lab,x)=>S.push(Object.assign({kind,sec,lab,p:null},x||{}));
+    const end=(pre,lab)=>(o.simple?[]:[{k:pre+'.w',lab:`Średnia moc ${lab} (W)`}]).concat([{k:pre+'.cal',lab:`Kalorie ${lab}`},{k:pre+'.hr',lab:'Tętno na koniec'},{k:pre+'.hr60',lab:'Tętno po 1 min'}]);
     if(day==='A'){
       add('warm',240,'Rozgrzewka — łatwo');
       for(let i=1;i<=3;i++){add('work',4,`Przyspieszenie ${i}/3`,{t:'ok. 80%, nie na maksa'});add('rest',56,'Luźno')}
@@ -1457,7 +1477,7 @@ var HBCCond=(function(){
     }
     return S;
   }
-  function sTest(day){const segs=testDay(day);return mk('test'+day,day==='A'?'Test kontrolny — dzień A':'Test kontrolny — dzień B',day==='A'?'Moc szczytowa, sprinty powtarzane i 30 s. Porównasz z poprzednim testem.':'10 min i 3 min maks. Nowe CP i W′, czyli nowe moce do planu.',segs,[day==='A'?'3 × 8 s, 6 × 6 s co 30 s, 30 s all-out':'10 min maks., 30 min przerwy, 3 min maks.'])}
+  function sTest(day){const segs=testDay(day);if(day==='S')return mk('testS','Test kontrolny: 10 + 3 min','Dwa testy jednego dnia, odczytujesz tylko kalorie. Nowe CP i W′, czyli nowe tempa do kolejnego planu.',segs,['10 min maks., 30 min przerwy, 3 min maks. · zapisz kalorie i tętno']);return mk('test'+day,day==='A'?'Test kontrolny — dzień A':'Test kontrolny — dzień B',day==='A'?'Moc szczytowa, sprinty powtarzane i 30 s. Porównasz z poprzednim testem.':'10 min i 3 min maks. Nowe CP i W′, czyli nowe moce do planu.',segs,[day==='A'?'3 × 8 s, 6 × 6 s co 30 s, 30 s all-out':'10 min maks., 30 min przerwy, 3 min maks.'])}
 
   /* ---------- plan ---------- */
   const PH={
@@ -1482,17 +1502,17 @@ var HBCCond=(function(){
     if(ph==='spec')return (combat?[sSim(pr,k,o),sVo2(pr,2,o)]:[sVo2(pr,2,o),sRsa(pr,k,o)]).concat(S===3?[sAlac(pr,0,o,8)]:[]);
     if(ph==='taper1')return [sVo2(pr,0,o,'taper1'),sAlac(pr,0,o,6)].concat(S===3?[sAer(pr,0,o,25)]:[]);
     if(ph==='taper2')return [sVo2(pr,0,o,'taper2'),sAlac(pr,0,o,4)];
-    return [sTest('A'),sTest('B')];
+    return o.simple?[sTest('S'),sAer(pr,0,o,30)]:[sTest('A'),sTest('B')];
   }
   function plan(pr,o){
-    o=Object.assign({weeks:6,sess:2,combat:false,match:6,rounds:4,adj:0,start:null,event:null},o||{});
+    o=Object.assign({weeks:6,sess:2,combat:false,match:6,rounds:4,adj:0,start:null,event:null,simple:false},o||{});
     const N=clamp(Math.round(num(o.weeks)||6),2,12),start=o.start||dayStr(Math.floor(Date.now()/864e5));
     let wte=null;if(o.event&&o.event.date){const d=dayNum(o.event.date)-dayNum(start);if(d>=0)wte=Math.max(1,Math.ceil((d+1)/7))}
     const ph=phases(N,wte,!!o.combat),cnt={},weeks=[];
     ph.forEach((p,i)=>{const k=cnt[p]=(cnt[p]==null?0:cnt[p]+1);weeks.push({n:i+1,from:dayStr(dayNum(start)+7*i),phase:p,name:PH[p].n,note:PH[p].d,sessions:weekSessions(p,k,pr,o)})});
     const warn=pr.warn.slice();
-    if(!pr.cp)warn.push('Brak CP i W′: interwały mają cele z tętna i RPE. Zrób dzień B baterii (10 i 3 min), a plan dostanie moce w watach.');
-    if(!pr.peak)warn.push('Brak mocy szczytowej: sprinty bez progu w watach. Zrób dzień A baterii.');
+    if(!pr.cp)warn.push(o.simple?'Brak CP i W′: interwały mają cele z tętna i RPE. Zrób test 10 + 3 min, a plan dostanie tempa w kaloriach.':'Brak CP i W′: interwały mają cele z tętna i RPE. Zrób dzień B baterii (10 i 3 min), a plan dostanie moce w watach.');
+    if(!pr.peak&&!o.simple)warn.push('Brak mocy szczytowej: sprinty bez progu w watach. Zrób dzień A baterii.');
     return {weeks,wte,start,N,warn};
   }
   function basisLines(pr){
@@ -2161,7 +2181,7 @@ function renderJHist(a){const js=[...(a.jumps||[])].sort((x,y)=>x.date<y.date?1:
 /* ---------- KONDYCJA (air bike) ---------- */
 const CRUN_KEY='hbc.app.crun';
 let cPlanCur=null,cPlanText='',RUN=null,runTimer=null;
-function condCfg(a){a=a||A();const d={bike:'assault',sess:2,combat:!!(a&&K.isCombat(a.sport)),match:(a&&K.beltMatch(a.detail))||6,rounds:4,adj:0,weeks:null,event:'auto',sameDay:true,start:null};return Object.assign(d,(a&&a.condCfg)||{})}
+function condCfg(a){a=a||A();const full=!!(a&&(a.cond||[]).some(t=>t&&['peak','rsa','s30'].includes(t.kind)));const d={mode:full?'full':'simple',bike:'assault',sess:2,combat:!!(a&&K.isCombat(a.sport)),match:(a&&K.beltMatch(a.detail))||6,rounds:4,adj:0,weeks:null,event:'auto',sameDay:true,start:null};return Object.assign(d,(a&&a.condCfg)||{})}
 function saveCfg(patch){updateAth(b=>{b.condCfg=Object.assign(condCfg(b),patch)})}
 function condTests(a){return ((a&&a.cond)||[]).filter(t=>t&&K.KINDS[t.kind])}
 function condProfile(a,bike){return K.profile(condTests(a),{bike:bike||condCfg(a).bike,bm:bmOf(a)})}
@@ -2189,10 +2209,13 @@ function renderCond(a){
   const p10p=condPrev(a,'p10',cfg.bike,t=>U==='cal'?(K.pos(t.cal)?t.cal/10:null):K.pos(t.w));
   const wpTxt=pr.wp!=null?(U==='cal'?fmt(pr.wp,1):fmt(pr.wp/1000,1)):null,wpU=U==='cal'?'kcal':'kJ';
   const over=U==='cal'?5:100,lasts=pr.wp!=null?pr.wp/(U==='cal'?over/60:over):null;
+  const simple=cfg.mode==='simple';$$('#cMode [data-cmode]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.cmode===cfg.mode)));
+  $$('.cday').forEach(c=>c.hidden=simple?c.dataset.day!=='S':c.dataset.day==='S');
+  $('#cIntro').textContent=simple?'Wersja prosta: 2 testy jednego dnia (10 i 3 min), odczytujesz tylko kalorie. Z nich aplikacja liczy moc krytyczną (CP) i rezerwę W′, a z nich tempa do planu.':'Wersja pełna: 5 testów w 2 dniach, odczyt watów. Z wyników aplikacja liczy moc krytyczną (CP) i rezerwę W′, a z nich moce do planu kondycyjnego.';
   $('#cTiles').innerHTML=[
-    cTile('Moc szczytowa',pr.peak!=null?String(Math.round(pr.peak)):null,'W',pr.peakRel?fmt(pr.peakRel,1)+' W/kg':'3 × 8 s all-out','hot',cDelta(pr.peak,pk,0,' W')),
-    cTile('Sprinty powtarzane',pr.rsa?fmt(pr.rsa.sdec,1):null,'%',pr.rsa?'spadek mocy w 6 sprintach':'6 × 6 s co 30 s','',cDelta(pr.rsa&&pr.rsa.sdec,rp,1,' pkt',true)),
-    cTile('Sprint 30 s',pr.s30!=null?String(Math.round(pr.s30)):pr.s30cal!=null?fmt(pr.s30cal,1):null,pr.s30!=null?'W':'kcal',pr.s30Rel?fmt(pr.s30Rel,1)+' W/kg':'średnia z 30 s'),
+    simple&&!pr.peak?'':cTile('Moc szczytowa',pr.peak!=null?String(Math.round(pr.peak)):null,'W',pr.peakRel?fmt(pr.peakRel,1)+' W/kg':'3 × 8 s all-out','hot',cDelta(pr.peak,pk,0,' W')),
+    simple&&!pr.rsa?'':cTile('Sprinty powtarzane',pr.rsa?fmt(pr.rsa.sdec,1):null,'%',pr.rsa?'spadek mocy w 6 sprintach':'6 × 6 s co 30 s','',cDelta(pr.rsa&&pr.rsa.sdec,rp,1,' pkt',true)),
+    simple&&pr.s30==null&&pr.s30cal==null?'':cTile('Sprint 30 s',pr.s30!=null?String(Math.round(pr.s30)):pr.s30cal!=null?fmt(pr.s30cal,1):null,pr.s30!=null?'W':'kcal',pr.s30Rel?fmt(pr.s30Rel,1)+' W/kg':'średnia z 30 s'),
     cTile('Moc krytyczna CP',pr.cp!=null?(U==='cal'?fmt(pr.cp,1):String(Math.round(pr.cp))):null,U==='cal'?'kcal/min':'W',pr.cpRel?fmt(pr.cpRel,2)+' W/kg':'z testów 10 i 3 min','cyan'),
     cTile('Rezerwa W′',wpTxt,wpU,lasts!=null?`starczy na ok. ${K.mmss(lasts)} przy CP + ${over} ${U==='cal'?'kcal/min':'W'}`:'zapas na zrywy ponad CP','cyan'),
     cTile('10 min maks.',pr.p10!=null?(U==='cal'?fmt(pr.p10,1):String(Math.round(pr.p10))):null,U==='cal'?'kcal/min':'W',pr.p3!=null?`3 min: ${K.rate(pr.p3,U)}`:'średnia z 10 min','',cDelta(pr.p10,p10p,U==='cal'?1:0,U==='cal'?' kcal/min':' W')),
@@ -2210,7 +2233,7 @@ function renderCond(a){
   $('#cSameDay').checked=cfg.sameDay!==false;$('#cRunB3').hidden=cfg.sameDay!==false;
   renderCHist(a);
   if(!$('#cDate').value)$('#cDate').value=today();
-  if(!$('#cKind').options.length){$('#cKind').innerHTML=Object.keys(K.KINDS).map(k=>`<option value="${k}">${esc(K.KINDS[k].n)}</option>`).join('');renderCFields()}
+  const kinds=simple?['p10','p3']:Object.keys(K.KINDS),kSig=kinds.join();if($('#cKind').dataset.sig!==kSig){const keep=$('#cKind').value;$('#cKind').dataset.sig=kSig;$('#cKind').innerHTML=kinds.map(k=>`<option value="${k}">${esc(K.KINDS[k].n)}</option>`).join('');if(kinds.includes(keep))$('#cKind').value=keep;renderCFields()}
   const evs=condEvents(a);$('#cEvent').innerHTML=`<option value="auto">Automatycznie: najbliższy start A lub B</option>`+evs.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} · ${esc(fdate(e.date))} (${esc(e.prio)})</option>`).join('')+'<option value="none">Bez startu (blok z testem na końcu)</option>';
   $('#cEvent').value=evs.some(e=>e.id===cfg.event)||cfg.event==='none'?cfg.event:'auto';
   if(document.activeElement!==$('#cWeeks'))$('#cWeeks').value=cfg.weeks||condWeeksAuto(a,cfg);
@@ -2251,13 +2274,13 @@ function renderCHist(a){
 function renderCFields(){
   const k=$('#cKind').value||'peak',kd=K.KINDS[k];let h='';
   if(kd.att)h=`<div class="catt">`+Array.from({length:kd.att},(_,i)=>`<label>${k==='peak'?'Próba':'Sprint'} ${i+1}: szczyt (W)<input inputmode="numeric" data-cf="s${i}"></label>`).join('')+'</div>';
-  else h=`<div class="egrid"><label>Średnia moc (W)<input inputmode="numeric" data-cf="w"></label><label>Kalorie<input inputmode="decimal" data-cf="cal"></label><label>Tętno na koniec<input inputmode="numeric" data-cf="hr"></label><label>Tętno po 1 min<input inputmode="numeric" data-cf="hr60"></label></div>`;
-  $('#cFields').innerHTML=h+`<p class="note">${esc(kd.d)}. ${kd.att?'':'Średnia moc w W jest najlepsza do liczenia CP. Gdy rower pokazuje tylko kalorie, wpisz kalorie w obu testach (3 i 10 min).'}</p>`;
+  else h=`<div class="egrid">${condCfg().mode==='simple'?'':'<label>Średnia moc (W)<input inputmode="numeric" data-cf="w"></label>'}<label>Kalorie<input inputmode="decimal" data-cf="cal"></label><label>Tętno na koniec<input inputmode="numeric" data-cf="hr"></label><label>Tętno po 1 min<input inputmode="numeric" data-cf="hr60"></label></div>`;
+  $('#cFields').innerHTML=h+`<p class="note">${esc(kd.d)}. ${kd.att?'':condCfg().mode==='simple'?'Wpisz kalorie z konsoli po teście. Tętno jest opcjonalne.':'Średnia moc w W jest najlepsza do liczenia CP. Gdy rower pokazuje tylko kalorie, wpisz kalorie w obu testach (3 i 10 min).'}</p>`;
 }
 function renderCPlan(a,cfg,pr){
   const out=$('#cPlan');
   if(!cfg.start){out.innerHTML='<p class="mute">Ustaw parametry i kliknij „Ułóż plan”. Plan bierze moce z najnowszych testów na wybranym rowerze.</p>';$('#cPlanSave').hidden=$('#cPlanCopy').hidden=true;cPlanCur=null;return}
-  const ev=condEvent(a,cfg),o={weeks:cfg.weeks||condWeeksAuto(a,cfg),sess:cfg.sess,combat:cfg.combat,match:cfg.match,rounds:cfg.rounds,adj:cfg.adj,start:cfg.start,event:ev?{date:ev.date,name:ev.name}:null};
+  const ev=condEvent(a,cfg),o={weeks:cfg.weeks||condWeeksAuto(a,cfg),sess:cfg.sess,combat:cfg.combat,match:cfg.match,rounds:cfg.rounds,adj:cfg.adj,start:cfg.start,event:ev?{date:ev.date,name:ev.name}:null,simple:cfg.mode==='simple'};
   const P=K.plan(pr,o);cPlanCur={P,o,pr};cPlanText=K.planText(P,pr,o);
   const basis=K.basisLines(pr);
   out.innerHTML=`<div class="cphead"><div><b>${P.N} tygodni od ${esc(fdate(P.start))}</b><span>${ev?`do startu: ${esc(ev.name)}, ${esc(fdate(ev.date))}`:'bez startu w planie'} · ${o.sess===3?3:2} sesje kondycyjne w tygodniu · ${esc(bikeName(cfg.bike))}</span></div></div>`+
@@ -2374,6 +2397,7 @@ function runSaveSession(){
 }
 
 $('#cBike').addEventListener('change',e=>saveCfg({bike:e.target.value}));
+$('#cMode').addEventListener('click',e=>{const b=e.target.closest('[data-cmode]');if(b)saveCfg({mode:b.dataset.cmode})});
 $('#cSameDay').addEventListener('change',e=>saveCfg({sameDay:e.target.checked}));
 $('#cKind').addEventListener('change',renderCFields);
 $('#cForm').addEventListener('submit',e=>{
@@ -2399,7 +2423,7 @@ $('#cPlanSave').addEventListener('click',()=>{const a=A();if(!a||!cPlanText)retu
 $('#cPlanCopy').addEventListener('click',()=>copyText(cPlanText,'#cPlanMsg'));
 $('#t-cond').addEventListener('click',e=>{
   const d=e.target.closest('[data-crun]');
-  if(d){const a=A(),cfg=condCfg(a),day=d.dataset.crun;runOpen({mode:'test',day,title:day==='A'?'Test kondycji — dzień A':day==='B3'?'Test kondycji — 3 min':'Test kondycji — dzień B',unit:'W'},K.testDay(day,{sameDay:cfg.sameDay!==false}));return}
+  if(d){const a=A(),cfg=condCfg(a),day=d.dataset.crun;runOpen({mode:'test',day,title:day==='A'?'Test kondycji — dzień A':day==='B3'?'Test kondycji — 3 min':day==='S'?'Test kondycji — 10 + 3 min':'Test kondycji — dzień B',unit:'W'},K.testDay(day,{sameDay:cfg.sameDay!==false}));return}
   const s=e.target.closest('[data-crun-s]');
   if(s&&cPlanCur){const [wi,si]=s.dataset.crunS.split(':').map(Number),w=cPlanCur.P.weeks[wi],ses=w&&w.sessions[si];if(ses){if(/^test/.test(ses.key)){runOpen({mode:'test',day:ses.key.slice(4),title:ses.title,unit:'W'},K.testDay(ses.key.slice(4),{sameDay:condCfg().sameDay!==false}));return}runOpen({mode:'session',key:ses.key,title:`Tydz. ${w.n}: ${ses.title}`,unit:cPlanCur.pr.unit||'W'},ses.segs)}return}
   if(e.target.id==='cAdjReset'){saveCfg({adj:0});return}
