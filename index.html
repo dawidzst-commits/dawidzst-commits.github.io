@@ -777,7 +777,7 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
           <label id="cRoundsL">Walk w dniu startu<input id="cRounds" inputmode="numeric"></label>
         </div>
         <p id="cAdjNote" class="note"></p>
-        <div class="row"><button class="btn red" type="submit">Ułóż plan</button><button id="cPlanSave" class="btn ghost" type="button" hidden>Zapisz w zakładce Plan</button><button id="cPlanCopy" class="btn ghost" type="button" hidden>Kopiuj tekst</button><span id="cPlanMsg" class="note"></span></div>
+        <div class="row"><button class="btn red" type="submit">Ułóż plan</button><button id="cPlanSave" class="btn ghost" type="button" hidden>Zapisz w zakładce Plan</button><button id="cPlanCopy" class="btn ghost" type="button" hidden>Kopiuj tekst</button><button id="cPlanDel" class="btn ghost" type="button" hidden>Usuń plan</button><span id="cPlanMsg" class="note"></span></div>
       </form>
       <div id="cPlan" class="cplan"></div>
 
@@ -2279,7 +2279,7 @@ function renderCFields(){
 }
 function renderCPlan(a,cfg,pr){
   const out=$('#cPlan');
-  if(!cfg.start){out.innerHTML='<p class="mute">Ustaw parametry i kliknij „Ułóż plan”. Plan bierze moce z najnowszych testów na wybranym rowerze.</p>';$('#cPlanSave').hidden=$('#cPlanCopy').hidden=true;cPlanCur=null;return}
+  if(!cfg.start){out.innerHTML='<p class="mute">Ustaw parametry i kliknij „Ułóż plan”. Plan bierze moce z najnowszych testów na wybranym rowerze.</p>';$('#cPlanSave').hidden=$('#cPlanCopy').hidden=$('#cPlanDel').hidden=true;cPlanCur=null;return}
   const ev=condEvent(a,cfg),o={weeks:cfg.weeks||condWeeksAuto(a,cfg),sess:cfg.sess,combat:cfg.combat,match:cfg.match,rounds:cfg.rounds,adj:cfg.adj,start:cfg.start,event:ev?{date:ev.date,name:ev.name}:null,simple:cfg.mode==='simple'};
   const P=K.plan(pr,o);cPlanCur={P,o,pr};cPlanText=K.planText(P,pr,o);
   const basis=K.basisLines(pr);
@@ -2287,7 +2287,7 @@ function renderCPlan(a,cfg,pr){
     (P.warn.length?P.warn.map(w=>`<p class="cwarn">${esc(w)}</p>`).join(''):'')+
     (basis.length?`<p class="note">Na podstawie: ${esc(basis.join(' · '))}</p>`:'')+
     P.weeks.map((w,wi)=>`<section class="cweek ph-${w.phase}"><header><b>Tydzień ${w.n} · ${esc(w.name)}</b><span>od ${esc(fdate(w.from))} · ${esc(w.note)}</span></header>`+w.sessions.map((s,si)=>`<div class="cses"><span class="ci">${si+1}</span><div><b>${esc(s.title)}</b>${s.lines.map(l=>`<p>${esc(l)}</p>`).join('')}<details class="cwhy"><summary>ok. ${s.min} min · dlaczego tak</summary><p>${esc(s.why)}</p></details></div><button type="button" class="btn red small" data-crun-s="${wi}:${si}">▶ Start</button></div>`).join('')+'</section>').join('');
-  $('#cPlanSave').hidden=$('#cPlanCopy').hidden=false;
+  $('#cPlanSave').hidden=$('#cPlanCopy').hidden=$('#cPlanDel').hidden=false;
 }
 function renderCResume(a){
   const r=runLoad(),el=$('#cResume');
@@ -2421,6 +2421,7 @@ $('#cPlanForm').addEventListener('submit',e=>{
 $('#cEvent').addEventListener('change',()=>{const a=A();if(a)$('#cWeeks').value=condWeeksAuto(a,Object.assign(condCfg(a),{event:$('#cEvent').value}))});
 $('#cPlanSave').addEventListener('click',()=>{const a=A();if(!a||!cPlanText)return;W.plan(a.id,{id:uid(),date:new Date().toISOString(),kind:'cond',title:'Plan kondycyjny (air bike)',goal:cPlanCur&&cPlanCur.o.event?cPlanCur.o.event.name:'',text:cPlanText}).then(()=>{$('#cPlanMsg').textContent='Zapisano w zakładce Plan.'},()=>{$('#cPlanMsg').textContent='Nie udało się zapisać.'})});
 $('#cPlanCopy').addEventListener('click',()=>copyText(cPlanText,'#cPlanMsg'));
+$('#cPlanDel').addEventListener('click',e=>{if(!armed(e.currentTarget))return;delete e.currentTarget.dataset.armed;e.currentTarget.textContent='Usuń plan';saveCfg({start:null});$('#cPlanMsg').textContent='Plan usunięty.'});
 $('#t-cond').addEventListener('click',e=>{
   const d=e.target.closest('[data-crun]');
   if(d){const a=A(),cfg=condCfg(a),day=d.dataset.crun;runOpen({mode:'test',day,title:day==='A'?'Test kondycji — dzień A':day==='B3'?'Test kondycji — 3 min':day==='S'?'Test kondycji — 10 + 3 min':'Test kondycji — dzień B',unit:'W'},K.testDay(day,{sameDay:cfg.sameDay!==false}));return}
