@@ -315,6 +315,88 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
 .ovrb{animation:pulse 3.2s ease-in-out infinite}
 @keyframes pulse{50%{filter:drop-shadow(0 0 24px var(--tc))}}
 }
+
+/* kondycja */
+.ctitle{font-size:clamp(38px,5.4vw,58px);margin:0}
+.ctitle span{color:var(--cyan);text-shadow:0 0 18px rgba(53,224,255,.55)}
+.chead{display:flex;gap:16px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.cbike{min-width:14rem}
+.cres{margin-bottom:14px;border-radius:10px;align-items:center;flex-wrap:wrap}
+.cwarn{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--yellow);background:rgba(255,201,60,.08);border-radius:6px;font-size:15px}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:10px;margin:18px 0}
+.ctile{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 17px;overflow:hidden}
+.ctile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc,rgba(255,255,255,.18))}
+.ctile.hot{--cc:var(--red)}.ctile.cyan{--cc:var(--cyan)}
+.ctile>.cl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ctile b{display:block;font:italic 800 40px "Barlow Condensed",sans-serif;line-height:1.05;white-space:nowrap}
+.ctile b small{font-size:18px;color:var(--mute);margin-left:4px;font-style:normal;font-weight:600}
+.ctile.hot b{color:#fff;text-shadow:0 0 18px rgba(255,46,67,.6)}
+.ctile.cyan b{color:var(--cyan);text-shadow:0 0 16px rgba(53,224,255,.45)}
+.ctile em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.ctile .d{display:block;font-size:13px;color:var(--mute)}.ctile .d.good{color:var(--good)}.ctile .d.bad{color:var(--bad)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.cfig{min-height:280px}
+.cread p{margin:0 0 10px}
+.cdays{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:14px}
+.cday{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.cday header{display:flex;gap:14px;align-items:center}
+.cdl{font:italic 800 54px "Barlow Condensed",sans-serif;color:var(--red);text-shadow:0 0 20px rgba(255,46,67,.65);line-height:.85;width:44px;text-align:center}
+.cday[data-day=B] .cdl{color:var(--cyan);text-shadow:0 0 20px rgba(53,224,255,.6)}
+.cday header b{display:block;font:italic 800 27px "Barlow Condensed",sans-serif;text-transform:uppercase;line-height:1}
+.cday header small{color:var(--mute);font-size:14px}
+.cday ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.cday>.btn,.cday>.row{align-self:flex-start;margin-top:auto}
+.cpre,.csrc{margin-top:14px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.cpre summary,.csrc summary{cursor:pointer;font-weight:700}
+.cpre ul,.csrc ul{margin:10px 0 4px;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.catt{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px;margin-top:10px}
+#cFields .egrid{margin-top:10px}
+.cchk{align-self:end}
+.cplan{margin-top:14px}
+.cphead b{display:block;font:italic 800 26px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.cphead span{color:var(--mute);font-size:14.5px}
+.cweek{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--glass);overflow:hidden}
+.cweek>header{display:flex;gap:6px 14px;align-items:baseline;padding:10px 14px;background:linear-gradient(90deg,var(--pc,rgba(255,46,67,.18)),transparent 80%);flex-wrap:wrap}
+.cweek>header b{font:italic 800 24px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.cweek>header span{color:var(--mute);font-size:14px}
+.ph-base{--pc:rgba(76,141,255,.26)}.ph-build{--pc:rgba(255,159,26,.24)}.ph-spec{--pc:rgba(255,46,67,.28)}.ph-taper1,.ph-taper2{--pc:rgba(61,220,132,.22)}.ph-retest{--pc:rgba(53,224,255,.24)}
+.cses{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.cses .ci{font:italic 800 26px "Barlow Condensed",sans-serif;color:var(--mute);width:1.2em;text-align:center}
+.cses b{font:italic 800 21px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block;line-height:1.1}
+.cses p{margin:3px 0 0;font-size:15px}
+.cwhy{margin-top:4px}.cwhy summary{cursor:pointer;color:var(--mute);font-size:13.5px}.cwhy p{font-size:14px;color:#c9ced6}
+.linkb{background:none;border:0;padding:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.noscroll,.noscroll body{overflow:hidden}
+.crun{position:fixed;inset:0;z-index:80;background:#07080b;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(4vw,14px) max(14px,env(safe-area-inset-bottom));overflow:auto;--kc:var(--blue)}
+.crun.k-work{--kc:var(--red)}.crun.k-rest,.crun.k-hr{--kc:var(--cyan)}.crun.k-steady{--kc:var(--orange)}.crun.k-warm,.crun.k-cool,.crun.k-ready{--kc:var(--blue)}.crun.k-done{--kc:var(--green)}
+.crun::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 32%,color-mix(in srgb,var(--kc) 26%,transparent),transparent 72%);pointer-events:none;transition:background .3s}
+.crun.k-work::after{content:"";position:fixed;inset:0;border:6px solid var(--kc);box-shadow:inset 0 0 40px color-mix(in srgb,var(--kc) 55%,transparent);pointer-events:none}
+.crtop{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.crtop b{font:italic 800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block;line-height:1.1}
+.crtop span{color:var(--mute);font-size:14px}
+.crmain{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.crlab{font:italic 800 clamp(28px,6vw,56px) "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--kc);text-shadow:0 0 24px color-mix(in srgb,var(--kc) 65%,transparent);line-height:1}
+.crtime{font:italic 800 clamp(108px,31vw,270px) "Barlow Condensed",sans-serif;line-height:.84;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 40px color-mix(in srgb,var(--kc) 45%,transparent)}
+.crtgt{font:italic 800 clamp(26px,6.4vw,52px) "Barlow Condensed",sans-serif;color:#fff;min-height:1.05em;line-height:1.05}
+.crbar,.crall{width:100%;max-width:720px;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.crall{height:5px}
+.crbar i,.crall i{display:block;height:100%;width:0;background:var(--kc);box-shadow:0 0 14px var(--kc)}
+.crall i{background:rgba(255,255,255,.45);box-shadow:none}
+.crnext{color:var(--mute);font-size:16px;max-width:720px}
+.crinp{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:10px;width:100%;max-width:640px;text-align:left}
+.crinp.wide{max-width:none}
+.crinp input{font:italic 800 32px "Barlow Condensed",sans-serif;min-height:58px;text-align:center}
+.crctl{display:flex;gap:10px;width:100%;max-width:640px}
+.crctl .btn{flex:1;min-height:70px;font-size:30px}
+.crctl #crPause{flex:3}
+.crdone{position:relative;max-width:820px;margin:0 auto;width:100%;padding-bottom:30px}
+.crdone h2{font-size:clamp(30px,5vw,44px);margin:10px 0 6px;color:var(--green);text-shadow:0 0 18px rgba(61,220,132,.45)}
+.crg{font:italic 800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:18px 0 8px}
+.crfb{display:flex;gap:8px;flex-wrap:wrap}
+.crfb button{flex:1;min-width:8rem;min-height:56px;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:10px;color:var(--ink);font:italic 800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.crfb button small{display:block;font:600 13px Barlow,sans-serif;color:var(--mute);text-transform:none}
+.crfb button.on{border-color:var(--green);background:rgba(61,220,132,.14);box-shadow:0 0 12px rgba(61,220,132,.35)}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}.cses{grid-template-columns:auto minmax(0,1fr)}.cses>.btn{grid-column:2;justify-self:start}.ctile b{font-size:34px}}
 </style>
 </head>
 <body>
@@ -357,6 +439,7 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
     <button type="button" role="tab" data-tab="card"><span>Karta</span></button>
     <button type="button" role="tab" data-tab="vbt"><span>Siła</span></button>
     <button type="button" role="tab" data-tab="jumps"><span>Skoki</span></button>
+    <button type="button" role="tab" data-tab="cond"><span>Kondycja</span></button>
     <button type="button" role="tab" data-tab="progress"><span>Postęp</span></button>
     <button type="button" role="tab" data-tab="records"><span>Rekordy</span></button>
     <button type="button" role="tab" data-tab="report"><span>Raport</span></button>
@@ -600,6 +683,94 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
     </div>
   </section>
 
+  <!-- KONDYCJA -->
+  <section id="t-cond" class="band tab" hidden>
+    <div class="wrap">
+      <div id="cResume" class="banner info cres" hidden></div>
+      <div class="chead">
+        <div>
+          <h2 class="ctitle">Kondycja <span>air bike</span></h2>
+          <p class="note" style="margin:4px 0 0;max-width:46rem">Bateria 5 testów w 2 dniach. Z wyników aplikacja liczy moc krytyczną (CP) i rezerwę W′, a z nich moce do planu kondycyjnego.</p>
+        </div>
+        <label class="cbike">Rower<select id="cBike"></select></label>
+      </div>
+      <div id="cWarn"></div>
+      <div id="cTiles" class="ctiles"></div>
+      <div class="cgrid">
+        <div class="panel"><h3>Krzywa mocy</h3><div class="fig cfig"><svg id="cSvg" role="img" aria-label="Krzywa moc–czas"></svg></div><p id="cChartNote" class="note"></p></div>
+        <div class="panel cread"><h3>Co z tego wynika</h3><div id="cRead"></div></div>
+      </div>
+
+      <h3 class="sec">Bateria testów</h3>
+      <div class="cdays">
+        <article class="cday" data-day="A">
+          <header><span class="cdl">A</span><div><b>Moc i beztlenowe</b><small>ok. 35 min z rozgrzewką</small></div></header>
+          <ol>
+            <li><b>Moc szczytowa</b>: 3 × 8 s all-out, 2 min luźno. Liczy się najwyższy szczyt w W.</li>
+            <li><b>Sprinty powtarzane</b>: 6 × 6 s all-out, start co 30 s. Szczyt każdego sprintu wpisujesz w przerwie.</li>
+            <li><b>Sprint 30 s</b>: po 8 min luźno. Średnia moc albo kalorie, tętno na koniec i po 1 min.</li>
+          </ol>
+          <button class="btn red" type="button" data-crun="A">▶ Prowadź dzień A</button>
+        </article>
+        <article class="cday" data-day="B">
+          <header><span class="cdl">B</span><div><b>Tlenowe: CP i W′</b><small>ok. 70 min albo 2 dni</small></div></header>
+          <ol>
+            <li><b>10 min maks.</b>: najwyższa średnia moc. Tętno na koniec i po 1 min.</li>
+            <li><b>30 min przerwy</b>: luźno albo odpoczynek (jak w badaniu Karsten i wsp. 2015).</li>
+            <li><b>3 min maks.</b>: najwyższa średnia moc.</li>
+          </ol>
+          <label class="chk"><input id="cSameDay" type="checkbox" checked> Oba testy jednego dnia (bez zaznaczenia: 10 min dziś, 3 min innego dnia)</label>
+          <div class="row" style="margin:0"><button class="btn red" type="button" data-crun="B">▶ Prowadź dzień B</button><button id="cRunB3" class="btn ghost" type="button" data-crun="B3" hidden>▶ Drugi dzień: 3 min</button></div>
+        </article>
+      </div>
+      <details class="cpre">
+        <summary>Zasady testu: przeczytaj przed pierwszym razem</summary>
+        <ul>
+          <li>Zawsze ten sam rower i to samo ustawienie siodełka. Konsole różnych modeli liczą waty i kalorie inaczej, więc wyniki porównuj tylko na tym samym modelu.</li>
+          <li>24–48 h przed testem bez ciężkiego treningu nóg i ciężkich sparingów. Dni A i B rozdziel co najmniej 48 h (ustawienia HBC).</li>
+          <li>Sprinty zaczynaj z wolnego kręcenia, ręce i nogi pracują razem, zostań w siodle. Szczyt odczytaj z konsoli; jeśli pokazuje maks. moc w podsumowaniu, użyj jej.</li>
+          <li>10 i 3 min: nie zaczynaj sprintem. Równe tempo, mocny finisz. Wynik to średnia moc z konsoli (W). Gdy rower pokazuje tylko kalorie, zapisz kalorie w obu testach.</li>
+          <li>Tętno z pasa albo zegarka: na koniec próby i dokładnie minutę później, na siedząco.</li>
+          <li>Prowadzenie testu odlicza czas, daje sygnały dźwiękowe i nie pozwala wygasnąć ekranowi. Telefon połóż przy konsoli.</li>
+        </ul>
+      </details>
+
+      <h3 class="sec">Wpisz wynik ręcznie</h3>
+      <form id="cForm" class="panel" novalidate>
+        <div class="egrid">
+          <label>Data<input id="cDate" type="date"></label>
+          <label>Test<select id="cKind"></select></label>
+          <label>Notatka<input id="cNote" maxlength="140" placeholder="np. po nocce, nowe siodełko"></label>
+        </div>
+        <div id="cFields"></div>
+        <div class="row"><button class="btn red" type="submit">Zapisz wynik</button><span id="cMsg" class="note"></span></div>
+      </form>
+      <h3 class="sec">Historia testów</h3>
+      <div class="scroll"><table id="cHist"></table></div>
+
+      <h3 class="sec">Plan kondycyjny</h3>
+      <form id="cPlanForm" class="panel" novalidate>
+        <div class="egrid">
+          <label>Start<select id="cEvent"></select></label>
+          <label>Tygodnie<input id="cWeeks" inputmode="numeric"></label>
+          <label>Sesje kondycyjne w tygodniu<select id="cSess"><option value="2">2</option><option value="3">3</option></select></label>
+          <label class="chk cchk"><input id="cCombat" type="checkbox"> Sport walki: symulacja walk</label>
+          <label id="cMatchL">Czas walki (min)<input id="cMatch" inputmode="numeric"></label>
+          <label id="cRoundsL">Walk w dniu startu<input id="cRounds" inputmode="numeric"></label>
+        </div>
+        <p id="cAdjNote" class="note"></p>
+        <div class="row"><button class="btn red" type="submit">Ułóż plan</button><button id="cPlanSave" class="btn ghost" type="button" hidden>Zapisz w zakładce Plan</button><button id="cPlanCopy" class="btn ghost" type="button" hidden>Kopiuj tekst</button><span id="cPlanMsg" class="note"></span></div>
+      </form>
+      <div id="cPlan" class="cplan"></div>
+
+      <details class="csrc">
+        <summary>Skąd te testy i zasady planu (źródła)</summary>
+        <p class="note">Protokoły testów i treningu pochodzą z badań i od trenerów poniżej. Progi z dopiskiem HBC (np. 90% mocy szczytowej, 65% CP w bazie, docelowa rezerwa W′ w interwałach) to ustawienia studia, nie normy z badań. Model W′bal bywa niedokładny u wytrenowanych zawodników, dlatego plan zbiera Twoje oceny sesji i koryguje moce.</p>
+        <ul><li><a href="https://www.nsca.com/globalassets/education/articles/coaches/12.3/nsca-coach-12.3.1_integrating-sports-science-with-the-general-population-using-peak-wattage-testing.pdf" target="_blank" rel="noopener">Moc szczytowa 6–12 s, 2–3 próby: Warner, NSCA Coach 12.3 (2025)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/11339490/" target="_blank" rel="noopener">Sprinty 6 s co 30 s, wskaźnik spadku: Bishop i wsp., J Sci Med Sport 2001</a></li><li><a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2020.00045/full" target="_blank" rel="noopener">Sprinty powtarzane na rowerze 6 s / 24 s: Kerhervé i wsp., Front Sports Act Living 2020</a></li><li><a href="https://www.opexfit.com/blog/1-work-capacity-test-for-all-clients" target="_blank" rel="noopener">10 min maks. na air bike jako test pracy: OPEX (Carl Hardwick)</a></li><li><a href="https://doi.org/10.1007/s00421-014-3001-z" target="_blank" rel="noopener">CP z prób maksymalnych 3–12 min w terenie, 30 min przerwy: Karsten i wsp., Eur J Appl Physiol 2015</a></li><li><a href="https://www.gssiweb.org/en/sports-science-exchange/Article/the-critical-power-concept-and-high-intensity-exercise-performance" target="_blank" rel="noopener">Moc krytyczna i W′, wysiłek przerywany: Jones, GSSI Sports Science Exchange 181 (2018)</a></li><li><a href="https://ore.exeter.ac.uk/repository/handle/10871/15727" target="_blank" rel="noopener">Model W′bal i stała odbudowy τ: Skiba, praca doktorska, University of Exeter 2014</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17414804/" target="_blank" rel="noopener">4 × 4 min przy 90–95% HRmax: Helgerud i wsp., Med Sci Sports Exerc 2007</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1995688" target="_blank" rel="noopener">4–6 × 30 s all-out, 4 min przerwy: Gibala i wsp., J Physiol 2006</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17762369/" target="_blank" rel="noopener">Taper −41–60% objętości: Bosquet i wsp., Med Sci Sports Exerc 2007</a></li><li><a href="https://brieflands.com/journals/asjsm/articles/73586" target="_blank" rel="noopener">Struktura walki BJJ: Andreato i wsp., Asian J Sports Med 2013</a></li><li><a href="https://8weeksout.com/free-conditioning-program-week-1/" target="_blank" rel="noopener">Baza tlenowa przy tętnie 130–150: Joel Jamieson, 8weeksout</a></li><li><a href="https://research.vu.nl/ws/files/3163042/292221.pdf" target="_blank" rel="noopener">Powrót tętna jako wskaźnik wytrenowania: Daanen i wsp., IJSPP 2012</a></li><li><a href="https://goldbjj.com/blogs/roll/how-long-is-a-jiu-jitsu-match" target="_blank" rel="noopener">Czas walk IBJJF wg pasa (dorośli 5/6/7/8/10 min; Masters krócej, sprawdź regulamin zawodów)</a></li></ul>
+      </details>
+    </div>
+  </section>
+
   <!-- POSTĘP -->
   <section id="t-progress" class="band tab" hidden>
     <div class="wrap">
@@ -790,6 +961,21 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
   </section>
 </main>
 <div id="toast" class="toast" role="status" hidden><b></b><span></span></div>
+<div id="cRun" class="crun" hidden role="dialog" aria-modal="true" aria-labelledby="crTitle">
+  <div class="crtop"><div><b id="crTitle"></b><span id="crStep"></span></div><button id="crX" class="btn ghost small" type="button">Zamknij</button></div>
+  <div id="crMain" class="crmain">
+    <div id="crLab" class="crlab"></div>
+    <div id="crTime" class="crtime" aria-live="off">0:00</div>
+    <div id="crTgt" class="crtgt"></div>
+    <div class="crbar"><i id="crBar"></i></div>
+    <div id="crNext" class="crnext"></div>
+    <div id="crInp" class="crinp" hidden></div>
+    <div class="crctl"><button id="crBack" class="btn ghost" type="button" aria-label="Wstecz">‹</button><button id="crPause" class="btn red" type="button">Start</button><button id="crSkip" class="btn ghost" type="button" aria-label="Dalej">›</button></div>
+    <div class="crall"><i id="crAll"></i></div>
+    <button id="crEnd" class="btn ghost small" type="button">Zakończ i wpisz wyniki</button>
+  </div>
+  <div id="crDone" class="crdone" hidden></div>
+</div>
 <div id="vidDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="vidTitle" hidden>
   <div class="dlgbox vidbox">
     <h3 id="vidTitle">Nagranie</h3>
@@ -1061,10 +1247,286 @@ var HBCCore=(function(){
 })();
 if(typeof module!=='undefined')module.exports=HBCCore;
 
+/* HBC Kondycja — air bike. Czyste obliczenia bez DOM: wyniki testów, CP i W′, model W′bal, plan.
+   Metody (źródła w aplikacji, zakładka Kondycja → „Skąd te testy”):
+   - moc szczytowa 6–12 s, 2–3 próby (NSCA Coach, test „peak wattage”),
+   - sprinty powtarzane 6 s co 30 s, wskaźnik spadku (Bishop i wsp. 2001; Kerhervé i wsp. 2020),
+   - 30 s all-out i trening 4–6 × 30 s z 4 min przerwy (Burgomaster i wsp. 2005; Gibala i wsp. 2006),
+   - CP i W′ z dwóch prób maksymalnych w oknie 2–15 min, model liniowy praca–czas (Jones 2018; Karsten i wsp. 2015),
+   - W′bal: zużycie liniowe powyżej CP, odbudowa wykładnicza, τ = 546·e^(−0,01·DCP) + 316 (Skiba i wsp. 2012/2015),
+   - 4 × 4 min przy 90–95% HRmax, 3 min aktywnej przerwy (Helgerud i wsp. 2007),
+   - taper: −41–60% objętości, intensywność bez zmian (Bosquet i wsp. 2007),
+   - BJJ: akcje wysokiej intensywności ok. 4 s, wysiłek:pauza ok. 6:1 (Andreato i wsp. 2013),
+   - baza: 30–90 min przy tętnie ok. 130–150 (Joel Jamieson, metoda cardiac output).
+   Wszystko z dopiskiem HBC to ustawienia studia, a nie normy z badań. */
+var HBCCond=(function(){
+  const BIKES=[['assault','Assault AirBike'],['echo','Rogue Echo Bike'],['bikeerg','Concept2 BikeErg'],['wattbike','Wattbike'],['other','Inny rower']];
+  const KINDS={
+    peak:{n:'Moc szczytowa',d:'3 × 8 s all-out, 2 min przerwy',day:'A',att:3},
+    rsa:{n:'Sprinty powtarzane',d:'6 × 6 s all-out, start co 30 s',day:'A',att:6},
+    s30:{n:'Sprint 30 s',d:'30 s all-out',day:'A'},
+    p10:{n:'10 min maks.',d:'najwyższa średnia moc w 10 min',day:'B',sec:600},
+    p3:{n:'3 min maks.',d:'najwyższa średnia moc w 3 min',day:'B',sec:180}
+  };
+  /* ustawienia HBC (nie normy z badań) */
+  const HBC={aer:0.65,tempo:0.90,rest:0.40,warm:0.45,simBase:0.80,alacMin:0.90,sitMin:0.90,rsaWeak:10,vo2:[0.35,0.25,0.18],vo2Taper:0.25,sim:[0.30,0.20,0.12],adjMax:20};
+  const BELT={'biał':5,'bial':5,'white':5,'niebiesk':6,'blue':6,'purpur':7,'fiolet':7,'purple':7,'brąz':8,'braz':8,'brown':8,'czarn':10,'black':10};
+  const COMBAT=/bjj|jiu|grappl|mma|zapas|judo|sambo|kick|box|muay|karate|taekw|sumo|walk/i;
+
+  const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return isFinite(n)?n:null};
+  const pos=v=>{const n=num(v);return n!=null&&n>0?n:null};
+  const dayNum=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null};
+  const dayStr=n=>new Date(n*864e5).toISOString().slice(0,10);
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+  function bestOf(a){const v=(a||[]).map(pos).filter(x=>x!=null);return v.length?Math.max(...v):null}
+  /* wskaźnik spadku (decrement score): 100 × (1 − suma / (najlepszy × liczba sprintów)) */
+  function rsa(a){
+    const v=(a||[]).map(pos).filter(x=>x!=null);if(v.length<3)return null;
+    const best=Math.max(...v),sum=v.reduce((s,x)=>s+x,0);
+    return {n:v.length,best,mean:sum/v.length,sdec:(1-sum/(best*v.length))*100,drop:(v[0]-v[v.length-1])/v[0]*100};
+  }
+  /* CP i W′ z dwóch prób: praca = CP·t + W′. unit 'W' → W i J; unit 'cal' → kcal/min i kcal. */
+  function cp2(r3,r10,unit){
+    r3=pos(r3);r10=pos(r10);if(r3==null||r10==null||!(r3>r10))return null;
+    const t3=unit==='cal'?3:180,t10=unit==='cal'?10:600;
+    const cp=(r10*t10-r3*t3)/(t10-t3),wp=(r3-cp)*t3;
+    return cp>0&&wp>0?{cp,wp}:null;
+  }
+  function tau(cp,p,unit){return unit==='cal'?452:546*Math.exp(-0.01*Math.max(0,cp-p))+316}
+  /* W′bal krok po kroku co 1 s (wariant różnicowy Skiba 2015 ze stałą τ z 2012) */
+  function wbal(segs,cp,wp,unit){
+    const f=unit==='cal'?1/60:1;let bal=wp,min=wp;
+    for(const s of segs||[]){
+      const p=s.p==null?0:s.p,n=Math.max(0,Math.round(s.sec||0));
+      if(p>=cp){const d=(p-cp)*f;for(let i=0;i<n;i++){bal-=d;if(bal<min)min=bal}}
+      else{const k=Math.exp(-1/tau(cp,p,unit));for(let i=0;i<n;i++)bal=wp-(wp-bal)*k}
+    }
+    return {min,end:bal,minFrac:min/wp,endFrac:bal/wp};
+  }
+  /* najwyższa moc P z [lo, hi], przy której rezerwa W′ nie spada poniżej target */
+  function solve(build,cp,wp,unit,target,lo,hi){
+    const ok=P=>wbal(build(P),cp,wp,unit).minFrac>=target;
+    if(!(hi>lo))return lo;if(ok(hi))return hi;if(!ok(lo))return lo;
+    for(let i=0;i<40;i++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}
+    return lo;
+  }
+  function fitLine(pts){
+    if(!pts||pts.length<2)return null;const n=pts.length,mx=pts.reduce((s,p)=>s+p.x,0)/n,my=pts.reduce((s,p)=>s+p.y,0)/n;
+    let sxx=0,sxy=0;pts.forEach(p=>{sxx+=(p.x-mx)**2;sxy+=(p.x-mx)*(p.y-my)});if(!(sxx>0))return null;
+    const b=sxy/sxx;return {a:my-b*mx,b,n};
+  }
+  function latest(T,kind){return T.filter(t=>t.kind===kind).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.at||'')<(b.at||'')?1:-1)[0]||null}
+  function beltMatch(detail){const s=String(detail||'').toLowerCase();for(const k of Object.keys(BELT))if(s.indexOf(k)>=0)return BELT[k];return null}
+  function isCombat(sport){return COMBAT.test(String(sport||''))}
+
+  function profile(tests,o){
+    o=o||{};const bm=pos(o.bm);
+    const T=(tests||[]).filter(t=>t&&t.kind&&KINDS[t.kind]&&(!o.bike||!t.bike||t.bike===o.bike));
+    const tp=latest(T,'peak'),tr=latest(T,'rsa'),ts=latest(T,'s30'),t3=latest(T,'p3'),t10=latest(T,'p10');
+    const peak=tp?(bestOf(tp.sprints)||pos(tp.peak)):null,R=tr?rsa(tr.sprints):null;
+    let unit=null;if(t3&&t10){if(pos(t3.w)&&pos(t10.w))unit='W';else if(pos(t3.cal)&&pos(t10.cal))unit='cal'}
+    const rate=(t,sec)=>!t||!unit?null:unit==='cal'?(pos(t.cal)!=null?t.cal/(sec/60):null):pos(t.w);
+    const r3=rate(t3,180),r10=rate(t10,600),c=unit?cp2(r3,r10,unit):null;
+    const hrs=T.map(t=>pos(t.hr)).filter(x=>x!=null),hrMax=hrs.length?Math.max(...hrs):null;
+    const hrr=t10&&pos(t10.hr)&&pos(t10.hr60)!=null?t10.hr-t10.hr60:null;
+    const pts=[[ts,30],[t3,180],[t10,600]].filter(x=>x[0]&&pos(x[0].w)&&pos(x[0].cal)).map(x=>({x:x[0].w,y:x[0].cal/(x[1]/60)}));
+    const warn=[];
+    if(t3&&t10&&!unit)warn.push('W teście 3 i 10 min wpisz tę samą jednostkę: średnią moc w W (najlepiej) albo kalorie.');
+    else if(t3&&t10&&!c)warn.push('Wynik 3 min musi być wyższy niż 10 min. Sprawdź wpisane liczby albo powtórz testy.');
+    const gap=t3&&t10?Math.abs(dayNum(t3.date)-dayNum(t10.date)):null;
+    if(gap!=null&&gap>14)warn.push(`Testy 3 i 10 min dzieli ${gap} dni. CP najlepiej liczyć z prób z tego samego tygodnia.`);
+    if(t3&&t10&&t3.bike&&t10.bike&&t3.bike!==t10.bike)warn.push('Testy 3 i 10 min zrobiono na różnych rowerach.');
+    return {bike:o.bike||null,bm,unit,peak,peakRel:peak&&bm?peak/bm:null,rsa:R,
+      s30:ts?pos(ts.w):null,s30cal:ts?pos(ts.cal):null,s30Rel:ts&&pos(ts.w)&&bm?ts.w/bm:null,
+      p3:r3,p10:r10,cp:c?c.cp:null,wp:c?c.wp:null,cpRel:c&&unit==='W'&&bm?c.cp/bm:null,
+      hrMax,hrr,calFit:fitLine(pts),dates:{peak:tp&&tp.date,rsa:tr&&tr.date,s30:ts&&ts.date,p3:t3&&t3.date,p10:t10&&t10.date},warn};
+  }
+
+  /* ---------- formatowanie ---------- */
+  const pl=(v,d)=>v==null?'–':Number(v).toFixed(d).replace('.',',');
+  function rate(v,unit){if(v==null)return '–';return unit==='cal'?pl(Math.round(v*2)/2,1)+' kcal/min':Math.round(v/5)*5+' W'}
+  function calOf(pr,w){return pr&&pr.calFit&&pr.unit==='W'&&w?pr.calFit.a+pr.calFit.b*w:null}
+  function rateTxt(pr,v,sec){
+    if(v==null)return '–';let s=rate(v,pr.unit);
+    if(pr.unit==='cal'&&sec)s+=` (≈ ${Math.round(v*sec/60)} kcal na ${sec>=60?Math.round(sec/60)+' min':sec+' s'})`;
+    else{const c=calOf(pr,v);if(c!=null&&c>0)s+=` (≈ ${pl(c,1)} kcal/min)`}
+    return s;
+  }
+  const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const minTxt=s=>s%60?mmss(s):Math.round(s/60)+' min';
+
+  /* ---------- sesje ---------- */
+  function adjP(P,o){return P==null?null:P*(1+clamp(num(o.adj)||0,-HBC.adjMax,HBC.adjMax)/100)}
+  function easyP(pr,f){return pr.cp?pr.cp*f:null}
+  function warm(pr,min){return [{kind:'warm',sec:(min||7)*60-120,p:easyP(pr,HBC.warm),lab:'Rozgrzewka — łatwo'},{kind:'warm',sec:120,p:easyP(pr,0.7),lab:'Rozgrzewka — stopniowo mocniej'}]}
+  function cool(pr){return [{kind:'cool',sec:300,p:easyP(pr,HBC.rest),lab:'Schłodzenie — luźno'}]}
+  function dur(segs){return Math.round(segs.reduce((s,x)=>s+x.sec,0)/60)}
+  function hrTxt(pr,a,b){return pr.hrMax?`tętno ${Math.round(pr.hrMax*a)}–${Math.round(pr.hrMax*b)} (${Math.round(a*100)}–${Math.round(b*100)}% HRmax)`:`${Math.round(a*100)}–${Math.round(b*100)}% HRmax`}
+  function mk(key,title,why,segs,lines,extra){return Object.assign({key,title,why,segs,lines,min:dur(segs)},extra||{})}
+
+  function sAer(pr,k,o,mins){
+    const m=mins||[30,40,50,60][clamp(k,0,3)],main=Math.max(10,m-10);
+    const P=easyP(pr,HBC.aer);
+    const segs=[{kind:'warm',sec:300,p:easyP(pr,HBC.warm),lab:'Rozgrzewka — łatwo'},{kind:'steady',sec:main*60,p:P,lab:'Równe tempo',t:'tętno 130–150'},...cool(pr)];
+    return mk('aer','Baza tlenowa',`Ciągła, spokojna praca przy tętnie ok. 130–150 (Joel Jamieson, metoda cardiac output). Buduje bazę tlenową pod powtarzane akcje i szybszy powrót tętna między nimi.`,segs,
+      [`${main} min równym tempem, tętno 130–150`+(P?` · start ok. ${rateTxt(pr,P)} (HBC: ${Math.round(HBC.aer*100)}% CP), dalej steruj tętnem`:'')]);
+  }
+  function sTempo(pr,k,o){
+    const [n,m]=[[3,8],[3,10],[4,10]][clamp(k,0,2)],P=adjP(easyP(pr,HBC.tempo),o),R=easyP(pr,HBC.rest),segs=warm(pr);
+    for(let i=0;i<n;i++){segs.push({kind:'work',sec:m*60,p:P,lab:`Próg ${i+1}/${n}`,t:P?rate(P,pr.unit):'ok. 85% HRmax'});if(i<n-1)segs.push({kind:'rest',sec:120,p:R,lab:'Luźno'})}
+    segs.push(...cool(pr));
+    return mk('tempo','Praca progowa (poniżej CP)',`Długie odcinki tuż poniżej mocy krytycznej. CP oddziela wysiłek, w którym organizm osiąga stan równowagi, od wysiłku, w którym zmęczenie narasta aż do odmowy (Jones). ${Math.round(HBC.tempo*100)}% CP to ustawienie HBC.`,segs,
+      [`${n} × ${m} min @ ${P?rateTxt(pr,P):'ok. 85% HRmax'}, przerwa 2 min luźno`]);
+  }
+  function sVo2(pr,k,o,taper){
+    const n=taper==='taper2'?2:taper?3:4,R=easyP(pr,HBC.rest),target=taper?HBC.vo2Taper:HBC.vo2[clamp(k,0,2)];
+    const build=P=>{const s=[];for(let i=0;i<n;i++){s.push({sec:240,p:P});if(i<n-1)s.push({sec:180,p:R})}return s};
+    let P=null,note='';
+    if(pr.cp&&pr.wp){P=adjP(solve(build,pr.cp,pr.wp,pr.unit,target,pr.cp,pr.peak&&pr.unit==='W'?pr.peak:pr.cp*2.5),o);note=` Moc dobrana z Twojego CP i W′ tak, by rezerwa W′ spadła do ok. ${Math.round(target*100)}% (model W′bal, Skiba; próg HBC).`}
+    const segs=warm(pr,8);for(let i=0;i<n;i++){segs.push({kind:'work',sec:240,p:P,lab:`Interwał ${i+1}/${n}`,t:P?rate(P,pr.unit):hrTxt(pr,0.9,0.95)});if(i<n-1)segs.push({kind:'rest',sec:180,p:R,lab:'Aktywna przerwa',t:'ok. 70% HRmax'})}
+    segs.push(...cool(pr));
+    return mk('vo2',`Moc tlenowa ${n} × 4 min`,`Helgerud i wsp. 2007: 4 × 4 min przy 90–95% HRmax z 3 min aktywnej przerwy poprawiło VO₂max bardziej niż trening ciągły.${note}${taper?' W taperze mniej interwałów, ta sama intensywność (Bosquet i wsp. 2007).':''}`,segs,
+      [`${n} × 4 min @ ${P?rateTxt(pr,P,240):hrTxt(pr,0.9,0.95)}, przerwa 3 min luźno (ok. 70% HRmax)`+(P?` · kontrolnie ${hrTxt(pr,0.9,0.95)}`:'')],{target});
+  }
+  function sAlac(pr,k,o,reps){
+    const n=reps||[8,10,12][clamp(k,0,2)],R=easyP(pr,0.3),min=pr.peak?pr.peak*HBC.alacMin:null,segs=warm(pr,8);
+    for(let i=0;i<n;i++){segs.push({kind:'work',sec:6,p:null,all:1,lab:`Sprint ${i+1}/${n}`,t:min?`szczyt ≥ ${Math.round(min/10)*10} W`:'ALL-OUT'});if(i<n-1)segs.push({kind:'rest',sec:54,p:R,lab:'Luźno'})}
+    segs.push(...cool(pr));
+    return mk('alac',`Sprinty alaktatowe ${n} × 6 s`,`Krótkie, maksymalne zrywy z pełniejszą przerwą. Joel Jamieson stosuje ok. 5 s wysiłku i ok. 60 s przerwy. Rozwijają moc bez dużego zakwaszenia. Zasada HBC: gdy dwa sprinty z rzędu wypadną poniżej ${Math.round(HBC.alacMin*100)}% Twojej mocy szczytowej, kończysz.`,segs,
+      [`${n} × 6 s all-out, start co minutę`+(min?` · cel: szczyt ≥ ${Math.round(min/10)*10} W (${Math.round(HBC.alacMin*100)}% z testu)`:'')]);
+  }
+  function sRsa(pr,k,o){
+    const sets=[2,2,3][clamp(k,0,2)],ref=pr.rsa?pr.rsa.best:pr.peak,min=ref?ref*HBC.alacMin:null,R=easyP(pr,0.3),segs=warm(pr,8);
+    for(let s=0;s<sets;s++){for(let i=0;i<6;i++){segs.push({kind:'work',sec:6,p:null,all:1,lab:`Seria ${s+1}/${sets} · sprint ${i+1}/6`,t:min?`szczyt ≥ ${Math.round(min/10)*10} W`:'ALL-OUT'});if(i<5)segs.push({kind:'rest',sec:24,p:null,lab:'Przerwa'})}if(s<sets-1)segs.push({kind:'rest',sec:240,p:R,lab:'Luźno 4 min'})}
+    segs.push(...cool(pr));
+    return mk('rsa',`Sprinty powtarzane ${sets} × 6 × 6 s`,`Ten sam format co test (6 s co 30 s; Bishop i wsp. 2001), tylko jako trening: uczy utrzymać moc w kolejnych zrywach przy krótkiej przerwie.`,segs,
+      [`${sets} serie × 6 × 6 s all-out, start co 30 s, 4 min luźno między seriami`+(min?` · cel: szczyt ≥ ${Math.round(min/10)*10} W`:'')]);
+  }
+  function sSit(pr,k,o){
+    const n=[4,5,6][clamp(k,0,2)],R=easyP(pr,0.3),segs=warm(pr,8);
+    const tw=pr.s30?pr.s30*HBC.sitMin:null,tc=pr.s30cal?pr.s30cal*HBC.sitMin:null,tt=tw?`średnio ≥ ${Math.round(tw/10)*10} W`:tc?`≥ ${pl(tc,1)} kcal w 30 s`:'ALL-OUT';
+    for(let i=0;i<n;i++){segs.push({kind:'work',sec:30,p:null,all:1,lab:`Sprint 30 s ${i+1}/${n}`,t:tt});if(i<n-1)segs.push({kind:'rest',sec:240,p:R,lab:'Luźno 4 min'})}
+    segs.push(...cool(pr));
+    return mk('sit',`Sprinty 30 s (${n} ×)`,`Burgomaster i Gibala: 4–6 × 30 s all-out z 4 min przerwy podnosi wydolność tlenową i beztlenową w krótkim czasie. ${o&&o.combat?'W BJJ glikoliza pracuje tylko umiarkowanie (Andreato i wsp. 2013), dlatego najwyżej raz w tygodniu. ':''}Próg ${Math.round(HBC.sitMin*100)}% wyniku z testu to zasada HBC.`,segs,
+      [`${n} × 30 s all-out, 4 min luźno · cel: ${tt}`]);
+  }
+  function sSim(pr,k,o){
+    const match=clamp(Math.round(num(o.match)||6),2,20),R0=clamp(Math.round(num(o.rounds)||4),2,8),rounds=k===0?Math.max(2,R0-1):R0;
+    const cycles=Math.round(match*60/30),base=easyP(pr,HBC.simBase),R=easyP(pr,HBC.rest),target=HBC.sim[clamp(k,0,2)];
+    const build=B=>{const s=[];for(let r=0;r<rounds;r++){for(let c=0;c<cycles;c++){s.push({sec:26,p:base},{sec:4,p:B})}if(r<rounds-1)s.push({sec:180,p:R})}return s};
+    let B=null,lowW=false;
+    if(pr.cp&&pr.wp){const hi=pr.peak&&pr.unit==='W'?pr.peak*0.95:pr.cp*3;B=adjP(solve(build,pr.cp,pr.wp,pr.unit,target,pr.cp,hi),o);lowW=B<pr.cp*1.15}
+    const segs=warm(pr,8);
+    for(let r=0;r<rounds;r++){for(let c=0;c<cycles;c++){segs.push({kind:'steady',sec:26,p:base,lab:`Runda ${r+1}/${rounds}`,t:base?rate(base,pr.unit):'RPE 6–7'},{kind:'work',sec:4,p:B,lab:`Runda ${r+1}/${rounds} · ZRYW`,t:B?rate(B,pr.unit):'RPE 9'})}if(r<rounds-1)segs.push({kind:'rest',sec:180,p:R,lab:'Przerwa między walkami'})}
+    segs.push(...cool(pr));
+    return mk('sim',`Symulacja walk ${rounds} × ${match} min`,`Rundy jak walka na Twoim poziomie. W walce BJJ akcje wysokiej intensywności trwają ok. 4 s, a wysiłek do pauzy to ok. 6:1 (Andreato i wsp. 2013). Co 30 s: 26 s mocnego tempa i 4 s zrywu. Moc zrywu z modelu W′bal tak, by rezerwa W′ spadła do ok. ${Math.round(target*100)}% (HBC).${lowW?' Uwaga: przy tym W′ zryw wychodzi niski. Skróć rundy albo zmniejsz ich liczbę.':''}`,segs,
+      [`${rounds} × ${match} min: co 30 s → 26 s @ ${base?rateTxt(pr,base):'RPE 6–7'} + 4 s zryw @ ${B?rate(B,pr.unit):'RPE 9'} · 3 min luźno między walkami`],{target});
+  }
+  function testDay(day,o){
+    o=o||{};const S=[],add=(kind,sec,lab,x)=>S.push(Object.assign({kind,sec,lab,p:null},x||{}));
+    const end=(pre,lab)=>[{k:pre+'.w',lab:`Średnia moc ${lab} (W)`},{k:pre+'.cal',lab:`Kalorie ${lab}`},{k:pre+'.hr',lab:'Tętno na koniec'},{k:pre+'.hr60',lab:'Tętno po 1 min'}];
+    if(day==='A'){
+      add('warm',240,'Rozgrzewka — łatwo');
+      for(let i=1;i<=3;i++){add('work',4,`Przyspieszenie ${i}/3`,{t:'ok. 80%, nie na maksa'});add('rest',56,'Luźno')}
+      add('rest',60,'Za chwilę: moc szczytowa',{t:'3 × 8 s all-out'});
+      for(let i=0;i<3;i++){add('work',8,`MOC SZCZYTOWA ${i+1}/3`,{t:'ALL-OUT od pierwszego obrotu',all:1,test:1});add('rest',i<2?120:240,i<2?'Luźno — wpisz szczyt':'Luźno — wpisz szczyt',{inp:[{k:'peak.'+i,lab:`Szczyt próby ${i+1} (W)`}]})}
+      add('rest',30,'Za chwilę: sprinty powtarzane',{t:'6 × 6 s, start co 30 s'});
+      for(let i=0;i<6;i++){add('work',6,`SPRINT ${i+1}/6`,{t:'ALL-OUT',all:1,test:1});add('rest',i<5?24:480,i<5?'Wpisz szczyt':'Luźno 8 min — wpisz szczyt',{inp:[{k:'rsa.'+i,lab:`Szczyt sprintu ${i+1} (W)`}]})}
+      add('work',30,'SPRINT 30 s',{t:'ALL-OUT do końca',all:1,test:1});
+      add('hr',60,'Stop. Odczytaj wynik i tętno',{inp:end('s30','30 s')});
+      add('cool',300,'Schłodzenie — luźno');
+    }else if(day==='B3'){
+      add('warm',480,'Rozgrzewka — łatwo, coraz mocniej');
+      add('work',30,'Poczuj tempo 3-minutówki',{t:'nie na maksa'});add('rest',150,'Luźno');
+      add('work',180,'3 MIN MAKS.',{t:'najwyższa średnia moc w 3 min',all:1,test:1});
+      add('hr',60,'Stop. Odczytaj wynik i tętno',{inp:end('p3','3 min')});
+      add('cool',300,'Schłodzenie — luźno');
+    }else{
+      add('warm',480,'Rozgrzewka — łatwo, coraz mocniej');
+      add('work',60,'Poczuj tempo 10-minutówki',{t:'nie na maksa'});add('rest',120,'Luźno');
+      add('work',600,'10 MIN MAKS.',{t:'najwyższa średnia moc w 10 min — równo, mocny finisz',all:1,test:1});
+      add('hr',60,'Stop. Odczytaj wynik i tętno',{inp:end('p10','10 min')});
+      if(o.sameDay!==false){
+        add('rest',1800,'Przerwa 30 min — luźno albo odpoczynek',{t:'30 min jak w badaniu Karsten i wsp. 2015'});
+        add('warm',180,'Rozruch przed 3 min');
+        add('work',180,'3 MIN MAKS.',{t:'najwyższa średnia moc w 3 min',all:1,test:1});
+        add('hr',60,'Stop. Odczytaj wynik i tętno',{inp:end('p3','3 min')});
+      }
+      add('cool',300,'Schłodzenie — luźno');
+    }
+    return S;
+  }
+  function sTest(day){const segs=testDay(day);return mk('test'+day,day==='A'?'Test kontrolny — dzień A':'Test kontrolny — dzień B',day==='A'?'Moc szczytowa, sprinty powtarzane i 30 s. Porównasz z poprzednim testem.':'10 min i 3 min maks. Nowe CP i W′, czyli nowe moce do planu.',segs,[day==='A'?'3 × 8 s, 6 × 6 s co 30 s, 30 s all-out':'10 min maks., 30 min przerwy, 3 min maks.'])}
+
+  /* ---------- plan ---------- */
+  const PH={
+    base:{n:'Baza',d:'Spokojna objętość i krótkie sprinty. Fundament pod mocniejsze tygodnie.'},
+    build:{n:'Budowa',d:'Moc tlenowa i odporność na zmęczenie.'},
+    spec:{n:'Przygotowanie specjalne',d:'Wysiłek jak w walce: czas rundy, zrywy, przerwy.'},
+    taper1:{n:'Taper',d:'Objętość ok. −40%, intensywność bez zmian (Bosquet i wsp. 2007).'},
+    taper2:{n:'Tydzień startu',d:'Objętość ok. −60%. Ostatnia mocna sesja najpóźniej 3–4 dni przed startem (HBC).'},
+    retest:{n:'Test kontrolny',d:'Powtórz baterię. Nowe wyniki przeliczą moce w kolejnym planie.'}
+  };
+  function phases(N,wte,combat){
+    const out=[];
+    if(wte!=null){for(let i=0;i<N;i++){const left=wte-i;out.push(left<=1?'taper2':left<=2?'taper1':left<=4?'spec':left<=7?'build':'base')}return out}
+    const nb=Math.ceil((N-1)/2),rem=N-(N>=4?1:0)-nb,nbuild=combat&&rem>=2?Math.ceil(rem/2):rem;
+    for(let i=0;i<N;i++)out.push(N>=4&&i===N-1?'retest':i<nb?'base':i<nb+nbuild?'build':'spec');
+    return out;
+  }
+  function weekSessions(ph,k,pr,o){
+    const S=o.sess===3?3:2,combat=!!o.combat,rsaWeak=pr.rsa&&pr.rsa.sdec>HBC.rsaWeak;
+    if(ph==='base')return [sAer(pr,k,o),sAlac(pr,k,o)].concat(S===3?[sTempo(pr,k,o)]:[]);
+    if(ph==='build')return [sVo2(pr,k,o),sAer(pr,k+1,o)].concat(S===3?[rsaWeak?sRsa(pr,k,o):sSit(pr,k,o)]:[]);
+    if(ph==='spec')return (combat?[sSim(pr,k,o),sVo2(pr,2,o)]:[sVo2(pr,2,o),sRsa(pr,k,o)]).concat(S===3?[sAlac(pr,0,o,8)]:[]);
+    if(ph==='taper1')return [sVo2(pr,0,o,'taper1'),sAlac(pr,0,o,6)].concat(S===3?[sAer(pr,0,o,25)]:[]);
+    if(ph==='taper2')return [sVo2(pr,0,o,'taper2'),sAlac(pr,0,o,4)];
+    return [sTest('A'),sTest('B')];
+  }
+  function plan(pr,o){
+    o=Object.assign({weeks:6,sess:2,combat:false,match:6,rounds:4,adj:0,start:null,event:null},o||{});
+    const N=clamp(Math.round(num(o.weeks)||6),2,12),start=o.start||dayStr(Math.floor(Date.now()/864e5));
+    let wte=null;if(o.event&&o.event.date){const d=dayNum(o.event.date)-dayNum(start);if(d>=0)wte=Math.max(1,Math.ceil((d+1)/7))}
+    const ph=phases(N,wte,!!o.combat),cnt={},weeks=[];
+    ph.forEach((p,i)=>{const k=cnt[p]=(cnt[p]==null?0:cnt[p]+1);weeks.push({n:i+1,from:dayStr(dayNum(start)+7*i),phase:p,name:PH[p].n,note:PH[p].d,sessions:weekSessions(p,k,pr,o)})});
+    const warn=pr.warn.slice();
+    if(!pr.cp)warn.push('Brak CP i W′: interwały mają cele z tętna i RPE. Zrób dzień B baterii (10 i 3 min), a plan dostanie moce w watach.');
+    if(!pr.peak)warn.push('Brak mocy szczytowej: sprinty bez progu w watach. Zrób dzień A baterii.');
+    return {weeks,wte,start,N,warn};
+  }
+  function basisLines(pr){
+    const L=[];
+    if(pr.peak)L.push(`Moc szczytowa ${Math.round(pr.peak)} W`+(pr.peakRel?` (${pl(pr.peakRel,1)} W/kg)`:''));
+    if(pr.rsa)L.push(`Sprinty powtarzane: najlepszy ${Math.round(pr.rsa.best)} W, spadek ${pl(pr.rsa.sdec,1)}%`);
+    if(pr.s30)L.push(`30 s: średnio ${Math.round(pr.s30)} W`+(pr.s30Rel?` (${pl(pr.s30Rel,1)} W/kg)`:''));else if(pr.s30cal)L.push(`30 s: ${pl(pr.s30cal,1)} kcal`);
+    if(pr.p10!=null)L.push(`10 min: ${rate(pr.p10,pr.unit)}`);
+    if(pr.p3!=null)L.push(`3 min: ${rate(pr.p3,pr.unit)}`);
+    if(pr.cp)L.push(`CP ${rate(pr.cp,pr.unit)}`+(pr.cpRel?` (${pl(pr.cpRel,2)} W/kg)`:'')+` · W′ ${pr.unit==='cal'?pl(pr.wp,1)+' kcal':pl(pr.wp/1000,1)+' kJ'}`);
+    if(pr.hrMax)L.push(`Tętno maks. w testach ${Math.round(pr.hrMax)}`+(pr.hrr!=null?`, spadek po 1 min od 10-minutówki ${Math.round(pr.hrr)}`:''));
+    return L;
+  }
+  function planText(P,pr,o){
+    const T=[],bikeN=(BIKES.find(b=>b[0]===pr.bike)||[0,'air bike'])[1];
+    T.push(`# Plan kondycyjny — ${bikeN}`);
+    T.push(`${P.N} tyg. od ${P.start}${o.event&&o.event.date?` · start: ${o.event.name||''} ${o.event.date}`:''} · ${o.sess===3?3:2} sesje kondycyjne w tygodniu`);
+    const b=basisLines(pr);if(b.length)T.push('\n**Na podstawie testów:** '+b.join(' · '));
+    if(P.warn.length)T.push('\n'+P.warn.map(w=>'> '+w).join('\n'));
+    const seen={};
+    P.weeks.forEach(w=>{T.push(`\n## Tydzień ${w.n} · ${w.name} (od ${w.from})`);T.push(w.note);w.sessions.forEach((s,i)=>{T.push(`\n**${i+1}. ${s.title}** (ok. ${s.min} min z rozgrzewką)`);s.lines.forEach(l=>T.push('- '+l));if(!seen[s.key]){seen[s.key]=1;T.push(`- Dlaczego: ${s.why}`)}})});
+    T.push('\n---\nMoce w watach liczone z Twojego CP i W′ (model W′bal) to punkt startowy. Po pierwszej sesji danego typu oceń ją w aplikacji: za łatwo / w sam raz / za trudno, a korekta przeliczy cele. Liczby z dopiskiem HBC to ustawienia studia, nie normy z badań. Wyniki porównuj tylko na tym samym modelu roweru.');
+    return T.join('\n');
+  }
+
+  return {BIKES,KINDS,HBC,PH,num,pos,dayNum,dayStr,bestOf,rsa,cp2,tau,wbal,solve,fitLine,beltMatch,isCombat,profile,rate,rateTxt,calOf,mmss,minTxt,testDay,phases,plan,planText,basisLines,
+    sessions:{aer:sAer,tempo:sTempo,vo2:sVo2,alac:sAlac,rsa:sRsa,sit:sSit,sim:sSim,test:sTest}};
+})();
+if(typeof module!=='undefined')module.exports=HBCCond;
+
 </script>
 <script>
 {
-const C=HBCCore,P=C.P;
+const C=HBCCore,P=C.P,K=HBCCond;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{if(s==null)return null;s=String(s).trim().replace(',','.');if(s==='')return null;const n=Number(s);return isFinite(n)?n:null};
@@ -1117,12 +1579,13 @@ const BADGES=[
  {n:'2,5 m w dal',d:'Skok w dal 250 cm lub więcej',i:'250',p:x=>(x.val('DAL')||0)/250},
  {n:'100 serii',d:'100 serii z czujnikiem',i:'100',p:x=>x.nSets/100},
  {n:'Regularny',d:'20 dni z ankietą gotowości',i:'20',p:x=>x.nReady/20}];
-const TABS=['today','train','card','vbt','jumps','progress','records','report','plan','panel'];
+const TABS=['today','train','card','vbt','jumps','cond','progress','records','report','plan','panel'];
 const DEMO={sample:true,name:'Przykład: Kuba Nowak',sport:'BJJ',detail:'purpurowy pas, −76 kg (gi)',birthYear:1999,sex:'M',bm:77.5,trainingYears:4,metric:'MV',starts:'Mistrzostwa Polski BJJ, 14.02.2027',weekly:'BJJ pn–pt 18:00, ciężkie sparingi wt i czw, sobota open mat',injuries:'Skręcenie kolana P w 2024, bez dolegliwości',notes:'',
  lv:[{id:'l1',date:'2026-09-15',ex:'Przysiad',metric:'MV',mvt:0.30,pts:[{kg:40,v:1.08},{kg:60,v:0.87},{kg:80,v:0.66},{kg:100,v:0.47},{kg:110,v:0.38}]},{id:'l2',date:'2026-11-17',ex:'Przysiad',metric:'MV',mvt:0.30,pts:[{kg:40,v:1.12},{kg:60,v:0.92},{kg:80,v:0.71},{kg:100,v:0.52},{kg:115,v:0.39}]},{id:'l3',date:'2026-11-17',ex:'Wyciskanie leżąc',metric:'MV',mvt:0.17,pts:[{kg:30,v:1.04},{kg:50,v:0.77},{kg:70,v:0.51},{kg:80,v:0.38}]},{id:'l4',date:'2026-11-18',ex:'Podciąganie',metric:'MV',mvt:0.20,pts:[{kg:0,v:0.85},{kg:10,v:0.70},{kg:20,v:0.56},{kg:30,v:0.42}]},{id:'l5',date:'2026-11-18',ex:'OHP',metric:'MV',mvt:0.19,pts:[{kg:20,v:1.05},{kg:30,v:0.85},{kg:40,v:0.64},{kg:50,v:0.45}]}],
+ cond:[{id:'c1',date:'2026-09-16',kind:'peak',bike:'assault',sprints:[842,861,855]},{id:'c2',date:'2026-09-16',kind:'rsa',bike:'assault',sprints:[835,812,790,771,752,731]},{id:'c3',date:'2026-09-16',kind:'s30',bike:'assault',w:588,cal:10.5,hr:176,hr60:149},{id:'c4',date:'2026-09-18',kind:'p10',bike:'assault',w:276,cal:139,hr:184,hr60:155},{id:'c5',date:'2026-09-18',kind:'p3',bike:'assault',w:372,cal:57,hr:183,hr60:157},{id:'c6',date:'2026-11-18',kind:'peak',bike:'assault',sprints:[880,912,905]},{id:'c7',date:'2026-11-18',kind:'rsa',bike:'assault',sprints:[900,880,861,843,822,795]},{id:'c8',date:'2026-11-18',kind:'s30',bike:'assault',w:610,cal:11,hr:178,hr60:148},{id:'c9',date:'2026-11-20',kind:'p10',bike:'assault',w:301,cal:151,hr:186,hr60:153},{id:'c10',date:'2026-11-20',kind:'p3',bike:'assault',w:398,cal:61,hr:184,hr60:155}],
  jumps:[{id:'j1',date:'2026-09-15',type:'vj',att:[{h:38.0},{h:38.5},{h:37.9}]},{id:'j2',date:'2026-11-17',type:'vj',att:[{h:39.1},{h:40.2},{h:39.6}]},{id:'j3',date:'2026-11-17',type:'bj',att:[{h:242},{h:248},{h:251}]},{id:'j4',date:'2026-11-17',type:'tbj',load:40,att:[{h:31.5},{h:32.4},{h:32.0}]}]};
 const RULES=`Jesteś specjalistą przygotowania motorycznego w HBC Studio i piszesz dla trenera (trener przygotowania motorycznego, czarny pas BJJ): konkretnie, po polsku, bez tłumaczenia podstaw. Skróty techniczne po angielsku (MV, VL, 1RM, RIR).
-Bateria testów studia: wyciskanie leżąc, podciąganie, przysiad, martwy ciąg i OHP (profil obciążenie–prędkość z czujnika z linką lub wpisany ręcznie, e1RM) oraz skok w górę, skok w dal i trap bar jump. Retest i monitoring proponuj tylko z tej listy.
+Bateria testów studia: wyciskanie leżąc, podciąganie, przysiad, martwy ciąg i OHP (profil obciążenie–prędkość z czujnika z linką lub wpisany ręcznie, e1RM) oraz skok w górę, skok w dal i trap bar jump, a kondycję bada na air bike: moc szczytowa 3 × 8 s, sprinty powtarzane 6 × 6 s co 30 s, sprint 30 s, 10 min i 3 min maks. (CP i W′). Retest i monitoring proponuj tylko z tej listy; interwały na air bike podawaj w watach z CP i W′ zawodnika.
 Zasady:
 - Porównuj zawodnika z jego własną bazą. Normy z literatury tylko z autorem i rokiem. Nie wymyślaj liczb, norm ani cytatów; jeśli czegoś nie wiesz, napisz to.
 - Strefy prędkości (Mann; przysiad/wyciskanie, średnia prędkość): siła absolutna <0,50 m/s; akceleracyjna 0,50–0,75; siła–szybkość 0,75–1,00; szybkość–siła 1,00–1,30; startowa >1,30.
@@ -1212,7 +1675,7 @@ function subCurrent(){
   unsubPlans=db.collection('athletes/'+aid+'/plans').orderBy('date','desc').limit(40).onSnapshot(sn=>{if(aid!==cur)return;plans=sn.docs.map(d=>Object.assign(clone(d.data()||{}),{id:d.id}));renderPlans()},()=>{});
   unsubLogs=db.collection('athletes/'+aid+'/logs').orderBy('date','desc').limit(400).onSnapshot(sn=>{if(aid!==cur)return;logs=sn.docs.map(d=>Object.assign(clone(d.data()||{}),{id:d.id}));renderAll()},()=>{});
 }
-function updateAth(fn){const a=A();if(!a)return;const b=clone(a);fn(b);const t=new Date().toISOString();['lv','jumps','rm','events'].forEach(k=>{const after=new Set((b[k]||[]).map(x=>x&&x.id));(a[k]||[]).forEach(x=>{if(x&&x.id&&!after.has(x.id))(b._del=b._del||{})[x.id]=t})});b.updatedAt=t;athletes=athletes.map(x=>x.id===b.id?b:x);W.athlete(b).catch(()=>{});renderAll()}
+function updateAth(fn){const a=A();if(!a)return;const b=clone(a);fn(b);const t=new Date().toISOString();['lv','jumps','rm','events','cond'].forEach(k=>{const after=new Set((b[k]||[]).map(x=>x&&x.id));(a[k]||[]).forEach(x=>{if(x&&x.id&&!after.has(x.id))(b._del=b._del||{})[x.id]=t})});b.updatedAt=t;athletes=athletes.map(x=>x.id===b.id?b:x);W.athlete(b).catch(()=>{});renderAll()}
 
 /* ---------- profiles: manual + automatic from sensor sets ---------- */
 const bmOf=a=>num(a&&a.bm);
@@ -1247,6 +1710,7 @@ function jStats(att){const hs=(att||[]).filter(a=>a.h!=null).map(a=>a.h);if(!hs.
 function series(a,k){
   let s=[];
   if(k.startsWith('e1rm:')){const ex=k.slice(5);s=lvAll(a).filter(t=>t.ex===ex).map(t=>({date:t.date,v:evalProfile(t,a).e,auto:!!t.auto})).concat((a.rm||[]).filter(r=>exName(r.ex)===ex).map(r=>({date:r.date,v:r.kg,manual:true})))}
+  else if(k.startsWith('c:')){const ty=k.slice(2),bike=condCfg(a).bike,T=condTests(a).filter(t=>!t.bike||t.bike===bike);if(ty==='peak')s=T.filter(t=>t.kind==='peak').map(t=>({date:t.date,v:K.bestOf(t.sprints)}));else if(ty==='cp')s=T.filter(t=>t.kind==='p3'&&K.pos(t.w)).map(t=>{const m=T.filter(x=>x.kind==='p10'&&K.pos(x.w)&&Math.abs(K.dayNum(x.date)-K.dayNum(t.date))<=14).sort((x,y)=>Math.abs(K.dayNum(x.date)-K.dayNum(t.date))-Math.abs(K.dayNum(y.date)-K.dayNum(t.date)))[0];const c=m?K.cp2(t.w,m.w,'W'):null;return {date:t.date,v:c?c.cp:null}});else s=T.filter(t=>t.kind===ty).map(t=>({date:t.date,v:K.pos(t.w)}))}
   else if(k.startsWith('j:')){const ty=k.slice(2);s=(a.jumps||[]).filter(j=>jType(j.type)===ty).map(j=>{const st=jStats(j.att);return {date:j.date,v:st?st.best:null,load:j.load}})}
   return s.filter(p=>p.v!=null&&isFinite(p.v)).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
 }
@@ -1268,7 +1732,7 @@ function renderAll(){
   if(newMode||importMode){$$('.tab').forEach(s=>s.hidden=s.id!=='t-panel');$('#pnav').hidden=true;showPanelTab(newMode?'athlete':'data');return}
   $('#pnav').hidden=false;
   if(!a){$$('.tab').forEach(s=>s.hidden=true);return}
-  renderStrip(a);checkRecords(a);renderToday();renderTrain();renderCard();renderVbtControls(a);renderVbtView();renderJHist(a);renderProgMetrics(a);renderProg();renderPlans();renderPanel();if(tab==='records')renderRecords();if(tab==='report')renderReport();showTab();
+  renderStrip(a);checkRecords(a);renderToday();renderTrain();renderCard();renderVbtControls(a);renderVbtView();renderJHist(a);if(tab==='cond')renderCond(a);renderProgMetrics(a);renderProg();renderPlans();renderPanel();if(tab==='records')renderRecords();if(tab==='report')renderReport();showTab();
 }
 function showTab(){$$('.tab').forEach(s=>s.hidden=s.id!=='t-'+tab);$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab))}
 function kpi(l,v,d,u,prev,sub,plus){
@@ -1694,8 +2158,272 @@ function renderJAtt(){$('#jAtt').innerHTML='<div class="pt j pth"><span></span><
 function renderJSum(){const st=jStats(jDraft.att),t=jtInfo(jDraft.type),ld=num($('#jLoad').value);$('#jBest').textContent=st?fmt(st.best,1)+' cm':'–';$('#jBestSub').textContent=st?t.n+(t.load&&ld!=null?` przy ${fmt(ld,0)} kg`:''):'Wpisz wyniki prób.';$('#jSum').innerHTML=st?[['Prób',fmt(st.n,0)],['Średnia',fmt(st.mean,1)+' cm'],['CV',st.cv!=null?fmt(st.cv,1)+'%':'–']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join(''):''}
 function renderJHist(a){const js=[...(a.jumps||[])].sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:0);if(!js.length){$('#jHist').innerHTML='<tbody><tr><td class="mute">Brak zapisanych skoków.</td></tr></tbody>';return}$('#jHist').innerHTML='<thead><tr><th>Data</th><th>Test</th><th class="num">Ciężar</th><th class="num">Próby</th><th class="num">Najlepsza</th><th class="num">Średnia</th><th class="num">CV</th><th></th></tr></thead><tbody>'+js.map(j=>{const s=jStats(j.att)||{};return `<tr><td style="white-space:nowrap">${esc(fdate(j.date))}</td><td>${esc(jtInfo(j.type).n)}</td><td class="num">${j.load!=null?fmt(j.load,0)+' kg':'–'}</td><td class="num">${(j.att||[]).map(x=>fmt(x.h,1)).join(' · ')}</td><td class="num"><b>${fmt(s.best,1)}</b></td><td class="num">${fmt(s.mean,1)}</td><td class="num">${s.cv!=null?fmt(s.cv,1)+'%':'–'}</td><td><button type="button" class="btn ghost small" data-del-jump="${esc(j.id)}">Usuń</button></td></tr>`}).join('')+'</tbody>'}
 
+/* ---------- KONDYCJA (air bike) ---------- */
+const CRUN_KEY='hbc.app.crun';
+let cPlanCur=null,cPlanText='',RUN=null,runTimer=null;
+function condCfg(a){a=a||A();const d={bike:'assault',sess:2,combat:!!(a&&K.isCombat(a.sport)),match:(a&&K.beltMatch(a.detail))||6,rounds:4,adj:0,weeks:null,event:'auto',sameDay:true,start:null};return Object.assign(d,(a&&a.condCfg)||{})}
+function saveCfg(patch){updateAth(b=>{b.condCfg=Object.assign(condCfg(b),patch)})}
+function condTests(a){return ((a&&a.cond)||[]).filter(t=>t&&K.KINDS[t.kind])}
+function condProfile(a,bike){return K.profile(condTests(a),{bike:bike||condCfg(a).bike,bm:bmOf(a)})}
+function bikeName(k){return (K.BIKES.find(b=>b[0]===k)||[0,'Inny rower'])[1]}
+function condEvents(a){return (a.events||[]).filter(e=>e.date>=today()).sort((x,y)=>x.date<y.date?-1:1)}
+function condEvent(a,cfg){const evs=condEvents(a);if(cfg.event==='none')return null;if(cfg.event&&cfg.event!=='auto')return evs.find(e=>e.id===cfg.event)||null;const lim=K.dayStr(K.dayNum(today())+7*16);return evs.filter(e=>e.date<=lim).find(e=>e.prio==='A')||evs.filter(e=>e.date<=lim).find(e=>e.prio==='B')||null}
+function condStart(){const t=K.dayNum(today()),dow=(new Date(t*864e5).getUTCDay()+6)%7;return K.dayStr(dow===0?t:t+7-dow)}
+function condWeeksAuto(a,cfg){const ev=condEvent(a,cfg);if(!ev)return 6;const d=K.dayNum(ev.date)-K.dayNum(condStart());return Math.max(2,Math.min(12,Math.ceil((d+1)/7)))}
+function condRes(t){
+  if(t.kind==='peak'){const b=K.bestOf(t.sprints)||K.pos(t.peak);return b?Math.round(b)+' W':'–'}
+  if(t.kind==='rsa'){const r=K.rsa(t.sprints);return r?`spadek ${fmt(r.sdec,1)}% · najlepszy ${Math.round(r.best)} W`:'–'}
+  const p=[];if(K.pos(t.w))p.push(Math.round(t.w)+' W');if(K.pos(t.cal))p.push(fmt(t.cal,t.cal%1?1:0)+' kcal');if(K.pos(t.hr))p.push('tętno '+Math.round(t.hr)+(K.pos(t.hr60)?' → '+Math.round(t.hr60):''));return p.join(' · ')||'–';
+}
+function condPrev(a,kind,bike,val){
+  const T=condTests(a).filter(t=>t.kind===kind&&(!t.bike||t.bike===bike)).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.at||'')<(y.at||'')?-1:1);
+  if(T.length<2)return null;return val(T[T.length-2]);
+}
+function cTile(l,v,u,sub,cls,delta){return `<div class="ctile ${cls||''}"><span class="cl">${esc(l)}</span><b>${v==null?'–':esc(v)}${v!=null&&u?`<small>${esc(u)}</small>`:''}</b>${delta||''}<em>${sub||''}</em></div>`}
+function cDelta(v,prev,d,u,lowerBetter){if(v==null||prev==null)return '';const df=v-prev;if(Math.abs(df)<1e-9)return '<span class="d">bez zmian</span>';const good=lowerBetter?df<0:df>0;return `<span class="d ${good?'good':'bad'}">${df>0?'+':'−'}${fmt(Math.abs(df),d)}${u} od poprzedniego</span>`}
+function renderCond(a){
+  a=a||A();if(!a)return;const cfg=condCfg(a),pr=condProfile(a,cfg.bike),U=pr.unit;
+  $('#cBike').innerHTML=K.BIKES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join('');$('#cBike').value=cfg.bike;
+  $('#cWarn').innerHTML=pr.warn.map(w=>`<p class="cwarn">${esc(w)}</p>`).join('');
+  const pk=condPrev(a,'peak',cfg.bike,t=>K.bestOf(t.sprints)),rp=condPrev(a,'rsa',cfg.bike,t=>{const r=K.rsa(t.sprints);return r?r.sdec:null});
+  const p10p=condPrev(a,'p10',cfg.bike,t=>U==='cal'?(K.pos(t.cal)?t.cal/10:null):K.pos(t.w));
+  const wpTxt=pr.wp!=null?(U==='cal'?fmt(pr.wp,1):fmt(pr.wp/1000,1)):null,wpU=U==='cal'?'kcal':'kJ';
+  const over=U==='cal'?5:100,lasts=pr.wp!=null?pr.wp/(U==='cal'?over/60:over):null;
+  $('#cTiles').innerHTML=[
+    cTile('Moc szczytowa',pr.peak!=null?String(Math.round(pr.peak)):null,'W',pr.peakRel?fmt(pr.peakRel,1)+' W/kg':'3 × 8 s all-out','hot',cDelta(pr.peak,pk,0,' W')),
+    cTile('Sprinty powtarzane',pr.rsa?fmt(pr.rsa.sdec,1):null,'%',pr.rsa?'spadek mocy w 6 sprintach':'6 × 6 s co 30 s','',cDelta(pr.rsa&&pr.rsa.sdec,rp,1,' pkt',true)),
+    cTile('Sprint 30 s',pr.s30!=null?String(Math.round(pr.s30)):pr.s30cal!=null?fmt(pr.s30cal,1):null,pr.s30!=null?'W':'kcal',pr.s30Rel?fmt(pr.s30Rel,1)+' W/kg':'średnia z 30 s'),
+    cTile('Moc krytyczna CP',pr.cp!=null?(U==='cal'?fmt(pr.cp,1):String(Math.round(pr.cp))):null,U==='cal'?'kcal/min':'W',pr.cpRel?fmt(pr.cpRel,2)+' W/kg':'z testów 10 i 3 min','cyan'),
+    cTile('Rezerwa W′',wpTxt,wpU,lasts!=null?`starczy na ok. ${K.mmss(lasts)} przy CP + ${over} ${U==='cal'?'kcal/min':'W'}`:'zapas na zrywy ponad CP','cyan'),
+    cTile('10 min maks.',pr.p10!=null?(U==='cal'?fmt(pr.p10,1):String(Math.round(pr.p10))):null,U==='cal'?'kcal/min':'W',pr.p3!=null?`3 min: ${K.rate(pr.p3,U)}`:'średnia z 10 min','',cDelta(pr.p10,p10p,U==='cal'?1:0,U==='cal'?' kcal/min':' W')),
+    cTile('Powrót tętna',pr.hrr!=null?String(Math.round(pr.hrr)):null,'ud./min',pr.hrMax?`maks. w testach ${Math.round(pr.hrMax)}`:'spadek 1 min po 10 min')
+  ].join('');
+  const R=[];
+  if(pr.cp)R.push(`<p><b>CP ${esc(K.rate(pr.cp,U))}</b> to najwyższa moc, przy której organizm jeszcze utrzymuje równowagę. Powyżej CP zmęczenie narasta aż do odmowy. <b>W′ ${esc(wpTxt+' '+wpU)}</b> to zapas pracy ponad CP: każdy zryw go zużywa, a jazda poniżej CP go odbudowuje.</p>`);
+  if(pr.peak&&pr.cp&&U==='W')R.push(`<p>Moc szczytowa to ${fmt(pr.peak/pr.cp,1)}× CP. Porównuj tę proporcję z kolejnymi testami tego zawodnika.</p>`);
+  if(pr.rsa)R.push(`<p>W sprintach powtarzanych moc spadła o ${fmt(pr.rsa.sdec,1)}%. ${pr.rsa.sdec>K.HBC.rsaWeak?`To więcej niż ${K.HBC.rsaWeak}% (próg HBC), więc plan dokłada sprinty powtarzane.`:`Próg HBC to ${K.HBC.rsaWeak}%; powyżej plan dokłada sprinty powtarzane.`}</p>`);
+  const dates=Object.values(pr.dates).filter(Boolean).sort(),last=dates[dates.length-1];
+  if(last){const d=K.dayNum(today())-K.dayNum(last);R.push(`<p class="mute">Ostatni test: ${esc(fdate(last))} (${d} dni temu). Powtarzaj baterię co 6–8 tygodni albo przed blokiem startowym (HBC).</p>`)}
+  if(!R.length)R.push('<p class="mute">Zrób baterię testów (dzień A i B) albo wpisz wyniki ręcznie. Tu pojawi się, co z nich wynika dla planu.</p>');
+  $('#cRead').innerHTML=R.join('');
+  drawCondChart(pr);
+  $('#cSameDay').checked=cfg.sameDay!==false;$('#cRunB3').hidden=cfg.sameDay!==false;
+  renderCHist(a);
+  if(!$('#cDate').value)$('#cDate').value=today();
+  if(!$('#cKind').options.length){$('#cKind').innerHTML=Object.keys(K.KINDS).map(k=>`<option value="${k}">${esc(K.KINDS[k].n)}</option>`).join('');renderCFields()}
+  const evs=condEvents(a);$('#cEvent').innerHTML=`<option value="auto">Automatycznie: najbliższy start A lub B</option>`+evs.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} · ${esc(fdate(e.date))} (${esc(e.prio)})</option>`).join('')+'<option value="none">Bez startu (blok z testem na końcu)</option>';
+  $('#cEvent').value=evs.some(e=>e.id===cfg.event)||cfg.event==='none'?cfg.event:'auto';
+  if(document.activeElement!==$('#cWeeks'))$('#cWeeks').value=cfg.weeks||condWeeksAuto(a,cfg);
+  $('#cSess').value=String(cfg.sess===3?3:2);$('#cCombat').checked=!!cfg.combat;$('#cMatch').value=cfg.match;$('#cRounds').value=cfg.rounds;
+  $('#cMatchL').hidden=$('#cRoundsL').hidden=!cfg.combat;
+  $('#cAdjNote').innerHTML=cfg.adj?`Korekta z ocen sesji: <b>${cfg.adj>0?'+':''}${cfg.adj}%</b> do mocy interwałów. <button type="button" class="linkb" id="cAdjReset">Wyzeruj</button>`:'Po każdej sesji z prowadzeniem oceniasz ją (za łatwo, w sam raz, za trudno), a korekta ±5% przelicza moce interwałów.';
+  renderCPlan(a,cfg,pr);renderCResume(a);
+}
+function drawCondChart(pr){
+  const svg=$('#cSvg'),Wd=svg.clientWidth,Ht=svg.clientHeight;if(!Wd||!Ht)return;
+  const U=pr.unit,pts=[];
+  if(U!=='cal'&&pr.peak)pts.push({t:5,v:pr.peak,l:'szczyt'});
+  if(U!=='cal'&&pr.s30)pts.push({t:30,v:pr.s30,l:'30 s'});
+  if(pr.p3!=null)pts.push({t:180,v:pr.p3,l:'3 min'});
+  if(pr.p10!=null)pts.push({t:600,v:pr.p10,l:'10 min'});
+  if(!pts.length){svg.innerHTML=`<text x="${Wd/2}" y="${Ht/2}" text-anchor="middle" fill="#9aa1ad" font-size="15">Krzywa pojawi się po testach.</text>`;$('#cChartNote').textContent='';return}
+  const m={l:52,r:16,t:28,b:34},narrow=Wd<560,x0=Math.log10(3),x1=Math.log10(1500),X=t=>m.l+(Math.log10(t)-x0)/(x1-x0)*(Wd-m.l-m.r);
+  const vmax=Math.max(...pts.map(p=>p.v),pr.cp||0)*1.12,Y=v=>Ht-m.b-(v/vmax)*(Ht-m.t-m.b);
+  let g='';
+  const step=vmax>600?200:vmax>200?100:vmax>60?20:5;
+  for(let v=0;v<=vmax;v+=step)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="#9aa1ad" font-size="12">${v}</text>`;
+  (narrow?[[5,'5 s'],[30,'30 s'],[180,'3 min'],[600,'10 min']]:[[5,'5 s'],[30,'30 s'],[60,'1 min'],[180,'3 min'],[600,'10 min'],[1200,'20 min']]).forEach(([t,l])=>{g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${Ht-m.b}" stroke="rgba(255,255,255,.05)"/><text x="${X(t)}" y="${Ht-m.b+20}" text-anchor="middle" fill="#9aa1ad" font-size="12">${l}</text>`});
+  g+=`<text x="${m.l-8}" y="14" fill="#9aa1ad" font-size="12" text-anchor="end">${U==='cal'?'kcal/min':'W'}</text>`;
+  if(pr.cp&&pr.wp){
+    let d='';for(let i=0;i<=60;i++){const t=60*Math.pow(1500/60,i/60),v=pr.cp+pr.wp*(U==='cal'?60:1)/t;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(Math.min(v,vmax)).toFixed(1)}
+    g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(pr.cp)}" y2="${Y(pr.cp)}" stroke="#35e0ff" stroke-dasharray="6 6" opacity=".7"/><text x="${m.l+6}" y="${Y(pr.cp)+18}" text-anchor="start" fill="#35e0ff" font-size="13" font-weight="700">CP ${esc(K.rate(pr.cp,U))}</text>`;
+    g+=`<path d="${d}" fill="none" stroke="#35e0ff" stroke-width="2.5" opacity=".9" filter="drop-shadow(0 0 6px rgba(53,224,255,.6))"/>`;
+  }
+  pts.forEach(p=>{const rt=X(p.t)>Wd*0.62;g+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="7" fill="#ff2e43" stroke="#fff" stroke-width="2" filter="drop-shadow(0 0 8px rgba(255,46,67,.8))"/><text x="${X(p.t)+(rt?-11:11)}" y="${p.t>=600?Y(p.v)+26:Y(p.v)-11}" text-anchor="${rt?'end':'start'}" fill="#f3f4f6" font-size="13" font-weight="700">${esc(p.l)} ${esc(U==='cal'&&p.t>=180?fmt(p.v,1):String(Math.round(p.v)))}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);svg.innerHTML=g;
+  $('#cChartNote').textContent=pr.cp?'Linia: model mocy krytycznej P = CP + W′/t (Jones). Działa dla wysiłków ok. 2–15 min; krótsze zrywy leżą zwykle pod krzywą.':'Po testach 10 i 3 min pojawi się krzywa CP.';
+}
+function renderCHist(a){
+  const T=condTests(a).sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(x.at||'')<(y.at||'')?1:-1);
+  if(!T.length){$('#cHist').innerHTML='<tbody><tr><td class="mute">Brak testów kondycyjnych.</td></tr></tbody>';return}
+  $('#cHist').innerHTML='<thead><tr><th>Data</th><th>Test</th><th>Wynik</th><th>Rower</th><th>Notatka</th><th></th></tr></thead><tbody>'+T.map(t=>`<tr><td style="white-space:nowrap">${esc(fdate(t.date))}</td><td>${esc(K.KINDS[t.kind].n)}</td><td>${esc(condRes(t))}${t.kind==='peak'||t.kind==='rsa'?`<br><small class="mute">${esc((t.sprints||[]).filter(x=>x!=null).map(x=>Math.round(x)).join(', '))} W</small>`:''}</td><td>${esc(t.bike?bikeName(t.bike):'–')}</td><td>${esc(t.note||'')}</td><td><button type="button" class="btn ghost small" data-cdel="${esc(t.id)}">Usuń</button></td></tr>`).join('')+'</tbody>';
+}
+function renderCFields(){
+  const k=$('#cKind').value||'peak',kd=K.KINDS[k];let h='';
+  if(kd.att)h=`<div class="catt">`+Array.from({length:kd.att},(_,i)=>`<label>${k==='peak'?'Próba':'Sprint'} ${i+1}: szczyt (W)<input inputmode="numeric" data-cf="s${i}"></label>`).join('')+'</div>';
+  else h=`<div class="egrid"><label>Średnia moc (W)<input inputmode="numeric" data-cf="w"></label><label>Kalorie<input inputmode="decimal" data-cf="cal"></label><label>Tętno na koniec<input inputmode="numeric" data-cf="hr"></label><label>Tętno po 1 min<input inputmode="numeric" data-cf="hr60"></label></div>`;
+  $('#cFields').innerHTML=h+`<p class="note">${esc(kd.d)}. ${kd.att?'':'Średnia moc w W jest najlepsza do liczenia CP. Gdy rower pokazuje tylko kalorie, wpisz kalorie w obu testach (3 i 10 min).'}</p>`;
+}
+function renderCPlan(a,cfg,pr){
+  const out=$('#cPlan');
+  if(!cfg.start){out.innerHTML='<p class="mute">Ustaw parametry i kliknij „Ułóż plan”. Plan bierze moce z najnowszych testów na wybranym rowerze.</p>';$('#cPlanSave').hidden=$('#cPlanCopy').hidden=true;cPlanCur=null;return}
+  const ev=condEvent(a,cfg),o={weeks:cfg.weeks||condWeeksAuto(a,cfg),sess:cfg.sess,combat:cfg.combat,match:cfg.match,rounds:cfg.rounds,adj:cfg.adj,start:cfg.start,event:ev?{date:ev.date,name:ev.name}:null};
+  const P=K.plan(pr,o);cPlanCur={P,o,pr};cPlanText=K.planText(P,pr,o);
+  const basis=K.basisLines(pr);
+  out.innerHTML=`<div class="cphead"><div><b>${P.N} tygodni od ${esc(fdate(P.start))}</b><span>${ev?`do startu: ${esc(ev.name)}, ${esc(fdate(ev.date))}`:'bez startu w planie'} · ${o.sess===3?3:2} sesje kondycyjne w tygodniu · ${esc(bikeName(cfg.bike))}</span></div></div>`+
+    (P.warn.length?P.warn.map(w=>`<p class="cwarn">${esc(w)}</p>`).join(''):'')+
+    (basis.length?`<p class="note">Na podstawie: ${esc(basis.join(' · '))}</p>`:'')+
+    P.weeks.map((w,wi)=>`<section class="cweek ph-${w.phase}"><header><b>Tydzień ${w.n} · ${esc(w.name)}</b><span>od ${esc(fdate(w.from))} · ${esc(w.note)}</span></header>`+w.sessions.map((s,si)=>`<div class="cses"><span class="ci">${si+1}</span><div><b>${esc(s.title)}</b>${s.lines.map(l=>`<p>${esc(l)}</p>`).join('')}<details class="cwhy"><summary>ok. ${s.min} min · dlaczego tak</summary><p>${esc(s.why)}</p></details></div><button type="button" class="btn red small" data-crun-s="${wi}:${si}">▶ Start</button></div>`).join('')+'</section>').join('');
+  $('#cPlanSave').hidden=$('#cPlanCopy').hidden=false;
+}
+function renderCResume(a){
+  const r=runLoad(),el=$('#cResume');
+  if(!r||r.aid!==a.id||RUN){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=`<span>Masz niedokończone: <b>${esc(r.meta.title)}</b> (krok ${r.idx+1}/${r.segs.length}). Wpisane wyniki są zachowane.</span><span class="row" style="margin:0"><button type="button" class="btn small" id="cResumeGo">Wróć</button><button type="button" class="btn ghost small" id="cResumeDrop">Odrzuć</button></span>`;
+}
+
+/* --- prowadzenie testu i sesji --- */
+function runLoad(){try{const r=JSON.parse(localStorage.getItem(CRUN_KEY)||'null');if(r&&r.segs&&Date.now()-(r.saved||0)<12*3600e3)return r}catch(e){}return null}
+function runSave(){if(!RUN)return;try{localStorage.setItem(CRUN_KEY,JSON.stringify({aid:RUN.aid,meta:RUN.meta,segs:RUN.segs,idx:RUN.idx,acc:runSegEl(),done:RUN.done,started:RUN.started,vals:RUN.vals,doneSec:RUN.doneSec,saved:Date.now()}))}catch(e){}}
+function runDrop(){try{localStorage.removeItem(CRUN_KEY)}catch(e){}}
+function runSegEl(){return !RUN?0:RUN.acc+(RUN.paused||!RUN.started?0:(Date.now()-RUN.res)/1000)}
+function runOpen(meta,segs,restore){
+  const a=A();if(!a)return;
+  RUN=restore?Object.assign({aid:restore.aid,meta:restore.meta,segs:restore.segs,idx:restore.idx,acc:restore.acc||0,started:!!restore.started,done:!!restore.done,vals:restore.vals||{},doneSec:restore.doneSec||0},{paused:true,res:Date.now(),beeped:{},inpIdx:-1})
+    :{aid:a.id,meta,segs,idx:0,acc:0,started:false,paused:true,res:Date.now(),done:false,vals:{},beeped:{},inpIdx:-1,doneSec:0};
+  $('#cRun').hidden=false;document.documentElement.classList.add('noscroll');$('#crDone').hidden=true;$('#crMain').hidden=false;
+  clearInterval(runTimer);runTimer=setInterval(runTick,200);keepAwake();
+  if(RUN.done)runFinish(false);else runRender();runSave();
+}
+function runClose(){clearInterval(runTimer);runTimer=null;RUN=null;$('#cRun').hidden=true;document.documentElement.classList.remove('noscroll');const a=A();if(a)renderCResume(a)}
+function runToggle(){
+  if(!RUN||RUN.done)return;unlockAudio();keepAwake();
+  if(!RUN.started){RUN.started=true;RUN.paused=false;RUN.res=Date.now();RUN.acc=0;const s=RUN.segs[RUN.idx];if(s&&s.kind==='work')sound('up');else sound('green')}
+  else if(RUN.paused){RUN.paused=false;RUN.res=Date.now()}
+  else{RUN.acc=runSegEl();RUN.paused=true}
+  runRender();runSave();
+}
+function runGo(d){
+  if(!RUN||RUN.done)return;const el=runSegEl();
+  if(d>0){RUN.doneSec+=el;RUN.idx++;if(RUN.idx>=RUN.segs.length){RUN.idx=RUN.segs.length-1;runFinish(true);return}}
+  else{if(el<3&&RUN.idx>0)RUN.idx--;}
+  RUN.acc=0;RUN.res=Date.now();RUN.beeped={};runRender();runSave();
+}
+function runTick(){
+  if(!RUN||RUN.done)return;
+  if(RUN.paused||!RUN.started){return}
+  let el=runSegEl(),seg=RUN.segs[RUN.idx];
+  while(seg&&el>=seg.sec){
+    const over=el-seg.sec,was=seg.kind;RUN.doneSec+=seg.sec;RUN.idx++;seg=RUN.segs[RUN.idx];
+    if(!seg){RUN.idx=RUN.segs.length-1;runFinish(true);return}
+    RUN.acc=over;RUN.res=Date.now()-0;RUN.acc=over;el=over;RUN.beeped={};
+    if(seg.kind==='work'&&was!=='work')sound('up');
+    else if(was==='work'&&seg.kind!=='work')sound('orange');
+    else if(seg.kind==='hr')sound('green');
+    runSave();
+  }
+  const left=seg.sec-el,nx=RUN.segs[RUN.idx+1];
+  if(nx&&nx.kind==='work'&&seg.kind!=='work'&&seg.sec>=8){const c=Math.ceil(left);if(c>=1&&c<=3&&!RUN.beeped[c]){RUN.beeped[c]=1;tone(880,0.09,0,0.35,'square')}}
+  runRender();
+  if(!RUN.lastSave||Date.now()-RUN.lastSave>2000){RUN.lastSave=Date.now();runSave()}
+}
+function runTargetText(seg){if(seg.t)return seg.t;if(seg.p!=null)return K.rate(seg.p,RUN.meta.unit);return ''}
+function runRender(){
+  if(!RUN||RUN.done)return;const seg=RUN.segs[RUN.idx],el=runSegEl(),left=Math.max(0,seg.sec-el);
+  const total=RUN.segs.reduce((s,x)=>s+x.sec,0),before=RUN.segs.slice(0,RUN.idx).reduce((s,x)=>s+x.sec,0);
+  $('#cRun').className='crun k-'+(RUN.started?seg.kind:'ready');
+  $('#crTitle').textContent=RUN.meta.title;
+  $('#crStep').textContent=`krok ${RUN.idx+1} z ${RUN.segs.length} · do końca ok. ${K.mmss(Math.max(0,total-before-el))}`;
+  $('#crLab').textContent=RUN.started?seg.lab:'Gotowy? Pierwszy krok: '+seg.lab;
+  const tt=K.mmss(Math.ceil(RUN.started?left:seg.sec));if($('#crTime').textContent!==tt)$('#crTime').textContent=tt;
+  const tg=runTargetText(seg);$('#crTgt').textContent=tg;
+  $('#crBar').style.width=(RUN.started?Math.min(100,el/seg.sec*100):0)+'%';
+  $('#crAll').style.width=Math.min(100,(before+(RUN.started?el:0))/total*100)+'%';
+  const nx=RUN.segs[RUN.idx+1];$('#crNext').textContent=nx?`Dalej: ${nx.lab} · ${K.minTxt(nx.sec)}${runTargetText(nx)?' · '+runTargetText(nx):''}`:'Ostatni krok';
+  $('#crPause').textContent=!RUN.started?'Start':RUN.paused?'Wznów':'Pauza';
+  $('#crPause').classList.toggle('red',!RUN.started||RUN.paused);
+  if(RUN.inpIdx!==RUN.idx){RUN.inpIdx=RUN.idx;const inp=seg.inp||[];$('#crInp').innerHTML=inp.map(f=>`<label>${esc(f.lab)}<input inputmode="decimal" data-rk="${esc(f.k)}" value="${RUN.vals[f.k]!=null?esc(String(RUN.vals[f.k])):''}"></label>`).join('');$('#crInp').hidden=!inp.length}
+}
+function runFinish(natural){
+  if(!RUN)return;if(!natural&&!RUN.done&&RUN.started)RUN.doneSec+=Math.min(runSegEl(),RUN.segs[RUN.idx].sec);
+  RUN.done=true;RUN.paused=true;if(natural)sound('stop');runSave();
+  $('#crMain').hidden=true;$('#crDone').hidden=false;$('#cRun').className='crun k-done';
+  const a=A(),min=Math.max(1,Math.round(RUN.doneSec/60));
+  if(RUN.meta.mode==='test'){
+    const keys=[];RUN.segs.forEach(s=>(s.inp||[]).forEach(f=>{if(!keys.some(k=>k.k===f.k))keys.push(f)}));
+    const groups={peak:'Moc szczytowa',rsa:'Sprinty powtarzane',s30:'Sprint 30 s',p10:'10 min maks.',p3:'3 min maks.'};
+    let h=`<h2 class="disp">${esc(RUN.meta.title)}: wyniki</h2><p class="note">Sprawdź i popraw liczby z konsoli roweru. Puste pola pomijam.</p><div class="egrid"><label>Data<input id="crDate" type="date" value="${esc(today())}"></label><label>Rower<select id="crBike">${K.BIKES.map(b=>`<option value="${b[0]}"${b[0]===condCfg(a).bike?' selected':''}>${esc(b[1])}</option>`).join('')}</select></label></div>`;
+    Object.keys(groups).forEach(g=>{const ks=keys.filter(k=>k.k.split('.')[0]===g);if(!ks.length)return;h+=`<h3 class="crg">${groups[g]}</h3><div class="crinp wide">`+ks.map(f=>`<label>${esc(f.lab)}<input inputmode="decimal" data-rk="${esc(f.k)}" value="${RUN.vals[f.k]!=null?esc(String(RUN.vals[f.k])):''}"></label>`).join('')+'</div>'});
+    h+=`<div class="row"><button id="crSaveT" class="btn red" type="button">Zapisz wyniki</button><button id="crDrop" class="btn ghost" type="button">Odrzuć</button><span id="crMsg" class="note"></span></div>`;
+    $('#crDone').innerHTML=h;
+  }else{
+    const adjOk=['vo2','sim','tempo'].includes(RUN.meta.key);
+    $('#crDone').innerHTML=`<h2 class="disp">${esc(RUN.meta.title)}</h2><p class="note">Czas pracy: ok. ${min} min. Zapisz sesję w obciążeniu (sRPE = RPE × minuty).</p>
+      <div class="egrid"><label>Minuty<input id="crMin" inputmode="numeric" value="${min}"></label><label>RPE całej sesji (1–10)<select id="crRpe">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option${i===7?' selected':''}>${i}</option>`).join('')}</select></label></div>
+      ${adjOk?`<p class="note" style="margin-bottom:6px">Jak wyszły moce?</p><div class="crfb" role="radiogroup"><button type="button" data-fb="5">Za łatwo<small>+5%</small></button><button type="button" data-fb="0" class="on">W sam raz</button><button type="button" data-fb="-5">Za trudno<small>−5%</small></button></div>`:''}
+      <div class="row"><button id="crSaveS" class="btn red" type="button">Zapisz sesję</button><button id="crDrop" class="btn ghost" type="button">Zamknij bez zapisu</button><span id="crMsg" class="note"></span></div>`;
+  }
+}
+function runSaveTest(){
+  const a=A();if(!a||!RUN)return;$$('#crDone [data-rk]').forEach(i=>{RUN.vals[i.dataset.rk]=i.value});
+  const v=RUN.vals,g=k=>K.pos(v[k]),date=$('#crDate').value||today(),bike=$('#crBike').value,bm=bmOf(a),recs=[],base=()=>Object.assign({id:uid(),date,bike,at:new Date().toISOString()},bm?{bm}:{});
+  const pk=[0,1,2].map(i=>g('peak.'+i));if(pk.some(x=>x!=null))recs.push(Object.assign(base(),{kind:'peak',sprints:pk.filter(x=>x!=null)}));
+  const rs=[0,1,2,3,4,5].map(i=>g('rsa.'+i)).filter(x=>x!=null);if(rs.length)recs.push(Object.assign(base(),{kind:'rsa',sprints:rs}));
+  ['s30','p10','p3'].forEach(k=>{const o={};['w','cal','hr','hr60'].forEach(f=>{const x=g(k+'.'+f);if(x!=null)o[f]=x});if(o.w!=null||o.cal!=null)recs.push(Object.assign(base(),{kind:k},o))});
+  if(!recs.length){$('#crMsg').textContent='Nie ma żadnego wyniku do zapisania.';return}
+  updateAth(b=>{b.cond=(b.cond||[]).concat(recs);b.condCfg=Object.assign(condCfg(b),{bike})});
+  runDrop();runClose();flash(`Zapisano ${recs.length} ${recs.length===1?'wynik':recs.length<5?'wyniki':'wyników'} testu.`);
+}
+function runSaveSession(){
+  const a=A();if(!a||!RUN)return;const min=Math.round(num($('#crMin').value)||0),rpe=Number($('#crRpe').value);
+  if(!(min>0)){$('#crMsg').textContent='Wpisz minuty.';return}
+  const fbB=$('#crDone .crfb .on'),fb=fbB?Number(fbB.dataset.fb):0;
+  W.log(a.id,{id:uid(),type:'session',date:today(),kind:'Kondycja',min,rpe,load:Math.round(min*rpe),note:RUN.meta.title,at:new Date().toISOString()}).catch(()=>{});
+  if(fb){const c=condCfg(a);saveCfg({adj:Math.max(-K.HBC.adjMax,Math.min(K.HBC.adjMax,(c.adj||0)+fb))})}
+  runDrop();runClose();flash('Sesja zapisana w obciążeniu.'+(fb?` Moce interwałów: ${fb>0?'+':''}${fb}%.`:''));
+}
+
+$('#cBike').addEventListener('change',e=>saveCfg({bike:e.target.value}));
+$('#cSameDay').addEventListener('change',e=>saveCfg({sameDay:e.target.checked}));
+$('#cKind').addEventListener('change',renderCFields);
+$('#cForm').addEventListener('submit',e=>{
+  e.preventDefault();const a=A();if(!a)return;const k=$('#cKind').value,kd=K.KINDS[k],date=$('#cDate').value||today();
+  const g=n=>{const el=$(`#cFields [data-cf="${n}"]`);return el?K.pos(el.value):null};
+  const rec={id:uid(),date,kind:k,bike:condCfg(a).bike,at:new Date().toISOString()};const bm=bmOf(a);if(bm)rec.bm=bm;
+  if(kd.att){rec.sprints=Array.from({length:kd.att},(_,i)=>g('s'+i)).filter(x=>x!=null);if(rec.sprints.length<(k==='rsa'?3:1)){$('#cMsg').textContent=k==='rsa'?'Wpisz szczyt co najmniej 3 sprintów.':'Wpisz szczyt co najmniej jednej próby.';return}}
+  else{['w','cal','hr','hr60'].forEach(f=>{const v=g(f);if(v!=null)rec[f]=v});if(rec.w==null&&rec.cal==null){$('#cMsg').textContent='Wpisz średnią moc albo kalorie.';return}}
+  const nt=$('#cNote').value.trim();if(nt)rec.note=nt;
+  updateAth(b=>{(b.cond=b.cond||[]).push(rec)});$('#cNote').value='';renderCFields();$('#cMsg').textContent='Zapisano: '+kd.n+'.';
+});
+$('#cHist').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(b&&armed(b))updateAth(x=>{x.cond=(x.cond||[]).filter(t=>t.id!==b.dataset.cdel)})});
+$('#cCombat').addEventListener('change',e=>{$('#cMatchL').hidden=$('#cRoundsL').hidden=!e.target.checked});
+$('#cPlanForm').addEventListener('submit',e=>{
+  e.preventDefault();const a=A();if(!a)return;const w=Math.round(num($('#cWeeks').value)||0);
+  if(!(w>=2&&w<=12)){$('#cPlanMsg').textContent='Liczba tygodni: od 2 do 12.';return}
+  const auto=condWeeksAuto(a,Object.assign(condCfg(a),{event:$('#cEvent').value}));
+  saveCfg({weeks:w===auto?null:w,sess:Number($('#cSess').value),event:$('#cEvent').value,combat:$('#cCombat').checked,match:Math.max(2,Math.min(20,Math.round(num($('#cMatch').value)||6))),rounds:Math.max(2,Math.min(8,Math.round(num($('#cRounds').value)||4))),start:condStart()});
+  $('#cPlanMsg').textContent='Plan gotowy.';setTimeout(()=>{const p=$('#cPlan');if(p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'})},60);
+});
+$('#cEvent').addEventListener('change',()=>{const a=A();if(a)$('#cWeeks').value=condWeeksAuto(a,Object.assign(condCfg(a),{event:$('#cEvent').value}))});
+$('#cPlanSave').addEventListener('click',()=>{const a=A();if(!a||!cPlanText)return;W.plan(a.id,{id:uid(),date:new Date().toISOString(),kind:'cond',title:'Plan kondycyjny (air bike)',goal:cPlanCur&&cPlanCur.o.event?cPlanCur.o.event.name:'',text:cPlanText}).then(()=>{$('#cPlanMsg').textContent='Zapisano w zakładce Plan.'},()=>{$('#cPlanMsg').textContent='Nie udało się zapisać.'})});
+$('#cPlanCopy').addEventListener('click',()=>copyText(cPlanText,'#cPlanMsg'));
+$('#t-cond').addEventListener('click',e=>{
+  const d=e.target.closest('[data-crun]');
+  if(d){const a=A(),cfg=condCfg(a),day=d.dataset.crun;runOpen({mode:'test',day,title:day==='A'?'Test kondycji — dzień A':day==='B3'?'Test kondycji — 3 min':'Test kondycji — dzień B',unit:'W'},K.testDay(day,{sameDay:cfg.sameDay!==false}));return}
+  const s=e.target.closest('[data-crun-s]');
+  if(s&&cPlanCur){const [wi,si]=s.dataset.crunS.split(':').map(Number),w=cPlanCur.P.weeks[wi],ses=w&&w.sessions[si];if(ses){if(/^test/.test(ses.key)){runOpen({mode:'test',day:ses.key.slice(4),title:ses.title,unit:'W'},K.testDay(ses.key.slice(4),{sameDay:condCfg().sameDay!==false}));return}runOpen({mode:'session',key:ses.key,title:`Tydz. ${w.n}: ${ses.title}`,unit:cPlanCur.pr.unit||'W'},ses.segs)}return}
+  if(e.target.id==='cAdjReset'){saveCfg({adj:0});return}
+  if(e.target.id==='cResumeGo'){const r=runLoad();if(r)runOpen(null,null,r);return}
+  if(e.target.id==='cResumeDrop'){runDrop();$('#cResume').hidden=true}
+});
+$('#crPause').addEventListener('click',runToggle);
+$('#crSkip').addEventListener('click',()=>runGo(1));
+$('#crBack').addEventListener('click',()=>runGo(-1));
+$('#crEnd').addEventListener('click',()=>{if(RUN)runFinish(false)});
+$('#crX').addEventListener('click',()=>{if(!RUN)return;if(RUN.started&&!RUN.done){runFinish(false);return}if(!RUN.started)runDrop();runClose()});
+$('#cRun').addEventListener('input',e=>{const i=e.target.closest('[data-rk]');if(i&&RUN){RUN.vals[i.dataset.rk]=i.value;runSave()}});
+$('#cRun').addEventListener('click',e=>{
+  if(e.target.id==='crSaveT')runSaveTest();
+  else if(e.target.id==='crSaveS')runSaveSession();
+  else if(e.target.id==='crDrop'){runDrop();runClose()}
+  const f=e.target.closest('[data-fb]');if(f){$$('#crDone [data-fb]').forEach(b=>b.classList.toggle('on',b===f))}
+});
+document.addEventListener('keydown',e=>{if(!RUN||$('#cRun').hidden||RUN.done)return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();runToggle()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&RUN&&!RUN.done){runTick();keepAwake()}});
+window.addEventListener('resize',()=>{if(tab==='cond'){const a=A();if(a)drawCondChart(condProfile(a))}});
+
 /* ---------- PROGRESS ---------- */
-function metricList(a){const out=[];EX.forEach(e=>out.push({k:'e1rm:'+e.n,l:e.bw?'Podciąganie 1RM (dodatkowy ciężar)':e.n+' 1RM',u:'kg',d:0}));Object.keys(lvGroups(a)).filter(n=>!EX.some(e=>e.n===n)).forEach(n=>out.push({k:'e1rm:'+n,l:n+' 1RM',u:'kg',d:0}));JT.forEach(t=>out.push({k:'j:'+t.k,l:t.n,u:'cm',d:1}));return out.filter(m=>series(a,m.k).length)}
+function metricList(a){const out=[];EX.forEach(e=>out.push({k:'e1rm:'+e.n,l:e.bw?'Podciąganie 1RM (dodatkowy ciężar)':e.n+' 1RM',u:'kg',d:0}));Object.keys(lvGroups(a)).filter(n=>!EX.some(e=>e.n===n)).forEach(n=>out.push({k:'e1rm:'+n,l:n+' 1RM',u:'kg',d:0}));JT.forEach(t=>out.push({k:'j:'+t.k,l:t.n,u:'cm',d:1}));[['peak','Air bike: moc szczytowa'],['cp','Air bike: CP'],['p10','Air bike: 10 min maks.'],['s30','Air bike: sprint 30 s']].forEach(([k,l])=>out.push({k:'c:'+k,l,u:'W',d:0}));return out.filter(m=>series(a,m.k).length)}
 function renderProgMetrics(a){const ms=metricList(a),sel=$('#pMetric'),keep=sel.value;sel.innerHTML=ms.length?ms.map(m=>`<option value="${esc(m.k)}">${esc(m.l)}</option>`).join(''):'<option value="">Brak danych</option>';if(ms.some(m=>m.k===keep))sel.value=keep}
 function renderProg(){
   const a=A();if(!a)return;const k=$('#pMetric').value,m=metricList(a).find(x=>x.k===k);
@@ -1732,6 +2460,7 @@ function athleteText(a){
   const rm=a.rm||[];if(rm.length)L2.push('\n1RM WPISANE RĘCZNIE: '+rm.map(r=>`${r.date} ${r.ex} ${exInfo(r.ex).bw?'+':''}${r.kg} kg`).join('; '));
   const rl=logs.filter(l=>l.type==='ready').slice(0,14);if(rl.length)L2.push('\nGOTOWOŚĆ (ankieta 5–25, im więcej tym lepiej; najnowsze): '+rl.map(l=>`${l.date} ${l.score??'–'}${l.status?' '+RST[l.status].n.toLowerCase():''}${l.dv!=null?`, prędkość rozgrzewki ${l.dv>0?'+':''}${l.dv}%`:''}${l.pain?', ból: '+PAIN[l.pain].toLowerCase():''}`).join('; '));
   const ss=logs.filter(l=>l.type==='session');if(ss.length){const st=C.loadStats(ss,today());L2.push(`\nOBCIĄŻENIE (sRPE = RPE × min): 7 dni ${Math.round(st.acute)} AU, średnio ${Math.round(st.chronic)} AU/tydz.${st.enough&&st.acwr!=null?`, ACWR ${st.acwr.toFixed(2)}`:''}${st.monotony!=null?`, monotonia ${st.monotony.toFixed(2)}`:''}; ostatnie sesje: `+ss.slice(0,10).map(x=>`${x.date} ${x.kind} ${x.min} min RPE ${x.rpe}`).join('; '))}
+  const ct=condTests(a);if(ct.length){const cpr=condProfile(a);L2.push(`\nKONDYCJA, AIR BIKE (${bikeName(condCfg(a).bike)}; CP i W′ z prób 10 i 3 min, model liniowy praca–czas):`);K.basisLines(cpr).forEach(l=>L2.push('- '+l));L2.push('- Testy: '+ct.slice().sort((x,y)=>x.date<y.date?-1:1).slice(-15).map(t=>`${t.date} ${K.KINDS[t.kind].n}: ${condRes(t)}`).join('; '))}
   const evs=(a.events||[]).filter(e=>e.date>=today()).sort((x,y)=>x.date<y.date?-1:1);if(evs.length)L2.push('\nSTARTY: '+evs.map(e=>`${e.date} ${e.name} (priorytet ${e.prio})`).join('; '));
   return L2.join('\n');
 }
@@ -2147,7 +2876,7 @@ $('#modeX').addEventListener('click',()=>{$('#modeBanner').hidden=true;try{local
 const startNew=()=>{if(tset)return;importMode=false;newMode=true;tab='panel';ptab='athlete';fillProfile();renderAll();$('#pf_name').focus()};
 $('#addAth').addEventListener('click',startNew);$('#emptyAdd').addEventListener('click',startNew);
 $('#emptyDemo').addEventListener('click',()=>{const b=Object.assign(clone(DEMO),{id:'przyklad-'+uid().slice(0,8),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});athletes.push(b);athletes.sort(byName);cur=b.id;W.athlete(b);onAthleteChange()});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;tab=b.dataset.tab;try{localStorage.setItem('hbc.app.tab',tab)}catch(err){}showTab();if(tab==='today')renderToday();if(tab==='records')renderRecords();if(tab==='report')renderReport();if(tab==='progress')renderProg();if(tab==='vbt')drawLV();if(tab==='card')drawCard();if(tab==='panel')renderPanel()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;tab=b.dataset.tab;try{localStorage.setItem('hbc.app.tab',tab)}catch(err){}showTab();if(tab==='today')renderToday();if(tab==='records')renderRecords();if(tab==='report')renderReport();if(tab==='progress')renderProg();if(tab==='vbt')drawLV();if(tab==='card')drawCard();if(tab==='panel')renderPanel();if(tab==='cond')renderCond()});
 $('#pnav').addEventListener('click',e=>{const b=e.target.closest('button[data-pp]');if(b)showPanelTab(b.dataset.pp)});
 /* training */
 $('#btnConn').addEventListener('click',()=>connect(false));$('#btnDisc').addEventListener('click',disconnect);
@@ -2565,7 +3294,7 @@ function bundleOf(aid){
   ensureL();const a=L.athletes[aid];
   return {format:'hbc-sync/1',athlete:a?Object.assign({id:aid},clone(a)):null,sets:clone(L.sets[aid]||{}),plans:clone(L.plans[aid]||{}),logs:clone(L.logs[aid]||{}),tomb:{sets:clone(L.tomb.sets[aid]||{}),plans:clone(L.tomb.plans[aid]||{}),logs:clone(L.tomb.logs[aid]||{})},savedAt:nowIso(),by:deviceName()};
 }
-const ITEM_KEYS=['lv','jumps','rm','events'];
+const ITEM_KEYS=['lv','jumps','rm','events','cond'];
 function mergeAthlete(x,y){
   if(!x)return clone(y);if(!y)return clone(x);
   const yNew=(y.updatedAt||'')>(x.updatedAt||''),newer=yNew?y:x,older=yNew?x:y,out=clone(newer);
