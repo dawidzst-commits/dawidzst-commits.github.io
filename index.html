@@ -165,7 +165,7 @@ details.set summary{flex-wrap:wrap;gap:2px 12px;font-weight:400}
 details.set summary b{font-weight:700}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}
-.chk input{width:22px;min-height:22px;margin:0;accent-color:var(--cyan)}
+.chk input{width:22px;min-height:22px;margin:0;accent-color:var(--cyan);flex:0 0 22px}
 .cv{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 0 44px rgba(255,46,67,.2)}
 .cv canvas{width:100%;height:auto;display:block;background:#0d0d0e}
 .sc{font-weight:700;font-size:18px}
@@ -275,6 +275,31 @@ details.set summary b{font-weight:700}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .checks b{flex:0 0 1.4em;font-size:18px;line-height:1.2;text-align:center}
 .checks .ok b{color:var(--green)}.checks .no b{color:var(--bad)}.checks .na b{color:var(--mute)}
+.camtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cambox{display:grid;gap:10px}
+.camstage{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 0 34px rgba(53,224,255,.16)}
+.camstage canvas{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;margin:0 auto}
+.camvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.recdot{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.62);padding:4px 12px;border-radius:99px;font:700 15px Barlow,sans-serif;color:#fff}
+.recdot i{width:12px;height:12px;border-radius:50%;background:#ff2e43;box-shadow:0 0 10px #ff2e43}
+@media(prefers-reduced-motion:no-preference){.recdot i{animation:blink 1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}}
+.camctl{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.camres{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--glass);border:1px solid rgba(61,220,132,.4);border-radius:12px;padding:10px 12px}
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:12px}
+.vcard{background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;transition:border-color .15s,box-shadow .15s}
+.vcard:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(53,224,255,.25)}
+.vcard img,.vcard .vph{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.vcard .vph{display:grid;place-items:center;font-size:34px;color:var(--mute)}
+.vcard div{padding:10px 12px}
+.vcard b{font:italic 800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block}
+.vcard small{color:var(--mute);display:block;font-size:13px}
+.vidbox{width:min(46rem,100%)}
+.vidstage{position:relative;background:#000;border-radius:12px;overflow:hidden;margin:0 auto 10px}
+.vidstage video{display:block;width:100%;height:auto}
+.vidstage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sndlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:10px 0 14px}.sndrow{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--sc,#888);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}.sndrow:hover{border-color:var(--sc,#888)}.sndrow i{grid-row:1/3;font-style:normal;color:var(--sc,#888);font-size:18px}.sndrow b{font:italic 800 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.sndrow small{color:var(--mute);font-size:13px}.s-up{--sc:#4c8dff}.s-green{--sc:#3ddc84}.s-orange{--sc:#ff9f1a}.s-warn{--sc:#ff2e43}.s-stop{--sc:#c9ced6}
+.sndleg i{font-style:normal;font-weight:600}
+input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-color:var(--cyan)}
 [hidden]{display:none!important}
 @media(max-width:860px){.vbt,.pgrid,.cardgrid,.tgrid,.today{grid-template-columns:minmax(0,1fr)}.setup{grid-template-columns:repeat(2,minmax(0,1fr))}.setup .wide,.setup .note,.setup .suggest,.setup .lock{grid-column:1/-1}body.active .strip,body.active .setup{display:none}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.top{padding:8px 12px}.top h1{font-size:25px}.pick{flex:1 1 100%}.pick select{flex:1;min-width:0}.sens{flex:1 1 100%}.chip{font-size:12px;padding:3px 8px}.tabs{padding:10px 10px 12px}.tabs button{padding:7px 12px;font-size:16px}.fig{min-height:340px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rrow{grid-template-columns:repeat(3,minmax(0,1fr))}.bars{height:150px}.rest b{font-size:42px}.hero{gap:14px}.ovrb>div{width:78px;height:90px}.ovrb b{font-size:36px}.panel{padding:14px}.q{grid-template-columns:minmax(0,1fr)}.q small{grid-column:1}}
@@ -301,7 +326,7 @@ details.set summary b{font-weight:700}
     <button id="addAth" class="btn small" type="button">+ Zawodnik</button>
   </div>
   <div class="sens">
-    <span id="chBle" class="chip">Czujnik</span><span id="chRx" class="chip">Odbiór</span><span id="chData" class="chip">Pomiary</span><span id="batt" class="batt"></span>
+    <span id="chBle" class="chip">Czujnik</span><span id="chRx" class="chip">Odbiór</span><span id="chData" class="chip">Pomiary</span><span id="chAwake" class="chip on" title="Ekran nie gaśnie" hidden>Ekran ☀</span><span id="batt" class="batt"></span>
     <button id="btnConn" class="btn small red" type="button">Połącz czujnik</button>
     <button id="btnDisc" class="btn small ghost" type="button" hidden>Rozłącz</button>
   </div>
@@ -405,8 +430,22 @@ details.set summary b{font-weight:700}
         <div id="tSug" class="suggest" hidden><span id="tSugTxt"></span><button id="tSugUse" class="btn ghost small" type="button">Wstaw</button></div>
         <p id="tGoalInfo" class="note"></p>
         <p id="tLock" class="lock" hidden>Seria trwa: zawodnik, ćwiczenie i ciężar są zablokowane.</p>
+        <p class="note sndleg"><b>Dźwięki:</b> <i class="g-up">wysoki podwójny</i> = powyżej zakresu · <i class="g-green">dzwonek</i> = w zakresie · <i class="g-red">niskie buczenie</i> = poniżej progu · <i>długi sygnał</i> = koniec serii</p>
       </div>
       <div class="live">
+        <div class="camtools"><button id="camBtn" class="btn red small" type="button">Kamera</button><span id="camHint" class="note" style="margin:0"></span></div>
+        <p id="camMsg" class="note warn" style="margin:0"></p>
+        <div id="camBox" class="cambox" hidden>
+          <div class="camstage"><canvas id="camCv" width="1280" height="720" role="img" aria-label="Podgląd kamery z parametrami serii"></canvas><div id="camRec" class="recdot" hidden><i></i><b id="camTime">0:00</b></div></div>
+          <div class="camctl">
+            <button id="camRecBtn" class="btn red small" type="button">● Nagrywaj</button>
+            <button id="camFlip" class="btn ghost small" type="button">Przód / tył</button>
+            <label class="chk"><input id="camAutoChk" type="checkbox"> Nagrywaj każdą serię</label>
+            <label class="chk"><input id="camMicChk" type="checkbox"> Dźwięk z mikrofonu</label>
+          </div>
+          <div id="camResult" class="camres" hidden><span id="camResTxt"></span><button id="camResShare" class="btn red small" type="button">Zapisz w telefonie</button><button id="camResOpen" class="btn ghost small" type="button">Podgląd</button><span id="camResMsg" class="note" style="margin:0"></span></div>
+        </div>
+        <video id="camVid" class="camvid" playsinline muted autoplay></video>
         <div id="readout" class="sb" data-g="idle">
           <p id="rLabel" class="rlabel">Gotowy</p>
           <p id="rSet" class="rset"></p>
@@ -438,6 +477,9 @@ details.set summary b{font-weight:700}
       <h3 class="sec">Dzisiaj</h3>
       <div id="todayProf" class="note"></div>
       <div class="scroll"><table id="todayTbl"></table></div>
+      <h3 class="sec">Nagrania</h3>
+      <p class="note" style="margin-top:0">Nagrania zapisują się na tym urządzeniu (nie synchronizują się, bo są za duże). Ważne zapisz w telefonie: otwórz nagranie i stuknij „Zapisz w telefonie”, a trafi do Zdjęć.</p>
+      <div id="vidList" class="vidgrid"></div>
     </div>
   </section>
 
@@ -679,7 +721,15 @@ details.set summary b{font-weight:700}
           <label>Kierunek linki<select id="sDir"><option value="1">Linka wysuwa się przy podnoszeniu</option><option value="-1">Linka zwija się przy podnoszeniu</option></select></label>
           <label>Minimalny zakres ruchu (cm)<input id="sMin" inputmode="numeric"></label>
         </div>
-        <label class="chk"><input id="sSound" type="checkbox"> Dźwięki</label>
+        <h3 class="sec" style="margin-top:8px">Dźwięki i ekran</h3>
+        <label class="chk"><input id="sSound" type="checkbox"> Dźwięki powtórzeń</label>
+        <label class="chk"><input id="sSilent" type="checkbox"> Graj także w trybie cichym iPhone'a (może przyciszyć muzykę z innych aplikacji)</label>
+        <label class="chk"><input id="sVib" type="checkbox"> Wibracje (Android)</label>
+        <label style="max-width:24rem">Głośność<input id="sVol" type="range" min="0.1" max="1" step="0.05"></label>
+        <div id="sndList" class="sndlist"></div>
+        <label class="chk"><input id="sAwake" type="checkbox"> Ekran nie gaśnie, gdy aplikacja jest otwarta</label>
+        <p id="awakeInfo" class="note" style="margin-top:0"></p>
+        <h3 class="sec">Czujnik</h3>
         <label class="chk"><input id="sSim" type="checkbox"> Symulacja bez czujnika (dane syntetyczne, bez zapisu)</label>
         <div class="row"><button id="sTest" class="btn ghost small" type="button">Sprawdź dźwięki</button></div>
         <h3 class="sec">Gdzie działa połączenie</h3>
@@ -740,6 +790,14 @@ details.set summary b{font-weight:700}
   </section>
 </main>
 <div id="toast" class="toast" role="status" hidden><b></b><span></span></div>
+<div id="vidDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="vidTitle" hidden>
+  <div class="dlgbox vidbox">
+    <h3 id="vidTitle">Nagranie</h3>
+    <div id="vidStage" class="vidstage"><video id="vidPlayer" controls playsinline></video><canvas id="vidOv"></canvas></div>
+    <div id="vidMeta"></div>
+    <div class="row"><button id="vidShare" class="btn red" type="button">Zapisz w telefonie</button><button id="vidDel" class="btn ghost" type="button">Usuń</button><button id="vidClose" class="btn ghost" type="button">Zamknij</button><span id="vidMsg" class="note" style="margin:0"></span></div>
+  </div>
+</div>
 <div id="connDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="connTitle" hidden>
   <div class="dlgbox">
     <h3 id="connTitle">Czujnik się nie łączy</h3>
@@ -1099,7 +1157,8 @@ let draft=null,viewEx=null,viewLv=null,lvArgs=null,pArgs=null,jDraft=null,abortC
 let dev=null,ctl=null,ntf=null,manual=false,conn='off',cmdChain=Promise.resolve(),needReconnect=false,sim=null,simTimer=null;
 let tset=null,lastSet=null,det=null,lastSampleAt=0,battBars=null,battPct=null,battNone=false,probeTimer=null,restTimer=null,wakeLock=null,ac=null,drawSeq=0;
 const diag={name:'',props:null,frames:[],recent:[],hexChars:0,dropped:0,counts:{total:0,motion:0,status:0,unknown:0,short:0},resets:[]};
-let SS=(()=>{try{return Object.assign({direction:1,minRangeCm:15,sound:true},JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){return {direction:1,minRangeCm:15,sound:true}}})();
+const SS_DEF={direction:1,minRangeCm:15,sound:true,vol:0.8,silentOk:true,vibrate:true,awake:true,camAuto:true,camMic:false,camFacing:'environment'};
+let SS=(()=>{try{return Object.assign({},SS_DEF,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){return Object.assign({},SS_DEF)}})();
 const saveSS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SS))}catch(e){}};
 const A=()=>athletes.find(a=>a.id===cur)||null;
 const setStatus=(t,err)=>{const s=$('#status');s.textContent=t;s.classList.toggle('err',!!err)};
@@ -1269,7 +1328,7 @@ function renderLive(){
   document.body.classList.toggle('active',!!tset);
   ['#tEx','#tExOther','#tLoad','#tGoal'].forEach(q=>$(q).disabled=!!tset);$('#tLock').hidden=!tset;$('#athSel').disabled=!!tset;$('#addAth').disabled=!!tset;
 }
-function renderTodaySets(){
+function renderTodaySets(){renderVids();
   const d=today(),list=sets.filter(s=>C.dayOf(s.startedAt)===d);
   $('#todayTbl').innerHTML=list.length?'<thead><tr><th>Godz.</th><th>Ćwiczenie</th><th class="num">Ciężar</th><th>Cel</th><th class="num">Powt.</th><th class="num">Najlepsza</th><th class="num">Max spadek</th><th class="num">e1RM z serii</th></tr></thead><tbody>'+list.map(s=>{const inc=s.reps.filter(r=>!r.excluded),best=inc.length?Math.max(...inc.map(r=>r.meanMps)):null,mx=s.reps.length?Math.max(...s.reps.map(r=>r.vlPct)):null;return `<tr><td>${esc(hhmm(s.startedAt))}</td><td>${esc(s.exercise)}</td><td class="num">${fmt(s.load,s.load%1?1:0)} kg</td><td>${esc(GOALN[s.goal]||'')}</td><td class="num">${inc.length}</td><td class="num">${fmt(best,2)}</td><td class="num">${mx!=null?fmt(mx,0)+'%':'–'}</td><td class="num">${s.e1rmSet!=null?fmt(s.e1rmSet,0)+' kg':'–'}</td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="mute">Dzisiaj nie ma jeszcze zapisanych serii z czujnika.</td></tr></tbody>';
   const a=A(),auto=lvAll(a).filter(t=>t.auto&&t.date===d);
@@ -1277,9 +1336,8 @@ function renderTodaySets(){
 }
 
 /* audio */
-function unlockAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
-function tone(f,d,at=0,vol=0.3,type='sine'){if(!ac||!SS.sound)return;try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.03)}catch(e){}}
-function sound(sig){if(sig==='green')tone(880,0.09);else if(sig==='warn')tone(440,0.35,0,0.4,'square');else if(sig==='stop'){tone(330,0.3,0,0.5,'square');tone(330,0.3,0.42,0.5,'square')}else if(sig==='up'){tone(1320,0.08);tone(1760,0.09,0.12)}}
+function unlockAudio(){try{if(navigator.audioSession){const want=CAM.on&&SS.camMic?'play-and-record':SS.silentOk!==false?'playback':'auto';if(navigator.audioSession.type!==want)navigator.audioSession.type=want}}catch(e){}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+function tone(f,d,at=0,vol=0.3,type='sine'){if(!ac||!SS.sound)return;vol=vol*(SS.vol==null?1:Number(SS.vol));try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.03)}catch(e){}}
 
 /* sensor frames */
 function logFrame(bytes,t){diag.counts.total++;const h=C.hex(bytes),row={t:Math.round(t),len:bytes.length,hex:h};diag.recent.push(row);if(diag.recent.length>30)diag.recent.shift();if(diag.frames.length<4200&&diag.hexChars+h.length<=850000){diag.frames.push(row);diag.hexChars+=h.length}else diag.dropped++}
@@ -1433,7 +1491,7 @@ function onRep(r){
   if(!tset||tset.status!=='running')return;
   const g=C.grade(tset.reps.map(x=>x.meanMps),r.meanMps,tset.th,tset.redStreak);tset.redStreak=g.streak;
   tset.reps.push({n:tset.reps.length+1,meanMps:r.meanMps,peakMps:r.peakMps,rangeCm:r.rangeCm,durationMs:r.durationMs,ttpMs:r.ttpMs,vlPct:g.vl,grade:g.grade,signal:g.signal,minV:g.minV,segment:tset.segment,at:new Date().toISOString()});
-  saveDraft();renderLive();sound(g.signal);
+  camRepHook(tset.reps[tset.reps.length-1]);saveDraft();renderLive();sound(g.signal);
 }
 function saveDraft(){try{if(tset&&tset.source!=='symulacja')localStorage.setItem(DKEY,JSON.stringify(tset));else localStorage.removeItem(DKEY)}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(DKEY)}catch(e){}}
@@ -1446,8 +1504,9 @@ async function startSet(){
   const ex=tExVal(),goal=$('#tGoal').value;
   tset={id:uid(),athleteId:a.id,athlete:a.name,exercise:ex,load,goal,th:C.thresholds(ex,goal,presets),source:sim?'symulacja':'ble',device:sim?'symulacja':diag.name,protocol:'Queling NUS, ramka 0x33, 100 Hz (profil z poprzedniej aplikacji HBC)',direction:SS.direction,minRangeCm:SS.minRangeCm,metric:'średnia prędkość wykrytego ruchu (m/s)',startedAt:new Date().toISOString(),endedAt:null,reps:[],breaks:[],redStreak:0,segment:1,status:'running',rir:null,note:''};
   newDetector();saveDraft();renderAll();
+  if(CAM.on&&SS.camAuto!==false&&!CAM.rec)camStartRec(true);
   try{await sendCmd(P.CMD.START)}catch(e){notice('Nie udało się wysłać startu: '+e.message)}
-  try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}
+  keepAwake();
 }
 function pause(reason){if(!tset||tset.status!=='running')return;tset.status='paused';tset.breaks.push({at:new Date().toISOString(),reason});det=null;saveDraft();renderLive()}
 async function resume(){
@@ -1460,7 +1519,7 @@ async function endSet(){
   if(!tset||tset.status==='ended')return;
   const was=tset.status==='running';tset.status='ended';tset.endedAt=new Date().toISOString();det=null;saveDraft();renderLive();
   if(was||conn==='on'||sim)try{await sendCmd(P.CMD.STOP)}catch(e){needReconnect=true;notice('Nie udało się zatrzymać pomiaru. Przed następną serią połącz czujnik ponownie.')}
-  try{if(wakeLock){wakeLock.release();wakeLock=null}}catch(e){}
+  if(CAM.rec&&CAM.rec.auto){const r=CAM.rec;setTimeout(()=>{if(CAM.rec===r)camStopRec()},1500)}
 }
 async function saveSet(){
   if(!tset||tset.status!=='ended'||tset.saving)return;
@@ -1719,7 +1778,7 @@ function renderSetsPanel(){
     <div class="egrid"><label>Ćwiczenie<select data-f="exercise">${exOpts(s.exercise)}</select></label><label>Ciężar (kg)<input data-f="load" inputmode="decimal" value="${esc(fmt(s.load,s.load%1?1:0))}"></label><label>Cel<select data-f="goal">${Object.keys(GOALN).map(k=>`<option value="${k}"${k===s.goal?' selected':''}>${GOALN[k]}</option>`).join('')}</select></label><label>RIR<select data-f="rir"><option value="">–</option>${[0,1,2,3,4].map(v=>`<option${s.rir===v?' selected':''}>${v}</option>`).join('')}</select></label><label class="wide">Notatka<input data-f="note" value="${esc(s.note||'')}"></label></div>
     <div class="scroll"><table><thead><tr><th>Liczyć</th><th>#</th><th class="num">Średnia</th><th class="num">Szczyt</th><th class="num">Zakres</th><th class="num">Czas</th><th class="num">Spadek</th><th>Ocena</th></tr></thead><tbody>${s.reps.map((r,i)=>`<tr><td><input type="checkbox" data-rep="${i}" aria-label="Liczyć powtórzenie ${r.n}"${r.excluded?'':' checked'} style="width:22px;min-height:22px"></td><td>${r.n}</td><td class="num">${fmt(r.meanMps,2)}</td><td class="num">${fmt(r.peakMps,2)}</td><td class="num">${fmt(r.rangeCm,0)} cm</td><td class="num">${r.durationMs} ms</td><td class="num">${fmt(r.vlPct,0)}%</td><td class="g-${r.grade}">${GRADE_PL[r.grade]||''}</td></tr>`).join('')}</tbody></table></div>
     ${s.breaks&&s.breaks.length?`<p class="note">Przerwy pomiaru: ${s.breaks.map(b=>esc(b.reason)).join('; ')}</p>`:''}
-    <div class="row"><button type="button" class="btn red small" data-save-set>Zapisz zmiany</button><button type="button" class="btn ghost small" data-del-set>Usuń serię</button><span class="note" data-msg></span></div></details>`;
+    <div class="row">${clips.some(c=>c.setId===s.id)?`<button type="button" class="btn ghost small" data-play-set="${esc(s.id)}">▶ Nagranie</button>`:''}<button type="button" class="btn red small" data-save-set>Zapisz zmiany</button><button type="button" class="btn ghost small" data-del-set>Usuń serię</button><span class="note" data-msg></span></div></details>`;
   }).join('');
 }
 function renderPresets(){
@@ -1732,7 +1791,7 @@ function renderPresets(){
   ['M','K'].forEach(sx=>{$('#cfgScale'+sx).innerHTML=`<thead><tr><th>${sx==='M'?'Mężczyźni':'Kobiety'}</th><th>Bazowy (50)</th><th>Elitarny (95)</th></tr></thead><tbody>`+ATTR.map(at=>`<tr><td><b>${at.k}</b> <span class="mute">${at.u||'× masa'}</span></td><td>${inp('scale.'+sx+'.'+at.k+'.0',scale[sx][at.k][0],at.u?0:2)}</td><td>${inp('scale.'+sx+'.'+at.k+'.1',scale[sx][at.k][1],at.u?0:2)}</td></tr>`).join('')+'</tbody>'});
 }
 function renderSensorPanel(){
-  $('#sDir').value=String(SS.direction);$('#sMin').value=SS.minRangeCm;$('#sSound').checked=!!SS.sound;$('#sSim').checked=!!sim;
+  $('#sDir').value=String(SS.direction);$('#sMin').value=SS.minRangeCm;$('#sSound').checked=!!SS.sound;$('#sSim').checked=!!sim;$('#sSilent').checked=SS.silentOk!==false;$('#sVib').checked=SS.vibrate!==false;$('#sVol').value=SS.vol==null?0.8:SS.vol;$('#sAwake').checked=SS.awake!==false;renderAwake();
   const c=diag.counts,info=[['Urządzenie',diag.name||'–'],['Kanał odczytu (…0003)',diag.props?diag.props.notify.join(', '):'–'],['Kanał sterowania (…0002)',diag.props?diag.props.control.join(', '):'–'],['Ramki',`${c.total} razem · ruch ${c.motion} · stan ${c.status} · za krótkie ${c.short} · inne ${c.unknown}`],['Raport',diag.dropped?`niekompletny: pominięto ${diag.dropped} ramek po limicie`:`kompletny (${diag.frames.length} ramek)`],['Usługa',P.SERVICE]];
   $('#dInfo').innerHTML=info.map(([l,v])=>`<div><span class="mute" style="font-size:13px">${l}</span><div class="mono">${esc(v)}</div></div>`).join('');
   $('#dFrames').innerHTML=diag.recent.length?'<thead><tr><th class="num">ms</th><th class="num">B</th><th>HEX</th></tr></thead><tbody>'+[...diag.recent].reverse().map(f=>`<tr><td class="num">${f.t}</td><td class="num">${f.len}</td><td class="mono">${esc(f.hex.length>96?f.hex.slice(0,96)+'…':f.hex)}</td></tr>`).join('')+'</tbody>':'';
@@ -2135,6 +2194,7 @@ $('#pfDel').addEventListener('click',async e=>{const a=A();if(!a||!armed(e.targe
 $('#setsList').addEventListener('toggle',e=>{const d=e.target.closest('details[data-sid]');if(!d)return;if(d.open)openSets.add(d.dataset.sid);else openSets.delete(d.dataset.sid)},true);
 $('#setsList').addEventListener('click',async e=>{
   const d=e.target.closest('details[data-sid]');if(!d)return;const s=sets.find(x=>x.id===d.dataset.sid);if(!s)return;const msg=t=>{const m=d.querySelector('[data-msg]');if(m)m.textContent=t};
+  const pv=e.target.closest('[data-play-set]');if(pv){const c=clips.find(x=>x.setId===pv.dataset.playSet);if(c)openPlayer(c.id);return}
   if(e.target.closest('[data-del-set]')){if(!armed(e.target))return;openSets.delete(s.id);document.activeElement&&document.activeElement.blur();try{await W.delSet(cur,s.id)}catch(err){msg('Nie udało się usunąć.')}return}
   if(e.target.closest('[data-save-set]')){
     const u=clone(s),g=f=>d.querySelector(`[data-f="${f}"]`).value;
@@ -2161,7 +2221,7 @@ $('#sDir').addEventListener('change',e=>{SS.direction=Number(e.target.value);sav
 $('#sMin').addEventListener('change',e=>{const v=num(e.target.value);SS.minRangeCm=v==null?15:Math.min(200,Math.max(1,v));e.target.value=SS.minRangeCm;saveSS()});
 $('#sSound').addEventListener('change',e=>{SS.sound=e.target.checked;saveSS()});
 $('#sSim').addEventListener('change',e=>setSim(e.target.checked));
-$('#sTest').addEventListener('click',()=>{unlockAudio();['green','up','warn','stop'].forEach((s,i)=>setTimeout(()=>sound(s),i*900))});
+$('#sTest').addEventListener('click',()=>{unlockAudio();['up','green','warn','stop'].forEach((s,i)=>setTimeout(()=>sound(s),i*1100))});
 $('#dCopy').addEventListener('click',()=>copyText(report(),'#dMsg'));
 $('#dSave').addEventListener('click',()=>saveFile('hbc-vbt-capture.json',report(),'#dMsg'));
 /* panel: data */
@@ -2250,6 +2310,205 @@ $('#cdForce').addEventListener('click',()=>{const d=pendingDev;hideConnHelp();if
 $('#cdCopy').addEventListener('click',()=>copyText(report(),'#cdMsg'));
 $('#sAll').addEventListener('click',()=>connect(true));
 $('#sHelp').addEventListener('click',()=>showConnHelp('check'));
+/* ---------- sounds: above / within / below / end of set ---------- */
+function tone2(f,at,d,vol,type,decay,f2){
+  if(!ac)return;
+  try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,0.0002),t+0.008);
+    if(decay)g.gain.exponentialRampToValueAtTime(0.0001,t+d);else{g.gain.setValueAtTime(Math.max(vol,0.0002),t+Math.max(0.01,d-0.03));g.gain.linearRampToValueAtTime(0.0001,t+d)}
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.05)}catch(e){}
+}
+const bell=(f,at,d,v)=>{tone2(f,at,d,v*0.6,'sine',true);tone2(f*2.01,at,d*0.5,v*0.12,'sine',true)};
+const SOUNDS={
+  up:{n:'Powyżej zakresu',d:'dwa szybkie, rosnące, wysokie dźwięki',play:v=>{bell(1047,0,0.13,v);bell(1568,0.14,0.2,v)},vib:[40,60,40]},
+  green:{n:'W zakresie',d:'jeden czysty dzwonek',play:v=>bell(784,0,0.4,v),vib:[35]},
+  orange:{n:'W zakresie, blisko granicy',d:'jeden niższy dzwonek',play:v=>bell(622,0,0.35,v),vib:[35]},
+  warn:{n:'Poniżej progu',d:'dwa niskie, opadające buczenia',play:v=>{tone2(330,0,0.17,v*0.3,'square');tone2(247,0.21,0.24,v*0.3,'square')},vib:[150,80,150]},
+  stop:{n:'Koniec serii',d:'dwa długie, opadające sygnały',play:v=>{tone2(523,0,0.45,v*0.28,'sawtooth',false,196);tone2(523,0.55,0.45,v*0.28,'sawtooth',false,196)},vib:[400,120,400]}
+};
+function sound(sig){const s=SOUNDS[sig];if(!s||!SS.sound)return;unlockAudio();s.play(SS.vol==null?0.8:Number(SS.vol));try{if(navigator.vibrate&&SS.vibrate!==false)navigator.vibrate(s.vib)}catch(e){}}
+
+/* ---------- keep the screen on while the app is open ---------- */
+let wl=null,wlErr=null;
+async function keepAwake(){
+  if(SS.awake===false||document.hidden||!('wakeLock' in navigator))return;if(wl&&!wl.released)return;
+  try{wl=await navigator.wakeLock.request('screen');wlErr=null;wl.addEventListener('release',()=>{wl=null;renderAwake()})}catch(e){wl=null;wlErr=e}
+  renderAwake();
+}
+function releaseAwake(){try{if(wl)wl.release()}catch(e){}wl=null;renderAwake()}
+function renderAwake(){
+  const el=$('#awakeInfo');if(!el)return;
+  el.textContent=!('wakeLock' in navigator)?'Ta przeglądarka nie pozwala blokować wygaszania (iPhone: Safari w iOS 18.4 lub nowszym).':SS.awake===false?'Wyłączone: telefon wygasi ekran jak zwykle.':wl?'Aktywne: ekran nie zgaśnie, dopóki aplikacja jest otwarta na wierzchu.':'Włączy się po pierwszym dotknięciu ekranu.'+(wlErr?` (${wlErr.message})`:'');
+  const c=$('#chAwake');if(c){c.hidden=!wl;}
+}
+document.addEventListener('pointerdown',()=>{unlockAudio();keepAwake()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});
+
+/* ---------- video: camera with live parameters, recording, gallery ---------- */
+const GCOL={green:'#3ddc84',orange:'#ff9f1a',red:'#ff2e43',up:'#4c8dff'};
+const SIGTXT={green:'Dobre powtórzenie',orange:'Blisko granicy',warn:'Poniżej progu',stop:'Zakończ serię',up:'Zwiększ ciężar'};
+const CAM={on:false,stream:null,video:null,canvas:null,ctx:null,raf:0,rec:null,flashT:0,lastN:0,lastSid:null,lastBlob:null,lastMeta:null};
+let clips=[],playing=null;
+const VDB={_db:null,
+  open(){if(!this._db)this._db=new Promise((res,rej)=>{if(!window.indexedDB){rej(new Error('brak IndexedDB'));return}const r=indexedDB.open('hbc-video',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'id'});if(!d.objectStoreNames.contains('blob'))d.createObjectStore('blob')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this._db},
+  async run(stores,mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction(stores,mode);let out;try{out=fn(t)}catch(e){rej(e);return}t.oncomplete=()=>res(out&&out.req?out.req.result:out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  put(meta,blob){return this.run(['meta','blob'],'readwrite',t=>{t.objectStore('meta').put(meta);t.objectStore('blob').put(blob,meta.id)})},
+  metas(){return this.run(['meta'],'readonly',t=>({req:t.objectStore('meta').getAll()}))},
+  blob(id){return this.run(['blob'],'readonly',t=>({req:t.objectStore('blob').get(id)}))},
+  del(id){return this.run(['meta','blob'],'readwrite',t=>{t.objectStore('meta').delete(id);t.objectStore('blob').delete(id)})}};
+function rrect(x,X,Y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)}
+function fitText(x,txt,font,size,max,min){let s=size;do{x.font=font.replace('{s}',s.toFixed(1));if(x.measureText(txt).width<=max)break;s-=2}while(s>min);return s}
+function drawOverlay(x,W,H,S,flash){
+  const s=Math.min(W,H)/1080,DC='"Barlow Condensed","Arial Narrow",sans-serif',TC='Barlow,system-ui,sans-serif',reps=S.reps||[],r=reps[reps.length-1],gc=r?(GCOL[r.grade]||'#fff'):'#c9ced6',pad=34*s;
+  let g=x.createLinearGradient(0,0,0,250*s);g.addColorStop(0,'rgba(0,0,0,0.72)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,250*s);
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.font=`italic 800 ${52*s}px ${DC}`;x.fillStyle='#ff2e43';x.shadowColor='rgba(255,46,67,0.8)';x.shadowBlur=18*s;x.fillText('HBC',pad,72*s);x.shadowBlur=0;
+  const hw=x.measureText('HBC ').width;x.fillStyle='#ffffff';x.fillText('SPORTOWCY',pad+hw,72*s);
+  const name=String(S.athlete||'').toUpperCase();x.fillStyle='#ffffff';fitText(x,name,`italic 800 {s}px ${DC}`,46*s,W*0.62,20*s);x.fillText(name,pad,128*s);
+  const sub=[S.exercise,S.load!=null?fmt(S.load,S.load%1?1:0)+' kg':null,S.goal?GOALN[S.goal]:null].filter(Boolean).join('  ·  ');
+  x.fillStyle='rgba(255,255,255,0.88)';fitText(x,sub,`600 {s}px ${TC}`,28*s,W*0.62,14*s);x.fillText(sub,pad,170*s);
+  x.textAlign='right';x.fillStyle='rgba(255,255,255,0.75)';x.font=`italic 800 ${28*s}px ${DC}`;x.fillText('POWT.',W-pad,62*s);
+  x.fillStyle='#ffffff';x.font=`italic 800 ${98*s}px ${DC}`;x.fillText(String(reps.length),W-pad,152*s);
+  const ph=318*s,px=22*s,pw=W-44*s,py=H-ph-24*s;
+  x.fillStyle='rgba(8,9,13,0.74)';rrect(x,px,py,pw,ph,26*s);x.fill();x.lineWidth=4*s;x.strokeStyle=gc;x.stroke();
+  x.textAlign='left';x.fillStyle=gc;x.shadowColor=gc;x.shadowBlur=r?22*s:0;x.font=`italic 800 ${150*s}px ${DC}`;const vt=r?fmt(r.meanMps,2):'–';x.fillText(vt,px+30*s,py+150*s);x.shadowBlur=0;
+  const vw=x.measureText(vt).width;x.font=`italic 800 ${40*s}px ${DC}`;x.fillStyle='rgba(255,255,255,0.8)';x.fillText('m/s',px+38*s+vw,py+150*s);
+  x.fillStyle=gc;x.font=`italic 800 ${36*s}px ${DC}`;x.fillText((r?SIGTXT[r.signal]||'':'Gotowy').toUpperCase(),px+32*s,py+198*s);
+  const inc=reps.filter(q=>!q.excluded),best=inc.length?Math.max(...inc.map(q=>q.meanMps)):null;
+  const stats=[['NAJLEPSZA',best!=null?fmt(best,2):'–'],['SPADEK',r?fmt(r.vlPct,0)+'%':'–'],['SZCZYT',r?fmt(r.peakMps,2):'–'],['ZAKRES',r?fmt(r.rangeCm,0)+' cm':'–']];
+  const cx=px+pw*0.5,cw=(pw*0.5-30*s)/2;x.textAlign='left';stats.forEach((st,i)=>{const xx=cx+(i%2)*cw,yy=py+(i<2?62:158)*s;x.font=`700 ${22*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.62)';x.fillText(st[0],xx,yy);x.font=`italic 800 ${54*s}px ${DC}`;x.fillStyle='#ffffff';x.fillText(st[1],xx,yy+52*s)});
+  const bx=px+30*s,bw=pw-60*s,by=py+ph-26*s,bh=70*s,n=Math.max(reps.length,1),gap=8*s,w=Math.min(64*s,(bw-gap*(n-1))/n),top=Math.max(0.3,...reps.map(q=>q.meanMps))*1.1;
+  reps.forEach((q,i)=>{const h=Math.max(4*s,q.meanMps/top*bh);x.fillStyle=GCOL[q.grade]||'#888';x.globalAlpha=q.excluded?0.35:1;rrect(x,bx+i*(w+gap),by-h,w,h,5*s);x.fill();x.globalAlpha=1});
+  if(!reps.length){x.font=`500 ${22*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.5)';x.fillText('Słupki powtórzeń pojawią się tutaj',bx,by-20*s)}
+  x.textAlign='right';x.font=`600 ${22*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.65)';x.fillText('hbcstudio.pl',W-pad,py-14*s);
+  if(flash>0){x.globalAlpha=flash;x.strokeStyle=gc;x.lineWidth=20*s;x.strokeRect(10*s,10*s,W-20*s,H-20*s);x.globalAlpha=1}
+}
+function liveState(){
+  const s=tset||lastSet,a=A();
+  if(s&&(!CAM.rec||!CAM.rec.setId||CAM.rec.setId===s.id)&&(tset||(lastSet&&Date.now()-Date.parse(lastSet.endedAt||lastSet.startedAt)<180000)))return {sid:s.id,athlete:s.athlete,exercise:s.exercise,load:s.load,goal:s.goal,reps:s.reps};
+  return {sid:null,athlete:a?a.name:'',exercise:tExVal(),load:num($('#tLoad').value),goal:$('#tGoal').value,reps:[]};
+}
+function camLoop(){
+  CAM.raf=requestAnimationFrame(camLoop);const v=CAM.video,cv=CAM.canvas;if(!v||!cv||v.readyState<2)return;
+  const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;
+  if(!CAM.rec&&(cv.width!==vw||cv.height!==vh)){cv.width=vw;cv.height=vh}
+  const W=cv.width,H=cv.height,x=CAM.ctx,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc;
+  x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+  const S=liveState();if(S.sid!==CAM.lastSid){CAM.lastSid=S.sid;CAM.lastN=S.reps.length}
+  if(S.reps.length>CAM.lastN){CAM.lastN=S.reps.length;CAM.flashT=performance.now()}
+  drawOverlay(x,W,H,S,Math.max(0,1-(performance.now()-CAM.flashT)/450));
+  if(CAM.rec){const t=Math.floor((performance.now()-CAM.rec.t0)/1000);const el=$('#camTime');const txt=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(el.textContent!==txt)el.textContent=txt}
+}
+function camMsg(t){$('#camMsg').textContent=t||''}
+async function camOpen(){
+  camMsg('');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camMsg(inClaude()?'W oknie Claude kamera nie działa. Otwórz aplikację na dawidzst-commits.github.io.':'Ta przeglądarka nie daje stronie dostępu do kamery.');return}
+  try{if(SS.camMic&&navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:SS.camFacing||'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:!!SS.camMic})}
+  catch(e){camMsg(e&&e.name==='NotAllowedError'?'Brak zgody na kamerę. iPhone: w Safari stuknij „aA” przy adresie → Ustawienia witryny → Kamera → Zezwalaj, potem spróbuj ponownie.':'Nie udało się włączyć kamery: '+((e&&e.message)||e));return}
+  const v=$('#camVid');v.srcObject=CAM.stream;v.muted=true;v.setAttribute('playsinline','');try{await v.play()}catch(e){}
+  CAM.video=v;CAM.canvas=$('#camCv');CAM.ctx=CAM.canvas.getContext('2d');CAM.on=true;cancelAnimationFrame(CAM.raf);camLoop();keepAwake();renderCam();
+}
+function camClose(){
+  if(CAM.rec)camStopRec();cancelAnimationFrame(CAM.raf);
+  if(CAM.stream)CAM.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});CAM.stream=null;CAM.on=false;
+  try{if(navigator.audioSession)navigator.audioSession.type=SS.silentOk!==false?'playback':'auto'}catch(e){}
+  renderCam();
+}
+function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return null;return ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||null}
+function camStartRec(auto){
+  if(!CAM.on||CAM.rec)return;
+  if(!window.MediaRecorder){camMsg('Ta przeglądarka nie nagrywa wideo.');return}
+  let stream,burned=true;
+  if(CAM.canvas.captureStream){stream=CAM.canvas.captureStream(30)}else{stream=new MediaStream(CAM.stream.getVideoTracks());burned=false}
+  if(SS.camMic)CAM.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  let rec;
+  try{if(isIOS)rec=new MediaRecorder(stream);else{const m=pickMime();rec=m?new MediaRecorder(stream,{mimeType:m,videoBitsPerSecond:5000000}):new MediaRecorder(stream)}}
+  catch(e){try{rec=new MediaRecorder(stream)}catch(e2){camMsg('Nie udało się rozpocząć nagrywania: '+e2.message);return}}
+  const st={rec,chunks:[],t0:performance.now(),t1:null,startedAt:new Date().toISOString(),auto:!!auto,burned,setId:tset?tset.id:null,reps:[],thumb:null,state:liveState()};
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)st.chunks.push(e.data)};
+  rec.onstop=()=>camFinish(st);
+  try{if(isIOS)rec.start();else rec.start(1000)}catch(e){camMsg('Nie udało się rozpocząć nagrywania: '+e.message);return}
+  CAM.rec=st;$('#camTime').textContent='0:00';$('#camResult').hidden=true;keepAwake();renderCam();
+}
+function camRepHook(rep){if(CAM.rec&&(!CAM.rec.setId||(tset&&CAM.rec.setId===tset.id))){if(!CAM.rec.setId&&tset)CAM.rec.setId=tset.id;CAM.rec.reps.push({t:Math.round(performance.now()-CAM.rec.t0),n:rep.n,meanMps:rep.meanMps,peakMps:rep.peakMps,rangeCm:rep.rangeCm,vlPct:rep.vlPct,grade:rep.grade,signal:rep.signal})}}
+function thumbOf(){const cv=CAM.canvas;if(!cv||!cv.width)return null;const w=cv.width>=cv.height?640:400,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',0.72)}
+function camStopRec(){const st=CAM.rec;if(!st)return;st.t1=performance.now();st.state=liveState();try{st.thumb=thumbOf()}catch(e){}CAM.rec=null;try{st.rec.stop()}catch(e){camFinish(st)}renderCam()}
+const fileName=m=>`HBC_${slugOf(m.exercise)}_${m.load!=null?String(m.load).replace('.',',')+'kg':''}_${slugOf(m.athlete)}_${String(m.createdAt).slice(0,16).replace('T','_').replace(':','')}.${m.ext}`;
+async function camFinish(st){
+  if(st.done)return;st.done=true;
+  const type=(st.rec.mimeType||(st.chunks[0]&&st.chunks[0].type)||(isIOS?'video/mp4':'video/webm')).split(';')[0];
+  const blob=new Blob(st.chunks,{type});if(!blob.size){camMsg('Nagranie jest puste. Spróbuj ponownie.');return}
+  const S=st.state||{},set=[tset,lastSet,...sets].find(z=>z&&z.id===st.setId)||null,reps=(set&&set.reps&&set.reps.length?set.reps:S.reps||[]);
+  const inc=reps.filter(q=>!q.excluded),a=A();
+  const meta={id:uid(),setId:st.setId,athleteId:set?set.athleteId:(a?a.id:null),athlete:set?set.athlete:S.athlete,exercise:set?set.exercise:S.exercise,load:set?set.load:S.load,goal:set?set.goal:S.goal,
+    reps:st.reps.length?st.reps:reps.map(q=>({t:null,n:q.n,meanMps:q.meanMps,peakMps:q.peakMps,rangeCm:q.rangeCm,vlPct:q.vlPct,grade:q.grade,signal:q.signal})),
+    best:inc.length?Math.max(...inc.map(q=>q.meanMps)):null,durationMs:Math.round((st.t1||performance.now())-st.t0),createdAt:st.startedAt,mime:type,ext:/mp4|quicktime/.test(type)?'mp4':'webm',size:blob.size,burned:st.burned,thumb:st.thumb};
+  CAM.lastBlob=blob;CAM.lastMeta=meta;
+  try{await VDB.put(meta,blob);clips.unshift(meta);renderVids();$('#camResTxt').textContent=`Nagranie zapisane w aplikacji · ${Math.round(meta.durationMs/1000)} s · ${(blob.size/1048576).toFixed(1)} MB`}
+  catch(e){$('#camResTxt').textContent='Nie udało się zapisać w aplikacji ('+e.message+'). Zapisz nagranie w telefonie.'}
+  $('#camResult').hidden=false;
+}
+async function shareBlob(meta,blob,msgSel){
+  const name=fileName(meta),file=new File([blob],name,{type:meta.mime});
+  if(navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){}
+    if(ok){try{await navigator.share({files:[file],title:'HBC · '+meta.exercise});$(msgSel).textContent='Gotowe.';return}catch(e){if(e&&e.name==='AbortError'){$(msgSel).textContent='Anulowano.';return}}}}
+  await saveFile(name,blob,msgSel);
+}
+function renderCam(){
+  $('#camBox').hidden=!CAM.on;$('#camBtn').textContent=CAM.on?'Wyłącz kamerę':'Kamera';$('#camBtn').classList.toggle('red',!CAM.on);
+  $('#camRec').hidden=!CAM.rec;$('#camRecBtn').textContent=CAM.rec?'■ Zatrzymaj nagrywanie':'● Nagrywaj';$('#camRecBtn').classList.toggle('ghost',!!CAM.rec);
+  $('#camFlip').disabled=!!CAM.rec;$('#camMicChk').disabled=!!CAM.rec;$('#camAutoChk').checked=SS.camAuto!==false;$('#camMicChk').checked=!!SS.camMic;
+  $('#camHint').textContent=CAM.on?(SS.camAuto!==false?'Każda seria nagra się sama: start z „Start serii”, koniec 1,5 s po „Zakończ serię”.':'Nagrywasz ręcznie przyciskiem ● Nagrywaj.'):'Nagrywaj serie z prędkością i ocenami na obrazie.';
+}
+const clipDate=m=>{const d=new Date(m.createdAt);return isNaN(d)?'':d.toLocaleDateString('pl-PL')+' '+d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};
+function renderVids(){
+  const el=$('#vidList');if(!el)return;const list=clips.filter(c=>!cur||c.athleteId===cur||!c.athleteId);
+  el.innerHTML=list.length?list.map(c=>`<button type="button" class="vcard" data-vid="${esc(c.id)}">${c.thumb?`<img src="${c.thumb}" alt="">`:'<span class="vph">▶</span>'}<div><b>${esc(c.exercise||'Nagranie')}${c.load!=null?' · '+fmt(c.load,c.load%1?1:0)+' kg':''}</b><small>${esc(clipDate(c))} · ${Math.round((c.durationMs||0)/1000)} s</small><small>${c.reps.length} ${plural(c.reps.length,'powtórzenie','powtórzenia','powtórzeń')}${c.best!=null?' · najlepsza '+fmt(c.best,2)+' m/s':''}</small></div></button>`).join(''):'<p class="mute">Brak nagrań tego zawodnika. Włącz „Kamera” nad tablicą wyników.</p>';
+}
+async function openPlayer(id){
+  const m=clips.find(c=>c.id===id);if(!m)return;let blob=null;try{blob=await VDB.blob(id)}catch(e){}
+  if(!blob){$('#vidMsg').textContent='Brak pliku nagrania na tym urządzeniu.';return}
+  playing={meta:m,blob,url:URL.createObjectURL(blob)};
+  $('#vidTitle').textContent=`${m.exercise||'Nagranie'}${m.load!=null?' · '+fmt(m.load,m.load%1?1:0)+' kg':''}`;
+  const v=$('#vidPlayer');if(m.burned&&m.thumb)v.poster=m.thumb;else v.removeAttribute('poster');v.src=playing.url;v.currentTime=0;$('#vidOv').hidden=!!m.burned;
+  $('#vidMeta').innerHTML=`<p class="note" style="margin-top:0">${esc(m.athlete||'')} · ${esc(clipDate(m))} · ${m.goal?esc(GOALN[m.goal]):''}${m.burned?' · parametry wtopione w obraz':' · parametry dorysowane przy odtwarzaniu'}</p>`+(m.reps.length?`<div class="scroll"><table><thead><tr><th>#</th><th class="num">Średnia</th><th class="num">Szczyt</th><th class="num">Spadek</th><th>Ocena</th></tr></thead><tbody>${m.reps.map(q=>`<tr><td>${q.n}</td><td class="num"><b class="g-${q.grade}">${fmt(q.meanMps,2)}</b></td><td class="num">${fmt(q.peakMps,2)}</td><td class="num">${fmt(q.vlPct,0)}%</td><td class="g-${q.grade}">${esc(SIGTXT[q.signal]||'')}</td></tr>`).join('')}</tbody></table></div>`:'');
+  $('#vidMsg').textContent='';$('#vidDlg').hidden=false;
+}
+function closePlayer(){const v=$('#vidPlayer');try{v.pause()}catch(e){}if(playing){URL.revokeObjectURL(playing.url)}playing=null;v.removeAttribute('src');try{v.load()}catch(e){}$('#vidDlg').hidden=true}
+function drawPlayback(){
+  if(!playing||playing.meta.burned)return;const v=$('#vidPlayer'),cv=$('#vidOv');if(!v.videoWidth)return;
+  if(cv.width!==v.videoWidth||cv.height!==v.videoHeight){cv.width=v.videoWidth;cv.height=v.videoHeight}
+  const m=playing.meta,tm=v.currentTime*1000,reps=m.reps.filter(q=>q.t==null?tm>=m.durationMs-1500:q.t<=tm),x=cv.getContext('2d');
+  x.clearRect(0,0,cv.width,cv.height);const last=reps[reps.length-1],fl=last&&last.t!=null?Math.max(0,1-(tm-last.t)/450):0;
+  drawOverlay(x,cv.width,cv.height,{athlete:m.athlete,exercise:m.exercise,load:m.load,goal:m.goal,reps},fl);
+  if(!v.paused&&!v.ended)requestAnimationFrame(drawPlayback);
+}
+
+/* media handlers */
+$('#camBtn').addEventListener('click',()=>{unlockAudio();if(CAM.on)camClose();else camOpen()});
+$('#camRecBtn').addEventListener('click',()=>{unlockAudio();if(CAM.rec)camStopRec();else camStartRec(false)});
+$('#camFlip').addEventListener('click',async()=>{if(CAM.rec)return;SS.camFacing=SS.camFacing==='user'?'environment':'user';saveSS();camClose();await camOpen()});
+$('#camAutoChk').addEventListener('change',e=>{SS.camAuto=e.target.checked;saveSS();renderCam()});
+$('#camMicChk').addEventListener('change',async e=>{if(CAM.rec)return;SS.camMic=e.target.checked;saveSS();if(CAM.on){camClose();await camOpen()}});
+$('#camResShare').addEventListener('click',()=>{if(CAM.lastBlob&&CAM.lastMeta)shareBlob(CAM.lastMeta,CAM.lastBlob,'#camResMsg')});
+$('#camResOpen').addEventListener('click',()=>{if(CAM.lastMeta)openPlayer(CAM.lastMeta.id)});
+$('#vidList').addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(b)openPlayer(b.dataset.vid)});
+$('#vidClose').addEventListener('click',closePlayer);
+$('#vidDlg').addEventListener('click',e=>{if(e.target.id==='vidDlg')closePlayer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vidDlg').hidden)closePlayer()});
+$('#vidShare').addEventListener('click',()=>{if(playing)shareBlob(playing.meta,playing.blob,'#vidMsg')});
+$('#vidDel').addEventListener('click',async e=>{if(!playing||!armed(e.target))return;const id=playing.meta.id;closePlayer();try{await VDB.del(id)}catch(err){}clips=clips.filter(c=>c.id!==id);renderVids()});
+$('#vidPlayer').addEventListener('play',()=>requestAnimationFrame(drawPlayback));
+$('#vidPlayer').addEventListener('seeked',drawPlayback);$('#vidPlayer').addEventListener('loadeddata',drawPlayback);
+$('#vidPlayer').addEventListener('loadedmetadata',e=>{const v=e.target;if(v.videoHeight>v.videoWidth)$('#vidStage').style.maxWidth=`min(100%, calc(62vh * ${(v.videoWidth/v.videoHeight).toFixed(4)}))`;else $('#vidStage').style.maxWidth=''});
+$('#sSilent').addEventListener('change',e=>{SS.silentOk=e.target.checked;saveSS();unlockAudio()});
+$('#sVib').addEventListener('change',e=>{SS.vibrate=e.target.checked;saveSS()});
+$('#sVol').addEventListener('input',e=>{SS.vol=Number(e.target.value);saveSS()});
+$('#sVol').addEventListener('change',()=>{unlockAudio();sound('green')});
+$('#sAwake').addEventListener('change',e=>{SS.awake=e.target.checked;saveSS();if(SS.awake)keepAwake();else releaseAwake()});
+$('#sndList').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;unlockAudio();sound(b.dataset.snd)});
+
 /* ---------- sync between devices through a PRIVATE GitHub repository ----------
    Layout in the repo: hbc/athletes/<id>.json (athlete + sets + plans + logs + their deletions),
    hbc/settings.json (thresholds, card scale), hbc/deleted.json (deleted athletes).
@@ -2429,6 +2688,8 @@ renderProfileFields();newJDraft('vj');renderJForm();buildManual();
 $('#ldType').innerHTML=SESS.map(t=>`<option>${esc(t)}</option>`).join('');
 $('#ldRpe').innerHTML='<option value="">–</option>'+CR10.map((l,i)=>`<option value="${i}">${i}${l?' · '+l:''}</option>`).join('');
 $('#rdEx').innerHTML=EX.map(e=>`<option>${esc(e.n)}</option>`).join('');
+$('#sndList').innerHTML=['up','green','orange','warn','stop'].map(k=>`<button type="button" class="sndrow s-${k}" data-snd="${k}"><i>▶</i><b>${esc(SOUNDS[k].n)}</b><small>${esc(SOUNDS[k].d)}</small></button>`).join('');
+renderCam();renderAwake();VDB.metas().then(l=>{clips=(l||[]).sort((a,b)=>a.createdAt<b.createdAt?1:-1);renderVids()}).catch(()=>{});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d||!d.id||!Array.isArray(d.reps)||!athletes.some(a=>a.id===d.athleteId))return;tset=d;tset.saving=false;if(tset.status==='running'){tset.status='paused';tset.breaks.push({at:new Date().toISOString(),reason:'odświeżenie strony'})}cur=d.athleteId;$('#tLoad').value=fmt(d.load,d.load%1?1:0);$('#tGoal').value=d.goal;if(EX.some(e=>e.n===d.exercise))$('#tEx').value=d.exercise;else{$('#tEx').value='__other';$('#tExOther').value=d.exercise;$('#tExOtherL').hidden=false}tab='train';notice('Przywrócono niezapisaną serię. Połącz czujnik i wznów albo zakończ i zapisz.')}catch(e){}}
 function startLocal(){
   live=false;L=lsLoad();booted=true;setStatus('Dane w tej przeglądarce');
