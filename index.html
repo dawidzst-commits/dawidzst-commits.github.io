@@ -183,7 +183,7 @@ details.set summary b{font-weight:700}
 .rset{font-size:15px;color:#9aa1ad;margin:2px 0 0}
 .sbig{font-size:clamp(110px,18vw,220px);line-height:.95;letter-spacing:-.02em;white-space:nowrap;margin:6px 0;text-transform:none}
 .sbig small{font-size:.22em;color:#9aa1ad;margin-left:.15em;letter-spacing:0}
-.rrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border-top:1px solid #23262e;padding-top:10px}
+.rrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border-top:1px solid #23262e;padding-top:10px}
 .rrow span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9aa1ad}
 .rrow b{font:italic 800 clamp(24px,3vw,34px) "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
 .inst{font-size:14px;color:#9aa1ad;margin:8px 0 0}
@@ -461,6 +461,8 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
 @media print{html.printing body>*:not(#printArea){display:none!important}html.printing #printArea{display:block}html.printing #printArea img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}html.printing body{background:#fff!important}}
 @page{size:A4;margin:0}
 @media (max-width:760px){.gtop{grid-template-columns:1fr}.gvr{grid-template-columns:6.8rem minmax(0,1fr) 4.6rem;font-size:13.5px}.gbtns .btn,.gbtns select{flex:1 1 100%}.gxs span{max-width:9.5rem}}
+.camovl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.camovl select{width:auto;min-height:40px;max-width:16rem}
+@media(max-width:600px){.rrow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}}
 </style>
 </head>
 <body>
@@ -589,6 +591,7 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
             <button id="camFlip" class="btn ghost small" type="button">Przód / tył</button>
             <label class="chk"><input id="camAutoChk" type="checkbox"> Nagrywaj każdą serię</label>
             <label class="chk"><input id="camMicChk" type="checkbox"> Dźwięk z mikrofonu</label>
+            <label class="camovl">Nakładka <select id="camOvl"><option value="pro">Rolka: moc i wykres</option><option value="classic">Klasyczna</option></select></label>
           </div>
           <div id="camResult" class="camres" hidden><span id="camResTxt"></span><button id="camResShare" class="btn red small" type="button">Zapisz w telefonie</button><button id="camResOpen" class="btn ghost small" type="button">Podgląd</button><span id="camResMsg" class="note" style="margin:0"></span></div>
         </div>
@@ -603,6 +606,7 @@ input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-colo
             <div><span>Spadek</span><b id="rVl">–</b></div>
             <div><span>Szczyt</span><b id="rPeak">–</b></div>
             <div><span>Zakres</span><b id="rRange">–</b></div>
+            <div><span>Moc</span><b id="rPow">–</b></div>
           </div>
           <p class="inst">Prędkość chwilowa: <b id="rInst">–</b></p>
         </div>
@@ -1164,11 +1168,11 @@ var HBCCore=(function(){
     this.minRangeMm=Math.min(200,Math.max(1,o.minRangeCm==null?15:o.minRangeCm))*10;
     this.onRep=o.onRep||function(){};
     this.onReset=o.onReset||function(){};
-    this.prevRangeMm=null;this.idx=0;this.lastRecv=null;this.lastSample=null;this.state='armed';this.m=null;
+    this.prevRangeMm=null;this.idx=0;this.lastRecv=null;this.lastSample=null;this.state='armed';this.m=null;this.buf=[];
   }
   RepDetector.prototype.reset=function(reason){
     var had=this.state==='moving';
-    this.state='armed';this.m=null;this.lastSample=null;this.lastRecv=null;
+    this.state='armed';this.m=null;this.lastSample=null;this.lastRecv=null;this.buf=[];
     if(reason)this.onReset(reason,had);
   };
   RepDetector.prototype.frame=function(samples,tRecv){
@@ -1186,6 +1190,7 @@ var HBCCore=(function(){
   };
   RepDetector.prototype.sample=function(s){
     var i=this.idx++,vd=this.dir*s.velocityMmps;
+    this.buf.push({i:i,v:vd,p:this.dir*s.positionMm});if(this.buf.length>1200)this.buf.splice(0,this.buf.length-1000);
     if(this.state==='rearm'){if(vd<-150)this.state='armed';return}
     if(this.state==='armed'){
       if(vd>150){this.state='moving';this.m={startIdx:i,startPos:s.positionMm,peak:vd,peakIdx:i,below:0,nonpos:0,endIdx:null,endPos:null}}
@@ -1210,9 +1215,39 @@ var HBCCore=(function(){
     this.m=null;
     if(dist>=this.minRangeMm&&dur>0){
       this.prevRangeMm=dist;this.state='rearm';
-      this.onRep({meanMps:dist/dur,peakMps:m.peak/1000,rangeCm:dist/10,durationMs:dur,ttpMs:(m.peakIdx-m.startIdx)*P.SAMPLE_MS});
+      var x=null;try{x=this.extra(m)}catch(e){x=null}
+      var out={meanMps:dist/dur,peakMps:m.peak/1000,rangeCm:dist/10,durationMs:dur,ttpMs:(m.peakIdx-m.startIdx)*P.SAMPLE_MS};
+      if(x)for(var k in x)out[k]=x[k];
+      this.onRep(out);
     }else this.state='armed';
   };
+
+  /* Extra per-rep metrics from the 100 Hz samples already in the buffer:
+     MPV (mean propulsive velocity: concentric part until the bar decelerates faster than gravity, Sánchez-Medina i wsp. 2010),
+     specific power (g + a)·v in W/kg (multiply by the moved mass for watts), eccentric time, depth and speed, the pause
+     between lowering and lifting, and a 50 Hz velocity curve for drawing. Acceleration from a 5-sample moving average of velocity. */
+  RepDetector.prototype.extra=function(m){
+    var b=this.buf;if(!b.length)return null;
+    var base=b[0].i,at=function(i){var k=i-base;return k>=0&&k<b.length?b[k]:null};
+    var s0=m.startIdx,s1=m.endIdx,G=9.81,dt=P.SAMPLE_MS/1000,i,q;
+    var sm=function(i){var s=0,n=0;for(var j=i-2;j<=i+2;j++){var z=at(j);if(z){s+=z.v;n++}}return n?s/n/1000:null};
+    var acc=function(i){var a1=sm(i+1),a0=sm(i-1);return a1==null||a0==null?0:(a1-a0)/(2*dt)};
+    var propEnd=s1;for(i=Math.max(m.peakIdx,s0+1);i<=s1;i++){if(acc(i)<-G){propEnd=i-1;break}}
+    if(propEnd<=s0)propEnd=s1;
+    var sv=0,n=0,sp=0,pk=0;
+    for(i=s0;i<=s1;i++){q=at(i);if(!q)continue;var v=q.v/1000,pw=(G+acc(i))*v;if(pw>pk)pk=pw;if(i<=propEnd){sv+=v;sp+=pw;n++}}
+    var j=s0-1;while((q=at(j))&&q.v>-100)j--;
+    var eccEnd=j,eccStart=null,ecc=null,pause=null;
+    if(at(eccEnd)){var k=eccEnd;while((q=at(k))&&q.v<=-100)k--;eccStart=k+1;var len=eccEnd-eccStart+1,pz=(s0-eccEnd-1)*P.SAMPLE_MS;
+      if(len>=10&&pz<=5000){var a=at(eccStart),e=at(eccEnd),cm=Math.abs(e.p-a.p)/10,ms=len*P.SAMPLE_MS;ecc={ms:ms,cm:cm,mps:cm/100/(ms/1000)};pause=pz}else eccStart=null}
+    var c0=Math.max(base,eccStart!=null?eccStart-10:s0-60,s0-400),cE=Math.min(base+b.length-1,s1+20),cv=[];
+    for(i=c0;i<=cE;i+=2){q=at(i);cv.push(q?Math.round(q.v)/1000:0)}
+    return {mpvMps:n?sv/n:null,pwrMean:n?sp/n:null,pwrPeak:pk>0?pk:null,propMs:(propEnd-s0)*P.SAMPLE_MS,ecc:ecc,pauseMs:pause,curve:{v:cv,dt:20,c0:Math.round((s0-c0)/2),c1:Math.round((s1-c0)/2)}};
+  };
+  /* Rep power in watts: moved mass × specific power. Bar load only (body mass added for bodyweight lifts by the app). */
+  function repWatts(rep,massKg){if(!rep||!massKg||massKg<=0)return {mean:null,peak:null};return {mean:rep.pwrMean!=null?Math.round(massKg*rep.pwrMean):null,peak:rep.pwrPeak!=null?Math.round(massKg*rep.pwrPeak):null}}
+  /* Today's e1RM from one rep and the athlete's own load–velocity slope (v = a + b·kg): kg + (MVT − v)/b. */
+  function e1rmToday(kg,v,slope,mvt){if(kg==null||v==null||!slope||slope>=0||mvt==null)return null;var e=kg+(mvt-v)/slope;return isFinite(e)&&e>=kg&&e<=kg*3?e:null}
 
   /* HBC presets stored in the previous app's code (not research-verified, §11). */
   var GOALS={
@@ -1366,7 +1401,7 @@ var HBCCore=(function(){
     }
     return b;
   };
-  return {dayNum:dayNum,dayStr:dayStr,WELL:WELL,wellness:wellness,defaultReadiness:defaultReadiness,readiness:readiness,loadStats:loadStats,acwrZone:acwrZone,records:records,MVT:MVT,defaultPresets:defaultPresets,fit:fit,loadAt:loadAt,dayOf:dayOf,profilesFromSets:profilesFromSets,gates:gates,e1rmSet:e1rmSet,P:P,nameOk:nameOk,decodeMotion:decodeMotion,decodeStatus:decodeStatus,hex:hex,RepDetector:RepDetector,GOALS:GOALS,SPEED:SPEED,thresholds:thresholds,grade:grade,restLevel:restLevel,SimSource:SimSource};
+  return {dayNum:dayNum,dayStr:dayStr,WELL:WELL,wellness:wellness,defaultReadiness:defaultReadiness,readiness:readiness,loadStats:loadStats,acwrZone:acwrZone,records:records,MVT:MVT,defaultPresets:defaultPresets,fit:fit,loadAt:loadAt,dayOf:dayOf,profilesFromSets:profilesFromSets,gates:gates,e1rmSet:e1rmSet,P:P,nameOk:nameOk,decodeMotion:decodeMotion,decodeStatus:decodeStatus,hex:hex,RepDetector:RepDetector,repWatts:repWatts,e1rmToday:e1rmToday,GOALS:GOALS,SPEED:SPEED,thresholds:thresholds,grade:grade,restLevel:restLevel,SimSource:SimSource};
 })();
 if(typeof module!=='undefined')module.exports=HBCCore;
 
@@ -2212,7 +2247,7 @@ let draft=null,viewEx=null,viewLv=null,lvArgs=null,pArgs=null,jDraft=null,abortC
 let dev=null,ctl=null,ntf=null,manual=false,conn='off',cmdChain=Promise.resolve(),needReconnect=false,sim=null,simTimer=null;
 let tset=null,lastSet=null,det=null,lastSampleAt=0,battBars=null,battPct=null,battNone=false,probeTimer=null,restTimer=null,wakeLock=null,ac=null,drawSeq=0;
 const diag={name:'',props:null,frames:[],recent:[],hexChars:0,dropped:0,counts:{total:0,motion:0,status:0,unknown:0,short:0},resets:[]};
-const SS_DEF={direction:1,minRangeCm:15,sound:true,vol:0.8,silentOk:true,vibrate:true,awake:true,camAuto:true,camMic:false,camFacing:'environment'};
+const SS_DEF={direction:1,minRangeCm:15,sound:true,vol:0.8,silentOk:true,vibrate:true,awake:true,camAuto:true,camMic:false,camFacing:'environment',ovl:'pro'};
 let SS=(()=>{try{return Object.assign({},SS_DEF,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){return Object.assign({},SS_DEF)}})();
 const saveSS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SS))}catch(e){}};
 const A=()=>athletes.find(a=>a.id===cur)||null;
@@ -2371,7 +2406,7 @@ function renderLive(){
   $('#rSet').textContent=s?`${s.athlete} · ${s.exercise} · ${fmt(s.load,s.load%1?1:0)} kg · ${GOALN[s.goal]}${s.source==='symulacja'?' · symulacja':''}`:'';
   $('#rMean').textContent=r?fmt(r.meanMps,2):'–';$('#rN').textContent=reps.length;
   $('#rBest').textContent=reps.length?fmt(Math.max(...reps.map(x=>x.meanMps)),2):'–';
-  $('#rVl').textContent=r?fmt(r.vlPct,0)+'%':'–';$('#rPeak').textContent=r?fmt(r.peakMps,2):'–';$('#rRange').textContent=r?fmt(r.rangeCm,0)+' cm':'–';
+  $('#rVl').textContent=r?fmt(r.vlPct,0)+'%':'–';$('#rPeak').textContent=r?fmt(r.peakMps,2):'–';$('#rRange').textContent=r?fmt(r.rangeCm,0)+' cm':'–';$('#rPow').textContent=r&&r.powW!=null?r.powW+' W':'–';
   const th=s?s.th:null,top=Math.max(0.3,...reps.map(x=>x.meanMps),th&&th.upper?th.upper:0)*1.12;
   let h=reps.map(x=>`<div class="b g-${x.grade}" style="height:${Math.max(4,x.meanMps/top*100)}%"><span>${fmt(x.meanMps,2)}</span></div>`).join('');
   if(!reps.length)h='<p class="empty">Słupki powtórzeń pojawią się tutaj.</p>';
@@ -2404,6 +2439,7 @@ function onFrame(bytes,t){
     if(bytes.length<82){diag.counts.short++;if(det)det.reset('za krótka ramka ruchu ('+bytes.length+' B)');return}
     const s=C.decodeMotion(bytes);diag.counts.motion++;if(!diag.gotMotion){diag.gotMotion=true;cl('napływają pomiary','ramka '+bytes.length+' B')}const first=!lastSampleAt||performance.now()-lastSampleAt>3500;lastSampleAt=t;
     if(tset&&tset.status==='running'&&det)det.frame(s,t);
+    liveFeed(s,t);
     $('#rInst').textContent=fmt(SS.direction*s[s.length-1].velocityMmps/1000,2)+' m/s';if(first)renderChips();return;
   }
   diag.counts.unknown++;if(diag.counts.unknown<=3)cl('nieznana ramka',bytes.length+' B: '+C.hex(bytes).slice(0,60));
@@ -2546,7 +2582,9 @@ function newDetector(){det=new C.RepDetector({direction:SS.direction,minRangeCm:
 function onRep(r){
   if(!tset||tset.status!=='running')return;
   const g=C.grade(tset.reps.map(x=>x.meanMps),r.meanMps,tset.th,tset.redStreak);tset.redStreak=g.streak;
-  tset.reps.push({n:tset.reps.length+1,meanMps:r.meanMps,peakMps:r.peakMps,rangeCm:r.rangeCm,durationMs:r.durationMs,ttpMs:r.ttpMs,vlPct:g.vl,grade:g.grade,signal:g.signal,minV:g.minV,segment:tset.segment,at:new Date().toISOString()});
+  const pw=C.repWatts(r,repMass(tset.exercise,tset.load)),r3=v=>v==null||!isFinite(v)?null:Math.round(v*1000)/1000;
+  tset.reps.push({n:tset.reps.length+1,meanMps:r.meanMps,peakMps:r.peakMps,rangeCm:r.rangeCm,durationMs:r.durationMs,ttpMs:r.ttpMs,mpvMps:r3(r.mpvMps),powW:pw.mean,peakW:pw.peak,eccMs:r.ecc?r.ecc.ms:null,eccMps:r.ecc?r3(r.ecc.mps):null,pauseMs:r.pauseMs==null?null:r.pauseMs,vlPct:g.vl,grade:g.grade,signal:g.signal,minV:g.minV,segment:tset.segment,at:new Date().toISOString()});
+  if(r.curve)CURVES[tset.id+':'+tset.reps.length]=r.curve;
   camRepHook(tset.reps[tset.reps.length-1]);saveDraft();renderLive();sound(g.signal);
 }
 function saveDraft(){try{if(tset&&tset.source!=='symulacja')localStorage.setItem(DKEY,JSON.stringify(tset));else localStorage.removeItem(DKEY)}catch(e){}}
@@ -2575,7 +2613,7 @@ async function endSet(){
   if(!tset||tset.status==='ended')return;
   const was=tset.status==='running';tset.status='ended';tset.endedAt=new Date().toISOString();det=null;saveDraft();renderLive();
   if(was||conn==='on'||sim)try{await sendCmd(P.CMD.STOP)}catch(e){needReconnect=true;notice('Nie udało się zatrzymać pomiaru. Przed następną serią połącz czujnik ponownie.')}
-  if(CAM.rec&&CAM.rec.auto){const r=CAM.rec;setTimeout(()=>{if(CAM.rec===r)camStopRec()},1500)}
+  if(CAM.rec&&CAM.rec.auto){const r=CAM.rec;setTimeout(()=>{if(CAM.rec===r)camStopRec()},SS.ovl==='classic'?1500:4000)}
 }
 async function saveSet(){
   if(!tset||tset.status!=='ended'||tset.saving)return;
@@ -3886,10 +3924,143 @@ function drawOverlay(x,W,H,S,flash){
   x.textAlign='right';x.font=`600 ${22*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.65)';x.fillText('hbcstudio.pl',W-pad,py-14*s);
   if(flash>0){x.globalAlpha=flash;x.strokeStyle=gc;x.lineWidth=20*s;x.strokeRect(10*s,10*s,W-20*s,H-20*s);x.globalAlpha=1}
 }
+/* ---------- nakładka „Rolka”: prędkość na żywo, moc, tempo, rekordy, podsumowanie serii ---------- */
+const LIVE={pts:[],lastT:0},CURVES={},OVL_DELAY=250;
+function liveFeed(samples,tRecv){
+  const n=samples.length,dir=SS.direction||1;
+  for(let k=0;k<n;k+=2){let ts=tRecv-(n-1-k)*10;if(ts<LIVE.lastT+10)ts=LIVE.lastT+10;LIVE.lastT=ts;LIVE.pts.push({t:ts,v:dir*samples[k].velocityMmps/1000,p:dir*samples[k].positionMm})}
+  const lim=tRecv-10000;let i=0;while(i<LIVE.pts.length&&LIVE.pts[i].t<lim)i++;if(i)LIVE.pts.splice(0,i);
+}
+function curSets(){const a=A();if(!a)return [];if(live)return setsReady&&a.id===cur?sets:[];return Object.keys((L&&L.sets&&L.sets[a.id])||{}).map(id=>L.sets[a.id][id])}
+function repMass(ex,load){const bw=exInfo(ex).bw,bm=bmOf(A());const m=bw?(bm?bm+(load||0):null):load;return m>0?m:null}
+const OVC={sid:null,info:null};
+function ovlInfo(S){
+  if(OVC.sid===S.sid&&OVC.ex===S.exercise&&OVC.load===S.load&&OVC.info)return OVC.info;
+  const a=A(),ex=S.exercise,ld=S.load,info={prevBest:null,slope:null,mvt:null};
+  try{
+    if(ld!=null)curSets().forEach(st=>{if(!st||st.id===S.sid||st.exercise!==ex||Math.abs((st.load||0)-ld)>0.01)return;(st.reps||[]).forEach(r=>{if(!r.excluded&&r.meanMps!=null&&(info.prevBest==null||r.meanMps>info.prevBest))info.prevBest=r.meanMps})});
+    if(a&&!exInfo(ex).bw){const g=(lvGroups(a)[exName(ex)]||[]).slice().reverse().find(t=>evalProfile(t,a).f);if(g){const f=evalProfile(g,a).f;if(f.b<0){info.slope=f.b;info.mvt=g.mvt!=null?g.mvt:(C.MVT[exName(ex)]||null)}}}
+  }catch(e){}
+  OVC.sid=S.sid;OVC.ex=ex;OVC.load=ld;OVC.info=info;return info;
+}
+function setSummary(S,info){
+  const inc=(S.reps||[]).filter(r=>!r.excluded);if(!inc.length)return null;
+  const avg=k=>{const v=inc.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const best=inc.reduce((b,r)=>r.meanMps>b.meanMps?r:b,inc[0]),pk=inc.map(r=>r.peakW).filter(x=>x!=null);
+  return {n:inc.length,mean:avg('meanMps'),best:best.meanMps,vl:Math.max(0,...inc.map(r=>r.vlPct||0)),pow:avg('powW'),peakW:pk.length?Math.max(...pk):null,rom:avg('rangeCm'),ecc:avg('eccMs'),
+    e1:info?C.e1rmToday(S.load,best.meanMps,info.slope,info.mvt):null,rec:info&&info.prevBest!=null&&best.meanMps>info.prevBest+0.005};
+}
+const nf=(v,d)=>v==null||!isFinite(v)?'–':fmt(v,d);
+const wf=v=>v==null||!isFinite(v)?'–':Math.round(v).toLocaleString('pl-PL').replace(/ /g,' ');
+function ovlHead(x,W,H,S,s,pad,DC,TC){
+  const reps=S.reps||[];
+  let g=x.createLinearGradient(0,0,0,260*s);g.addColorStop(0,'rgba(0,0,0,0.74)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260*s);
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.font=`italic 800 ${52*s}px ${DC}`;x.fillStyle='#ff2e43';x.shadowColor='rgba(255,46,67,0.8)';x.shadowBlur=18*s;x.fillText('HBC',pad,72*s);x.shadowBlur=0;
+  const hw=x.measureText('HBC ').width;x.fillStyle='#ffffff';x.fillText('SPORTOWCY',pad+hw,72*s);
+  const name=String(S.athlete||'').toUpperCase();fitText(x,name,`italic 800 {s}px ${DC}`,46*s,W*0.6,20*s);x.fillText(name,pad,128*s);
+  const sub=[S.exercise,S.load!=null?fmt(S.load,S.load%1?1:0)+' kg':null].filter(Boolean).join('  ·  ');
+  x.fillStyle='rgba(255,255,255,0.9)';fitText(x,sub.toUpperCase(),`italic 800 {s}px ${DC}`,38*s,W*0.6,14*s);x.fillText(sub.toUpperCase(),pad,172*s);
+  x.textAlign='right';x.fillStyle='rgba(255,255,255,0.75)';x.font=`italic 800 ${28*s}px ${DC}`;x.fillText('POWT.',W-pad,58*s);
+  x.fillStyle='#ffffff';x.font=`italic 800 ${100*s}px ${DC}`;x.fillText(String(reps.length),W-pad,148*s);
+  const last=reps.slice(-12),bw=14*s,gap=6*s,bh=46*s,top=Math.max(0.3,...last.map(q=>q.meanMps)),x0=W-pad-last.length*(bw+gap)+gap;
+  last.forEach((q,i)=>{const h=Math.max(4*s,q.meanMps/top*bh);x.globalAlpha=q.excluded?0.35:1;x.fillStyle=GCOL[q.grade]||'#888';rrect(x,x0+i*(bw+gap),164*s+bh-h,bw,h,3*s);x.fill();x.globalAlpha=1});
+}
+function ovlTrace(x,X,Y,w,h,s,S,gc,now,DC,TC){
+  x.fillStyle='rgba(255,255,255,0.045)';rrect(x,X,Y,w,h,14*s);x.fill();
+  const T=3600,t1=now-OVL_DELAY,t0=t1-T,pts=LIVE.pts.filter(p=>p.t>=t0-40&&p.t<=t1+40),fresh=pts.length>4&&LIVE.lastT>t1-1200;
+  const reps=S.reps||[],r=reps[reps.length-1],cv=r?CURVES[S.sid+':'+r.n]:null;
+  let P=[];
+  if(fresh)P=pts.map(p=>({x:X+(p.t-t0)/T*w,v:p.v}));
+  else if(cv&&cv.v.length>2){const n=cv.v.length;P=cv.v.map((v,i)=>({x:X+w*0.06+i/(n-1)*w*0.88,v}))}
+  const vtop=Math.max(1.0,(S.th&&S.th.upper||0)*1.25,...P.map(p=>p.v))*1.12,neg=0.32,zy=Y+h*(1-neg)-6*s,sy=(h*(1-neg)-18*s)/vtop,yOf=v=>v>=0?zy-v*sy:Math.min(Y+h-6*s,zy-v*sy*0.55);
+  x.save();rrect(x,X,Y,w,h,14*s);x.clip();
+  x.strokeStyle='rgba(255,255,255,0.18)';x.lineWidth=2*s;x.setLineDash([8*s,8*s]);x.beginPath();x.moveTo(X,zy);x.lineTo(X+w,zy);x.stroke();x.setLineDash([]);
+  if(P.length>1){
+    const col=fresh?'#35e0ff':gc;
+    x.beginPath();x.moveTo(P[0].x,zy);P.forEach(p=>x.lineTo(p.x,Math.min(zy,yOf(p.v))));x.lineTo(P[P.length-1].x,zy);x.closePath();
+    const g=x.createLinearGradient(0,zy-vtop*sy,0,zy);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'10');x.fillStyle=g;x.fill();
+    x.beginPath();P.forEach((p,i)=>{const y=yOf(p.v);if(i)x.lineTo(p.x,y);else x.moveTo(p.x,y)});x.strokeStyle=col;x.lineWidth=5*s;x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14*s;x.stroke();x.shadowBlur=0;
+    let mi=0;P.forEach((p,i)=>{if(p.v>P[mi].v)mi=i});
+    if(P[mi].v>0.25){const mx=P[mi].x,my=yOf(P[mi].v);x.fillStyle='#fff';x.beginPath();x.arc(mx,my,7*s,0,7);x.fill();x.font=`italic 800 ${26*s}px ${DC}`;x.textAlign=mx>X+w*0.8?'right':'left';x.fillText('SZCZYT '+nf(P[mi].v,2),mx+(x.textAlign==='left'?12:-12)*s,Math.max(Y+28*s,my-10*s))}
+    if(!fresh&&cv&&r){const xa=X+w*0.06+cv.c0/(cv.v.length-1)*w*0.88,xb=X+w*0.06+cv.c1/(cv.v.length-1)*w*0.88,ym=yOf(r.meanMps);x.strokeStyle='rgba(255,255,255,0.85)';x.lineWidth=3*s;x.setLineDash([10*s,6*s]);x.beginPath();x.moveTo(xa,ym);x.lineTo(xb,ym);x.stroke();x.setLineDash([]);x.font=`700 ${20*s}px ${TC}`;x.textAlign='left';x.fillText('średnia '+nf(r.meanMps,2),xa,ym+24*s)}
+    if(fresh){const hd=P[P.length-1],hy=yOf(hd.v);x.fillStyle='#fff';x.shadowColor='#35e0ff';x.shadowBlur=18*s;x.beginPath();x.arc(hd.x,hy,9*s,0,7);x.fill();x.shadowBlur=0}
+  }
+  x.restore();
+  x.textAlign='left';x.font=`700 ${19*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.6)';const ttl=fresh?'PRĘDKOŚĆ NA ŻYWO':cv?'OSTATNIE POWTÓRZENIE: OPUSZCZANIE I WYPROST':'WYKRES PRĘDKOŚCI';x.fillText(ttl,X+14*s,Y+26*s);
+  if(fresh){const tw=x.measureText(ttl).width,hd=pts[pts.length-1];x.font=`italic 800 ${30*s}px ${DC}`;x.fillStyle='#fff';x.fillText(nf(Math.abs(hd.v)<0.03?0:hd.v,2)+' m/s',X+26*s+tw,Y+28*s)}
+}
+function ovlRail(x,X,Y0,Y1,s,S,gc,now,DC){
+  const t1=now-OVL_DELAY,win=LIVE.pts.filter(p=>p.t>=t1-8000&&p.t<=t1),fresh=win.length>4&&LIVE.lastT>t1-1500;
+  x.fillStyle='rgba(0,0,0,0.45)';rrect(x,X-9*s,Y0-9*s,18*s,Y1-Y0+18*s,9*s);x.fill();
+  x.fillStyle='rgba(255,255,255,0.22)';rrect(x,X-4*s,Y0,8*s,Y1-Y0,4*s);x.fill();
+  const reps=S.reps||[],r=reps[reps.length-1];
+  if(fresh){let mn=Infinity,mx=-Infinity;win.forEach(p=>{if(p.p<mn)mn=p.p;if(p.p>mx)mx=p.p});if(mx-mn<150){const c=(mx+mn)/2;mn=c-75;mx=c+75}
+    const p=win[win.length-1].p,y=Y1-(p-mn)/(mx-mn)*(Y1-Y0),col=win[win.length-1].v>0.15?'#35e0ff':'#ffffff';
+    x.fillStyle=col;rrect(x,X-4*s,y,8*s,Y1-y,4*s);x.globalAlpha=0.35;x.fill();x.globalAlpha=1;x.shadowColor=col;x.shadowBlur=20*s;x.beginPath();x.arc(X,y,13*s,0,7);x.fill();x.shadowBlur=0}
+  if(r){x.save();x.translate(X,Y1+16*s);x.textAlign='center';x.font=`italic 800 ${28*s}px ${DC}`;x.fillStyle='#fff';x.textBaseline='top';x.fillText(nf(r.rangeCm,0),0,0);x.font=`600 ${17*s}px Barlow,sans-serif`;x.fillStyle='rgba(255,255,255,0.65)';x.fillText('cm',0,28*s);x.restore();x.textBaseline='alphabetic'}
+}
+function ovlTiles(x,X,Y,w,h,s,items,DC,TC){
+  const n=items.length,gap=10*s,tw=(w-gap*(n-1))/n;
+  items.forEach((it,i)=>{const tx=X+i*(tw+gap);x.fillStyle='rgba(255,255,255,0.06)';rrect(x,tx,Y,tw,h,12*s);x.fill();
+    x.textAlign='left';x.font=`700 ${17*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.6)';fitText(x,it[0],`700 {s}px ${TC}`,17*s,tw-20*s,11*s);x.fillText(it[0],tx+12*s,Y+26*s);
+    x.fillStyle=it[2]||'#fff';fitText(x,it[1],`italic 800 {s}px ${DC}`,Math.min(44*s,h*0.5),tw-20*s,16*s);x.fillText(it[1],tx+12*s,Y+h-14*s)});
+}
+function ovlBadge(x,W,y,s,txt,gold,age,DC){
+  const k=Math.min(1,age/180),sc=1.35-0.35*k;x.save();x.globalAlpha=Math.min(1,(2600-age)/300);x.translate(W/2,y);x.scale(sc,sc);
+  x.font=`italic 800 ${40*s}px ${DC}`;const tw=x.measureText(txt).width+60*s,th=62*s;
+  const g=x.createLinearGradient(-tw/2,0,tw/2,0);if(gold){g.addColorStop(0,'#f5c542');g.addColorStop(1,'#ff9f1a')}else{g.addColorStop(0,'#3ddc84');g.addColorStop(1,'#35e0ff')}
+  x.fillStyle=g;x.shadowColor=gold?'rgba(245,197,66,0.9)':'rgba(61,220,132,0.8)';x.shadowBlur=26*s;rrect(x,-tw/2,-th/2,tw,th,th/2);x.fill();x.shadowBlur=0;
+  x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,0,2*s);x.restore();x.textBaseline='alphabetic';
+}
+function drawOverlayPro(x,W,H,S,flash){
+  const s=Math.min(W,H)/1080,DC='"Barlow Condensed","Arial Narrow",sans-serif',TC='Barlow,system-ui,sans-serif',reps=S.reps||[],r=reps[reps.length-1],gc=r?(GCOL[r.grade]||'#ffffff'):'#c9ced6',pad=34*s,now=performance.now(),por=H>=W*1.05;
+  const info=ovlInfo(S),sum=S.ended&&S.endedAt&&Date.now()-S.endedAt<8000?setSummary(S,info):null;
+  ovlHead(x,W,H,S,s,pad,DC,TC);
+  const ph=sum?(por?560:400)*s:(por?500:330)*s,px=22*s,pw=W-44*s,py=H-ph-24*s;
+  ovlRail(x,W-38*s,280*s,py-90*s,s,S,gc,now,DC);
+  x.fillStyle='rgba(8,9,13,0.76)';rrect(x,px,py,pw,ph,26*s);x.fill();x.lineWidth=4*s;x.strokeStyle=sum?'#f5c542':gc;x.stroke();
+  x.textAlign='right';x.font=`600 ${21*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.65)';x.fillText('hbcstudio.pl',W-pad-40*s,py-14*s);
+  if(sum){
+    const ip=28*s;x.textAlign='left';x.font=`italic 800 ${30*s}px ${DC}`;x.fillStyle='#f5c542';x.fillText(sum.rec?'SERIA ZAKOŃCZONA · REKORD PRĘDKOŚCI':'SERIA ZAKOŃCZONA',px+ip,py+46*s);
+    x.font=`italic 800 ${(por?118:100)*s}px ${DC}`;x.fillStyle='#fff';const big=sum.n+' POWT.';x.fillText(big,px+ip,py+(por?150:135)*s);
+    const items=[['ŚREDNIA',nf(sum.mean,2)+' m/s'],['NAJLEPSZA',nf(sum.best,2)+' m/s','#3ddc84'],['SPADEK',nf(sum.vl,0)+'%',sum.vl>(S.th&&S.th.limit||20)?'#ff2e43':'#fff'],['ŚR. MOC',wf(sum.pow)+' W','#f5c542'],['SZCZYT MOCY',wf(sum.peakW)+' W'],sum.e1?['1RM DZIŚ (SZAC.)','≈ '+nf(sum.e1,0)+' kg','#35e0ff']:['ŚR. ZAKRES',nf(sum.rom,0)+' cm']];
+    if(por){ovlTiles(x,px+ip,py+180*s,pw-2*ip,150*s,s,items.slice(0,3),DC,TC);ovlTiles(x,px+ip,py+344*s,pw-2*ip,150*s,s,items.slice(3),DC,TC)}
+    else{ovlTiles(x,px+ip,py+170*s,pw-2*ip,100*s,s,items.slice(0,3).concat(items.slice(3)),DC,TC)}
+    const bx=px+ip,bw=pw-2*ip,by=py+ph-22*s,bh=por?40*s:80*s,n=Math.max(reps.length,1),gap=8*s,w=Math.min(64*s,(bw-gap*(n-1))/n),top=Math.max(0.3,...reps.map(q=>q.meanMps))*1.05;
+    if(!por){reps.forEach((q,i)=>{const h=Math.max(4*s,q.meanMps/top*bh);x.fillStyle=GCOL[q.grade]||'#888';x.globalAlpha=q.excluded?0.35:1;rrect(x,bx+i*(w+gap),by-h,w,h,5*s);x.fill();x.globalAlpha=1})}
+    if(flash>0){x.globalAlpha=flash;x.strokeStyle=gc;x.lineWidth=20*s;x.strokeRect(10*s,10*s,W-20*s,H-20*s);x.globalAlpha=1}
+    return;
+  }
+  const ip=28*s,pop=r&&flash>0?1+0.14*flash:1,vt=r?fmt(r.meanMps,2):'–',sig=(r?SIGTXT[r.signal]||'':(S.sid?'Seria trwa':'Gotowy')).toUpperCase();
+  const bigV=(X,Y,size)=>{x.save();x.translate(X,Y);x.scale(pop,pop);x.textAlign='left';x.fillStyle=gc;x.shadowColor=gc;x.shadowBlur=r?24*s:0;x.font=`italic 800 ${size}px ${DC}`;x.fillText(vt,0,0);x.shadowBlur=0;const vw=x.measureText(vt).width;x.font=`italic 800 ${size*0.27}px ${DC}`;x.fillStyle='rgba(255,255,255,0.8)';x.fillText('m/s',vw+8*s,0);x.restore()};
+  const pow=(X,Y,w,size)=>{x.textAlign='left';x.font=`700 ${19*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.6)';x.fillText('MOC',X,Y-size*0.86);x.fillStyle='#f5c542';x.shadowColor='rgba(245,197,66,0.7)';x.shadowBlur=r&&r.powW!=null?18*s:0;const t=r&&r.powW!=null?wf(r.powW):'–';fitText(x,t,`italic 800 {s}px ${DC}`,size,w-60*s,30*s);x.fillText(t,X,Y);x.shadowBlur=0;const tw=x.measureText(t).width;x.font=`italic 800 ${size*0.36}px ${DC}`;x.fillStyle='rgba(255,255,255,0.8)';x.fillText('W',X+tw+8*s,Y);
+    x.font=`600 ${20*s}px ${TC}`;x.fillStyle='rgba(255,255,255,0.7)';x.fillText(r&&r.peakW!=null?'szczyt '+wf(r.peakW)+' W':(r?'wpisz masę ciała przy ćwiczeniu z ciężarem ciała':''),X,Y+30*s)};
+  const inc=reps.filter(q=>!q.excluded),best=inc.length?Math.max(...inc.map(q=>q.meanMps)):null;
+  const tiles=[['NAJLEPSZA',best!=null?nf(best,2):'–','#3ddc84'],['SPADEK',r?nf(r.vlPct,0)+'%':'–'],['SZCZYT',r?nf(r.peakMps,2):'–'],['OPUSZCZANIE',r&&r.eccMs!=null?nf(r.eccMs/1000,1)+' s':'–'],['PRZEJŚCIE',r&&r.pauseMs!=null?nf(r.pauseMs/1000,1)+' s':'–']];
+  if(por){
+    bigV(px+ip,py+142*s,150*s);x.textAlign='left';x.fillStyle=gc;x.font=`italic 800 ${32*s}px ${DC}`;x.fillText(sig,px+ip+2*s,py+186*s);
+    pow(px+pw*0.58,py+128*s,pw*0.42-ip,92*s);
+    ovlTrace(x,px+ip,py+208*s,pw-2*ip,160*s,s,S,gc,now,DC,TC);
+    ovlTiles(x,px+ip,py+382*s,pw-2*ip,96*s,s,tiles,DC,TC);
+  }else{
+    const c1=pw*0.27,c2=pw*0.2;
+    bigV(px+ip,py+150*s,150*s);x.textAlign='left';x.fillStyle=gc;x.font=`italic 800 ${32*s}px ${DC}`;x.fillText(sig,px+ip+2*s,py+196*s);
+    pow(px+c1+ip,py+136*s,c2,84*s);
+    const tx=px+c1+c2+ip,tw=pw-c1-c2-2*ip;ovlTrace(x,tx,py+22*s,tw,170*s,s,S,gc,now,DC,TC);ovlTiles(x,tx,py+206*s,tw,100*s,s,tiles,DC,TC);
+    ovlTiles(x,px+ip,py+226*s,c1+c2-ip,80*s,s,[['ZAKRES',r?nf(r.rangeCm,0)+' cm':'–'],['CZAS DO SZCZYTU',r&&r.ttpMs!=null?nf(r.ttpMs/1000,2)+' s':'–']],DC,TC);
+  }
+  const age=now-CAM.flashT;
+  if(r&&age<2600&&!r.excluded){const rec=info.prevBest!=null&&r.meanMps>info.prevBest+0.005,bestSet=inc.length>=2&&r.meanMps>=best-1e-9;
+    if(rec||bestSet)ovlBadge(x,W,py-56*s,s,rec?`REKORD PRĘDKOŚCI · ${fmt(S.load,S.load%1?1:0)} KG`:'NAJLEPSZE POWTÓRZENIE SERII',rec,age,DC)}
+  if(flash>0){x.globalAlpha=flash;x.strokeStyle=gc;x.lineWidth=20*s;x.strokeRect(10*s,10*s,W-20*s,H-20*s);x.globalAlpha=1}
+}
+/* uchwyt do testów automatycznych (bez wpływu na działanie) */
+window.__hbcOvl={state:()=>liveState(),info:S=>ovlInfo(S),draw:(x,w,h,S,f)=>(SS.ovl==='classic'?drawOverlay:drawOverlayPro)(x,w,h,S,f),flash:()=>Math.max(0,1-(performance.now()-CAM.flashT)/450),flashAge:()=>performance.now()-CAM.flashT,repMass:(e,l)=>repMass(e,l),curves:()=>Object.keys(CURVES).length,ovl:()=>SS.ovl,reps:()=>tset?tset.reps.length:0};
 function liveState(){
   const s=tset||lastSet,a=A();
-  if(s&&(!CAM.rec||!CAM.rec.setId||CAM.rec.setId===s.id)&&(tset||(lastSet&&Date.now()-Date.parse(lastSet.endedAt||lastSet.startedAt)<180000)))return {sid:s.id,athlete:s.athlete,exercise:s.exercise,load:s.load,goal:s.goal,reps:s.reps};
-  return {sid:null,athlete:a?a.name:'',exercise:tExVal(),load:num($('#tLoad').value),goal:$('#tGoal').value,reps:[]};
+  if(s&&(!CAM.rec||!CAM.rec.setId||CAM.rec.setId===s.id)&&(tset||(lastSet&&Date.now()-Date.parse(lastSet.endedAt||lastSet.startedAt)<180000)))return {sid:s.id,athlete:s.athlete,exercise:s.exercise,load:s.load,goal:s.goal,reps:s.reps,th:s.th||null,ended:!tset||tset.status==='ended',endedAt:s.endedAt?Date.parse(s.endedAt):null};
+  return {sid:null,athlete:a?a.name:'',exercise:tExVal(),load:num($('#tLoad').value),goal:$('#tGoal').value,reps:[],th:null,ended:false,endedAt:null};
 }
 function camLoop(){
   CAM.raf=requestAnimationFrame(camLoop);const v=CAM.video,cv=CAM.canvas;if(!v||!cv||v.readyState<2)return;
@@ -3899,7 +4070,7 @@ function camLoop(){
   x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
   const S=liveState();if(S.sid!==CAM.lastSid){CAM.lastSid=S.sid;CAM.lastN=S.reps.length}
   if(S.reps.length>CAM.lastN){CAM.lastN=S.reps.length;CAM.flashT=performance.now()}
-  drawOverlay(x,W,H,S,Math.max(0,1-(performance.now()-CAM.flashT)/450));
+  (SS.ovl==='classic'?drawOverlay:drawOverlayPro)(x,W,H,S,Math.max(0,1-(performance.now()-CAM.flashT)/450));
   if(CAM.rec){const t=Math.floor((performance.now()-CAM.rec.t0)/1000);const el=$('#camTime');const txt=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(el.textContent!==txt)el.textContent=txt}
 }
 function camMsg(t){$('#camMsg').textContent=t||''}
@@ -3934,7 +4105,7 @@ function camStartRec(auto){
   try{if(isIOS)rec.start();else rec.start(1000)}catch(e){camMsg('Nie udało się rozpocząć nagrywania: '+e.message);return}
   CAM.rec=st;$('#camTime').textContent='0:00';$('#camResult').hidden=true;keepAwake();renderCam();
 }
-function camRepHook(rep){if(CAM.rec&&(!CAM.rec.setId||(tset&&CAM.rec.setId===tset.id))){if(!CAM.rec.setId&&tset)CAM.rec.setId=tset.id;CAM.rec.reps.push({t:Math.round(performance.now()-CAM.rec.t0),n:rep.n,meanMps:rep.meanMps,peakMps:rep.peakMps,rangeCm:rep.rangeCm,vlPct:rep.vlPct,grade:rep.grade,signal:rep.signal})}}
+function camRepHook(rep){if(CAM.rec&&(!CAM.rec.setId||(tset&&CAM.rec.setId===tset.id))){if(!CAM.rec.setId&&tset)CAM.rec.setId=tset.id;CAM.rec.reps.push({t:Math.round(performance.now()-CAM.rec.t0),n:rep.n,meanMps:rep.meanMps,peakMps:rep.peakMps,rangeCm:rep.rangeCm,vlPct:rep.vlPct,grade:rep.grade,signal:rep.signal,powW:rep.powW,peakW:rep.peakW,eccMs:rep.eccMs})}}
 function thumbOf(){const cv=CAM.canvas;if(!cv||!cv.width)return null;const w=cv.width>=cv.height?640:400,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',0.72)}
 function camStopRec(){const st=CAM.rec;if(!st)return;st.t1=performance.now();st.state=liveState();try{st.thumb=thumbOf()}catch(e){}CAM.rec=null;try{st.rec.stop()}catch(e){camFinish(st)}renderCam()}
 const fileName=m=>`HBC_${slugOf(m.exercise)}_${m.load!=null?String(m.load).replace('.',',')+'kg':''}_${slugOf(m.athlete)}_${String(m.createdAt).slice(0,16).replace('T','_').replace(':','')}.${m.ext}`;
@@ -3961,8 +4132,8 @@ async function shareBlob(meta,blob,msgSel){
 function renderCam(){
   $('#camBox').hidden=!CAM.on;$('#camBtn').textContent=CAM.on?'Wyłącz kamerę':'Kamera';$('#camBtn').classList.toggle('red',!CAM.on);
   $('#camRec').hidden=!CAM.rec;$('#camRecBtn').textContent=CAM.rec?'■ Zatrzymaj nagrywanie':'● Nagrywaj';$('#camRecBtn').classList.toggle('ghost',!!CAM.rec);
-  $('#camFlip').disabled=!!CAM.rec;$('#camMicChk').disabled=!!CAM.rec;$('#camAutoChk').checked=SS.camAuto!==false;$('#camMicChk').checked=!!SS.camMic;
-  $('#camHint').textContent=CAM.on?(SS.camAuto!==false?'Każda seria nagra się sama: start z „Start serii”, koniec 1,5 s po „Zakończ serię”.':'Nagrywasz ręcznie przyciskiem ● Nagrywaj.'):'Nagrywaj serie z prędkością i ocenami na obrazie.';
+  $('#camFlip').disabled=!!CAM.rec;$('#camMicChk').disabled=!!CAM.rec;$('#camAutoChk').checked=SS.camAuto!==false;$('#camOvl').value=SS.ovl==='classic'?'classic':'pro';$('#camMicChk').checked=!!SS.camMic;
+  $('#camHint').textContent=CAM.on?(SS.camAuto!==false?`Każda seria nagra się sama: start z „Start serii”, koniec ${SS.ovl==='classic'?'1,5':'4'} s po „Zakończ serię”${SS.ovl==='classic'?'':' (na końcu podsumowanie serii)'}.`:'Nagrywasz ręcznie przyciskiem ● Nagrywaj.'):'Nagrywaj serie z prędkością i ocenami na obrazie.';
 }
 const clipDate=m=>{const d=new Date(m.createdAt);return isNaN(d)?'':d.toLocaleDateString('pl-PL')+' '+d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};
 function renderVids(){
@@ -3993,6 +4164,7 @@ $('#camBtn').addEventListener('click',()=>{unlockAudio();if(CAM.on)camClose();el
 $('#camRecBtn').addEventListener('click',()=>{unlockAudio();if(CAM.rec)camStopRec();else camStartRec(false)});
 $('#camFlip').addEventListener('click',async()=>{if(CAM.rec)return;SS.camFacing=SS.camFacing==='user'?'environment':'user';saveSS();camClose();await camOpen()});
 $('#camAutoChk').addEventListener('change',e=>{SS.camAuto=e.target.checked;saveSS();renderCam()});
+$('#camOvl').addEventListener('change',e=>{SS.ovl=e.target.value;saveSS();renderCam()});
 $('#camMicChk').addEventListener('change',async e=>{if(CAM.rec)return;SS.camMic=e.target.checked;saveSS();if(CAM.on){camClose();await camOpen()}});
 $('#camResShare').addEventListener('click',()=>{if(CAM.lastBlob&&CAM.lastMeta)shareBlob(CAM.lastMeta,CAM.lastBlob,'#camResMsg')});
 $('#camResOpen').addEventListener('click',()=>{if(CAM.lastMeta)openPlayer(CAM.lastMeta.id)});
